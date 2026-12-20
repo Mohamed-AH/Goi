@@ -290,6 +290,10 @@ def main():
         body.append(f"- [{it.label}](https://www.youtube.com/watch?v={vid}) · {catalog.fmt_duration(it.seconds)} · {where}")
     if len(added) > 60:
         body.append(f"- … and {len(added) - 60} more")
+    if cat.warnings:
+        body += ["", "### Worth a look", "Two videos share a lesson number (often a part 2 or a re-upload). "
+                 "Give one a `number:` in `data/overrides.yml` if the order is wrong.", ""]
+        body += [f"- {w}" for w in cat.warnings[:40]]
     body += ["", "Unplaced videos are listed in `data/inbox.yml`. Shorts without a topic go to *Unsorted* "
              "until `data/shorts/shorts-topics.csv` is updated (run `classify.py`)."]
     (ROOT_SUMMARY := catalog.ROOT / ".ingest-summary.md").write_text("\n".join(body) + "\n", encoding="utf-8")

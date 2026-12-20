@@ -181,6 +181,7 @@ class Catalog:
     shorts_order: list
     unplaced: list
     problems: list
+    warnings: list = field(default_factory=list)
 
 
 def _playlist_items(playlists: dict, pid: str) -> list:
@@ -195,6 +196,7 @@ def load_catalog() -> Catalog:
     shorts = load_shorts_topics()
     playlists = vdata.get("playlists", {})
     problems: list[str] = []
+    warnings: list[str] = []
 
     items: dict[str, Item] = {}
     for vid, v in vdata.get("videos", {}).items():
@@ -354,7 +356,7 @@ def load_catalog() -> Catalog:
             for vid in sec["ids"]:
                 n = lesson_number(items[vid].title)
                 if n and n in nums and items[vid].book == b["slug"]:
-                    problems.append(f"{b['slug']} / {sec['label']}: lesson {n} appears twice ({nums[n]}, {vid})")
+                    warnings.append(f"{b['slug']} / {sec['label']}: lesson {n} appears twice ({nums[n]}, {vid})")
                 nums.setdefault(n, vid)
 
     unplaced = [it for it in items.values()
@@ -364,4 +366,5 @@ def load_catalog() -> Catalog:
         sciences=bdata.get("sciences", {}), levels=bdata.get("levels", {}),
         books=books, books_by_slug=by_slug, collections=collections, coll_by_slug=coll_by_slug,
         playlists=playlists, items=items, shorts_order=shorts_order, unplaced=unplaced, problems=problems,
+        warnings=warnings,
     )

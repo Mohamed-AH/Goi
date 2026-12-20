@@ -28,6 +28,9 @@ used.add(load_yaml("collections.yml").get("shorts_playlist"))
 loose = [f"{pid} ({p.get('title', '')})" for pid, p in cat.playlists.items() if pid not in used and pid != UPLOADS_PLAYLIST]
 if loose:
     print("Playlists not used by any book or collection yet (add them when they are ready):\n  " + "\n  ".join(loose))
+if cat.warnings:
+    print("Worth a look (not blocking): two videos share a lesson number, often a part 2 or a re-upload:\n  "
+          + "\n  ".join(cat.warnings))
 if errors:
     print("Data problems:\n  " + "\n  ".join(errors))
     sys.exit(1)
