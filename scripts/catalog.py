@@ -33,7 +33,8 @@ _HASHTAG = re.compile(r"\s*#\w+")
 
 def clean_title(raw: str) -> str:
     """Drop the channel's repeated suffixes and hashtags; keep the lesson's own words."""
-    t = _HASHTAG.sub("", raw or "").strip()
+    raw = raw or ""
+    t = _HASHTAG.sub("", raw).strip()
     parts = [p.strip() for p in re.split(r"\s*\|\|?\s*", t)]
     kept = [p for p in parts if p and not _SUFFIX.match(p) and p.lower() != "garden of ilm"]
     t = " | ".join(kept) if kept else t
@@ -199,8 +200,8 @@ def load_catalog() -> Catalog:
     for vid, v in vdata.get("videos", {}).items():
         items[vid] = Item(
             id=vid,
-            title=v.get("title", ""),
-            label=short_label(v.get("title", "")),
+            title=v.get("title") or "",
+            label=short_label(v.get("title") or ""),
             seconds=int(v.get("seconds") or 0),
             published=v.get("published"),
             kind=v.get("kind", "video"),

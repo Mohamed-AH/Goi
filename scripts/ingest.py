@@ -153,6 +153,13 @@ def _ytdlp(url: str) -> dict:
     return json.loads(out.stdout)
 
 
+_GONE = {"[private video]", "[deleted video]", "[unavailable video]"}
+
+
+def _usable(e) -> bool:
+    return bool(e and e.get("id") and e.get("title") and e["title"].strip().lower() not in _GONE)
+
+
 def from_ytdlp() -> dict:
     """Keyless fallback: reads the public channel pages. Dates are approximate."""
     res = {"playlists": {}, "videos": {}}
@@ -164,7 +171,7 @@ def from_ytdlp() -> dict:
             print(f"  ! {tab}: {e}", file=sys.stderr)
             continue
         for e in data.get("entries") or []:
-            if not e or not e.get("id"):
+            if not _usable(e):
                 continue
             ts = e.get("timestamp")
             res["videos"][e["id"]] = {
@@ -192,7 +199,7 @@ def from_ytdlp() -> dict:
             continue
         ids = []
         for e in data.get("entries") or []:
-            if not e or not e.get("id"):
+            if not _usable(e):
                 continue
             ids.append(e["id"])
             res["videos"].setdefault(e["id"], {"title": e.get("title", ""), "seconds": int(e.get("duration") or 0),
@@ -214,7 +221,7 @@ def refresh_shorts_topics(merged: dict) -> None:
         if not v:
             continue
         m, s = divmod(int(v.get("seconds") or 0), 60)
-        title = catalog.clean_title(v.get("title", "")).replace("\t", " ")
+        title = catalog.clean_title(v.get("title") or "").replace("\t", " ")
         lines.append(f"{n}\t{vid}\t{m}:{s:02d}\t{title}")
     sdir = DATA / "shorts"
     (sdir / "raw.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
