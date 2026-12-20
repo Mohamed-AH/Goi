@@ -7,7 +7,7 @@ base_url: "https://gardenofilm.emah84.workers.dev"
 # Keep search engines away while the Ustadh reviews the preview. Set to false after approval.
 noindex: true
 channel: "https://www.youtube.com/@gardenofilm"
-tagline: "The classical texts, taught line by line in English."
+tagline: "Seeking knowledge upon the way of the Salaf, in English."
 # The newcomer's path on /start/. Book or collection slugs, in order.
 start_path:
   - { book: usul-ath-thalathah, note: "Who is your Lord, what is your religion, who is your Prophet: the three questions of the grave, answered with evidence." }

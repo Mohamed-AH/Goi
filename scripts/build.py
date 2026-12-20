@@ -700,7 +700,7 @@ class Site:
         body = f"""
 <section class="wrap page-h">
  <h1>Start here</h1>
- <p class="lede">New to studying? These four take you from the first questions of belief to a full course. Each step is a short text, taught line by line.</p>
+ <p class="lede">New to studying? Begin as the scholars of the Salaf advised: with tawheed first, and short texts before long ones. These four take you from the first questions of belief to a full course.</p>
 </section>
 <div class="wrap"><ol class="steps long">{steps}</ol>
 <p class="note">After that, the <a href="{self.u('books/')}">shelf</a> is arranged by science and level, and the <a href="{self.u('questions/')}">Questions</a> page answers the small things along the way.</p></div>"""
