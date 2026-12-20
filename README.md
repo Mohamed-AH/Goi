@@ -1,7 +1,7 @@
 # Garden of Ilm
 
 A searchable library for the YouTube channel [Garden of Ilm](https://www.youtube.com/@gardenofilm):
-the lessons of Ustadh Abdulaziz al-Haqqan, arranged by the classical texts they teach rather than by
+the lessons of Ustadh Abdulaziz Al-Haqqan, arranged by the classical texts they teach rather than by
 YouTube playlist.
 
 - **Books**: about 40 texts, one page each, with every explanation of that text on the channel.
