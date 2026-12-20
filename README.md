@@ -10,7 +10,7 @@ YouTube playlist.
 - **Search**: instant search across everything, forgiving of spelling (tawhid, tauheed, usool, sa'di), with filters.
 - **Lesson pages**: the video, previous and next in the book and in the Dawrah, and *mark as done*.
 
-Static HTML, no framework, no server, no accounts. Progress stays in the visitor's browser.
+Static HTML, no framework, no server, no accounts. progress stays in the visitor's browser.
 
 ## How it fits together
 
