@@ -281,13 +281,6 @@ class Site:
  </div>
 </section>
 
-<section class="why">
- <div class="wrap">
-  <p class="ar-big" lang="ar">روضة العلم</p>
-  <blockquote>{h(cfg['why'])}</blockquote>
-  <p class="why-by">Garden of Ilm · {h(cfg['teacher'])}</p>
- </div>
-</section>
 """
         self.write("index.html", body, title=cfg["name"], cls="home",
                    desc=f"{cfg['tagline']} {n_books} classical texts, the Foundational Dawrah, Crystal Clear Reply "
@@ -712,7 +705,6 @@ class Site:
  <h1>About</h1>
  <div class="prose">
   <p>Garden of Ilm (<span lang="ar">{h(cfg['ar'])}</span>) holds the lessons of {h(cfg['teacher'])} in Aqidah, Fiqh, Hadith and Tafsir, taught in English upon the way of the Salaf.</p>
-  <p>{h(cfg['why'])}</p>
   <p>On YouTube the lessons sit in dozens of playlists, podcasts and shorts. This site puts them back in the order of the books, so a lesson can be found in seconds and a text can be followed from its first line to its last.</p>
   <h2>How the site works</h2>
   <p>Your progress, the lessons you finish and where you stopped, stays in this browser. Nothing is sent anywhere and there is no account. On <a href="{self.u('mine/')}">My study</a> you can copy a code to move it to another phone.</p>

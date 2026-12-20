@@ -18,7 +18,7 @@ Static HTML, no framework, no server, no accounts. Progress stays in the visitor
 data/books.yml         people   the texts: titles, Arabic, author, science, level, which playlists feed each
 data/collections.yml   people   Dawrahs, Crystal Clear, other series
 data/overrides.yml     people   per-video fixes: place a video in a book, better title, takeaways, chapters
-data/site.yml          people   site name, tagline, the "Start here" path, noindex while in preview
+data/site.yml          people   site name, address, tagline, the "Start here" path, noindex while in preview
 data/shorts/           people + script   topic for every short (classify.py rules + overrides.tsv by hand)
 data/videos.json       script   every video and playlist on the channel (written by scripts/ingest.py)
 data/inbox.yml         script   videos the rules could not place, waiting for a tag
@@ -89,7 +89,6 @@ All of this can be done in the GitHub web editor.
 ## Still to confirm with the Ustadh's team
 
 - Book names, Arabic titles, levels and the "Start here" order (`data/books.yml`, `data/site.yml`).
-- The *Why this matters* text in `data/site.yml`.
 - The logo: the header uses a drawn open-book mark in the channel's gold. Replace `MARK` in
   `scripts/build.py` and `src/img/favicon.svg` with the channel's own emblem file when available.
 - Whether to link SOK Academy, and whether the German lessons stay in their own corner.

@@ -221,12 +221,6 @@ a.flag:hover .flag-t,.flag-link:hover .flag-t{text-decoration:underline;text-dec
 .inline-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
 .inline-list a{border-bottom:1px solid var(--gilt-soft)}
 
-/* ---------------------------------------------------------------- why */
-.why{position:relative;border-top:1px solid var(--gilt-soft);padding-block:clamp(56px,8vw,110px);text-align:center;
-  background:radial-gradient(60% 80% at 50% 0,var(--gilt-faint),transparent 70%)}
-.ar-big{font-size:clamp(40px,6vw,64px);color:var(--gilt);margin:0;line-height:1.4}
-.why blockquote{font-family:var(--read);font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.4;max-width:30ch;margin:18px auto 0}
-.why-by{color:var(--quiet);font-size:14px;margin-top:22px}
 
 /* ---------------------------------------------------------------- rows */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--gilt-soft)}

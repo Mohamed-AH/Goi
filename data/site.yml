@@ -3,15 +3,11 @@ name: "Garden of Ilm"
 ar: "روضة العلم"
 teacher: "Ustadh Abdulaziz al-Haqqan"
 # Full address once the site has a home. Used for the sitemap, feed and link previews.
-base_url: "https://gardenofilm.pages.dev"
+base_url: "https://gardenofilm.emah84.workers.dev"
 # Keep search engines away while the Ustadh reviews the preview. Set to false after approval.
 noindex: true
 channel: "https://www.youtube.com/@gardenofilm"
 tagline: "The classical texts, taught line by line in English."
-why: >-
-  These texts have been studied for centuries in Arabic, line by line, with a teacher.
-  Here they are taught the same way, in English, from the first line to the last.
-  Every lesson is free.
 # The newcomer's path on /start/. Book or collection slugs, in order.
 start_path:
   - { book: usul-ath-thalathah, note: "Who is your Lord, what is your religion, who is your Prophet: the three questions of the grave, answered with evidence." }
