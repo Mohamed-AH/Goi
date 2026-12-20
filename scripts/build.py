@@ -833,13 +833,17 @@ class Site:
             tags.append(f'<a href="{self.u("questions/")}#{self.slug(it.topic)}">{h(it.topic)}</a>')
         for a in it.also_in:
             tags.append(f'<a href="{self.u("questions/")}#{self.slug(a)}">{h(a)}</a>')
+        icon = ('<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" '
+                'stroke-width="1.2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg>')
+        play = (f'<a class="play" href="https://www.youtube.com/watch?v={h(vid)}" rel="noopener" aria-label="Play {h(label)} on YouTube">{icon}</a>'
+                if self.preview else f'<button type="button" class="play" aria-label="Play {h(label)}">{icon}</button>')
         body = f"""
 <div class="watch{' is-short' if is_short else ''}" data-vid="{h(vid)}" data-seconds="{it.seconds}">
  <div class="wrap watch-in">
   <div class="player-col">
    <div class="player" data-player="{h(vid)}" style="--tint:{h(b.get('tint', '#1a1815') if b else '#1a1815')}">
     {self.thumb(vid, "", "hqdefault" if not is_short else "hq720")}
-    <button type="button" class="play" aria-label="Play {h(label)}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg></button>
+    {play}
     <span class="player-cap">{h(label)}</span>
    </div>
    <div class="watch-act">

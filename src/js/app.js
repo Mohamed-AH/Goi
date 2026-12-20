@@ -126,7 +126,9 @@
         });
       });
     };
-    $('.play', box).addEventListener('click', function () { start(null); });
+    var pb = $('button.play', box);
+    if (pb) pb.addEventListener('click', function () { start(null); });
+    else $$('[data-seek]').forEach(function (b) { b.disabled = true; });
     $$('[data-seek]').forEach(function (b) { b.addEventListener('click', function () { start(+b.dataset.seek || 0); window.scrollTo({ top: 0, behavior: 'smooth' }); }); });
     var secs = +watch.dataset.seconds || 0;
     if (S.p[vid] && secs && !isDone(vid)) {
