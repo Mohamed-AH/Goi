@@ -1,3 +1,358 @@
 # Videos the rules could not place in a book or collection.
 # To place one, copy it into overrides.yml under `videos:` with a `book:` slug.
-videos: []
+videos:
+- id: mPfGcopcGRE
+  title: 'I left you to Allah: obey Him, and you won’t need me'
+  seconds: 170
+  url: https://www.youtube.com/watch?v=mPfGcopcGRE
+  book: null
+- id: _WK1idKLl3k
+  title: ‎Is Drop Shipping Haram? The Ruling and the HALAL Version
+  seconds: 381
+  url: https://www.youtube.com/watch?v=_WK1idKLl3k
+  book: null
+- id: zUfABXF2Glg
+  title: ‎Strict Husband, Gentle Wife? Be WATER to His Fire || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 99
+  url: https://www.youtube.com/watch?v=zUfABXF2Glg
+  book: null
+- id: 2nFGYa3mNmk
+  title: Seeking Knowledge With a Teacher Who Asks YOU
+  seconds: 56
+  url: https://www.youtube.com/watch?v=2nFGYa3mNmk
+  book: null
+- id: 5lN4fxqt50E
+  title: The Most Accountable Way to Seek Knowledge [Limited Seats] | SOK Classroom
+  seconds: 67
+  url: https://www.youtube.com/watch?v=5lN4fxqt50E
+  book: null
+- id: -VZ9b-MNapU
+  title: ‎Why Seeking Knowledge Is the Most Noble Deed You Can Do || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 103
+  url: https://www.youtube.com/watch?v=-VZ9b-MNapU
+  book: null
+- id: 5g3McxmDdTQ
+  title: ‎Islamic Bank Only by Name? Why You Still Pick It Over RIBA || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 157
+  url: https://www.youtube.com/watch?v=5g3McxmDdTQ
+  book: null
+- id: l_zyi0z27Pg
+  title: Ruling on Playing GTA 6 | Ustadh Abdul Aziz Al Haqqan
+  seconds: 266
+  url: https://www.youtube.com/watch?v=l_zyi0z27Pg
+  book: null
+- id: 2J9ATFhJjM4
+  title: Can a Father Who Doesn't PRAY Be Her Wali? || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 117
+  url: https://www.youtube.com/watch?v=2J9ATFhJjM4
+  book: null
+- id: Q6qvoRfjxi0
+  title: Grief, Sadness and No Motivation, the FULL Answer || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 351
+  url: https://www.youtube.com/watch?v=Q6qvoRfjxi0
+  book: null
+- id: XpqSW1SP0pk
+  title: ‎Suffer From Waswas? Rulings Are NOT Built on the Rare || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 175
+  url: https://www.youtube.com/watch?v=XpqSW1SP0pk
+  book: null
+- id: sa7jvd4621Q
+  title: ‎Marry Now on a Low Income or WAIT? Full Answer || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 298
+  url: https://www.youtube.com/watch?v=sa7jvd4621Q
+  book: null
+- id: LbVx3KfnIkg
+  title: People Say "Allah Is EVERYWHERE"? Ask Them This One Question || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 59
+  url: https://www.youtube.com/watch?v=LbVx3KfnIkg
+  book: null
+- id: LwLfxwuoZTc
+  title: Memorising Books Without Understanding Is NOT Knowledge || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 94
+  url: https://www.youtube.com/watch?v=LwLfxwuoZTc
+  book: null
+- id: Oa-rymOI1K0
+  title: Don't Fall into this Mistake In your Transactions - Abdulaziz Alhaqqan
+  seconds: 734
+  url: https://www.youtube.com/watch?v=Oa-rymOI1K0
+  book: null
+- id: lpCXqa5vxD0
+  title: Loot Boxes and Player Packs - Are They Allowed? || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 124
+  url: https://www.youtube.com/watch?v=lpCXqa5vxD0
+  book: null
+- id: ouXZOV9hAR0
+  title: 25 SOK students of knowledge visited us in Kuwait
+  seconds: 1222
+  url: https://www.youtube.com/watch?v=ouXZOV9hAR0
+  book: null
+- id: vKw0ULhZ5h8
+  title: Learn Your OWN Aqidah, Not the Doubts and Debates || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 60
+  url: https://www.youtube.com/watch?v=vKw0ULhZ5h8
+  book: null
+- id: 5QCM5tTAJss
+  title: 'SOK Classroom: Limited Seats Open Now || Ustadh AbdulAziz Al-Haqqan حفظه الله'
+  seconds: 80
+  url: https://www.youtube.com/watch?v=5QCM5tTAJss
+  book: null
+- id: 6lSJRa96q5M
+  title: Are Credit-Card POINTS Halal? The Fatwa of Shaykh al-Ruḥaylī || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 222
+  url: https://www.youtube.com/watch?v=6lSJRa96q5M
+  book: null
+- id: MrbBqIEWwy0
+  title: Your Heart Grows WEAKER With Time Unless You Do This || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 77
+  url: https://www.youtube.com/watch?v=MrbBqIEWwy0
+  book: null
+- id: UnICaCYDHXg
+  title: Not Everyone Who Differs in an Aqidah Matter Is DOOMED || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 153
+  url: https://www.youtube.com/watch?v=UnICaCYDHXg
+  book: null
+- id: nb02HB_HmWs
+  title: 'Special QNA: How To Spend Your Summer Holiday || Ustadh AbdulAziz Al-Haqqan حفظه الله'
+  seconds: 5483
+  url: https://www.youtube.com/watch?v=nb02HB_HmWs
+  book: null
+- id: oMRTsMzuvHM
+  title: The Student of Knowledge Is AWAKE While the World Sleeps || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 62
+  url: https://www.youtube.com/watch?v=oMRTsMzuvHM
+  book: null
+- id: wlK_mHFTfKU
+  title: The Scholars Appeared with Deviants Why Don't you Warn Against them?
+  seconds: 3742
+  url: https://www.youtube.com/watch?v=wlK_mHFTfKU
+  book: null
+- id: xrF2ygPQW_k
+  title: '"Allah Said, the Messenger Said." That ENDS the Argument || Ustadh AbdulAziz Al-Haqqan حفظه الله'
+  seconds: 64
+  url: https://www.youtube.com/watch?v=xrF2ygPQW_k
+  book: null
+- id: 7RwgKvt50eI
+  title: Last Fatwa of Sheikh Ibn Uthaymeen on General legislation | Ruling by Other than the Laws of Allah
+  seconds: 553
+  url: https://www.youtube.com/watch?v=7RwgKvt50eI
+  book: null
+- id: EP3Lc921jAE
+  title: 'Your loss: The Reality of Salafi Sisters Rejecting Polygyny || Ustadh AbdulAziz Al-Haqqan حفظه الله'
+  seconds: 730
+  url: https://www.youtube.com/watch?v=EP3Lc921jAE
+  book: null
+- id: TveOW2hn4Xo
+  title: The Beautiful Benefit Behind This Dua (Ahsan Allahu Ilaykum) || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 111
+  url: https://www.youtube.com/watch?v=TveOW2hn4Xo
+  book: null
+- id: k1QWAIYwNeA
+  title: L65 | Riyad Al Saliheen Exp of Ibn Uthaymeen | Ustadh Abdul Aziz Al Haqqan
+  seconds: 2358
+  url: https://www.youtube.com/watch?v=k1QWAIYwNeA
+  book: null
+- id: xQfRTFgtHrU
+  title: Correcting My Mistake
+  seconds: 776
+  url: https://www.youtube.com/watch?v=xQfRTFgtHrU
+  book: null
+- id: 8EOw6Sggu5E
+  title: The Dangers of Mistranslated Fatwas || Ustadh AbdulAziz Al-Haqqan
+  seconds: 182
+  url: https://www.youtube.com/watch?v=8EOw6Sggu5E
+  book: null
+- id: 6Pt1nl6jH3s
+  title: The Merits of Seeking Knowledge
+  seconds: 4837
+  url: https://www.youtube.com/watch?v=6Pt1nl6jH3s
+  book: null
+- id: Bno9z3GJkkE
+  title: Financial Stability While Seeking Knowledge
+  seconds: 1807
+  url: https://www.youtube.com/watch?v=Bno9z3GJkkE
+  book: null
+- id: CiX2lUjPIbI
+  title: Embrace your identity as a Muslim || Ustadh AbdulAziz Al-Haqqan
+  seconds: 112
+  url: https://www.youtube.com/watch?v=CiX2lUjPIbI
+  book: null
+- id: WP-vadLKlUg
+  title: SOK Academy's Elite Programme
+  seconds: 407
+  url: https://www.youtube.com/watch?v=WP-vadLKlUg
+  book: null
+- id: MQR_scSsFaA
+  title: Allah bears witness to this! || Ustadh AbdulAziz Al-Haqqan
+  seconds: 103
+  url: https://www.youtube.com/watch?v=MQR_scSsFaA
+  book: null
+- id: wAwJsZi-SIg
+  title: SOK 27th Live Q&A
+  seconds: 3897
+  url: https://www.youtube.com/watch?v=wAwJsZi-SIg
+  book: null
+- id: 2LMbpdZwMBk
+  title: SOK Elite Programme Student Interview
+  seconds: 1027
+  url: https://www.youtube.com/watch?v=2LMbpdZwMBk
+  book: null
+- id: 8kY71Zf2j4Y
+  title: L3 | Surah Abasa - Zubdah At-Tafsir - SOK | Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 1743
+  url: https://www.youtube.com/watch?v=8kY71Zf2j4Y
+  book: null
+- id: 9QE5l-QrBrQ
+  title: Live Q&A
+  seconds: 2472
+  url: https://www.youtube.com/watch?v=9QE5l-QrBrQ
+  book: null
+- id: E87HNTfZ8nI
+  title: QNA
+  seconds: 1772
+  url: https://www.youtube.com/watch?v=E87HNTfZ8nI
+  book: null
+- id: VjJDtx3QQqg
+  title: Q&A Session
+  seconds: 2427
+  url: https://www.youtube.com/watch?v=VjJDtx3QQqg
+  book: null
+- id: W-mhswneeRc
+  title: Q&A
+  seconds: 3219
+  url: https://www.youtube.com/watch?v=W-mhswneeRc
+  book: null
+- id: cZyWtwfd0nA
+  title: How to Study in SOKAcademy.com (Students of Knowledge Academy) AND Garden of Ilm
+  seconds: 4751
+  url: https://www.youtube.com/watch?v=cZyWtwfd0nA
+  book: null
+- id: fFS6ibJJKn4
+  title: Q&A
+  seconds: 3523
+  url: https://www.youtube.com/watch?v=fFS6ibJJKn4
+  book: null
+- id: rfq_7Vy8N6I
+  title: Setbacks in Seeking Knowledge for Muslim Men | Podcast with Ustadh AbdulAziz Al Haqqan حفظه الله
+  seconds: 1451
+  url: https://www.youtube.com/watch?v=rfq_7Vy8N6I
+  book: null
+- id: vfnlS4z171k
+  title: Q&A
+  seconds: 2088
+  url: https://www.youtube.com/watch?v=vfnlS4z171k
+  book: null
+- id: xmJ7pS4Korg
+  title: An Hour from a Single Day || A Gift From SOKACADEMY.COM
+  seconds: 2796
+  url: https://www.youtube.com/watch?v=xmJ7pS4Korg
+  book: null
+- id: 18STiubWRWQ
+  title: Can you handle this heat? | Jumu'ah Khutba | 19 July 2024 | Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 620
+  url: https://www.youtube.com/watch?v=18STiubWRWQ
+  book: null
+- id: 2KLMiFC13Z8
+  title: Should i pray if the Kutbah has started? || Shaykh Muhammad Hisham Tahiri
+  seconds: 100
+  url: https://www.youtube.com/watch?v=2KLMiFC13Z8
+  book: null
+- id: FPdR-sDi-AY
+  title: Etiquette of Asking Questions to People of Knowledge | Ustadh AbdulAziz al-Haqqan
+  seconds: 540
+  url: https://www.youtube.com/watch?v=FPdR-sDi-AY
+  book: null
+- id: I5ct9ikci0U
+  title: Stay Away From Those Who Warn Against Rabbaniyeen Scholars -Mufti Of Madinah Shaykh Salih As-Suhaymi
+  seconds: 252
+  url: https://www.youtube.com/watch?v=I5ct9ikci0U
+  book: null
+- id: IHR1dPDurhU
+  title: Instant Photos are Permissible & Details Regarding Photography | Imam Ibn Uthaymeen رحمه الله
+  seconds: 216
+  url: https://www.youtube.com/watch?v=IHR1dPDurhU
+  book: null
+- id: KoAVpsFoXR0
+  title: Proofreading Session 2 for the 3 Fundamental Principles
+  seconds: 3018
+  url: https://www.youtube.com/watch?v=KoAVpsFoXR0
+  book: null
+- id: LuWs3yJocaw
+  title: Sh Faris Al-Hammadi
+  seconds: 1223
+  url: https://www.youtube.com/watch?v=LuWs3yJocaw
+  book: null
+- id: MloTot0uNos
+  title: Rushing To Ask Questions To The Sheikh | Ustadh Abdulaziz al-Haqqan حفظه الله
+  seconds: 234
+  url: https://www.youtube.com/watch?v=MloTot0uNos
+  book: null
+- id: R-Lh9AXSALs
+  title: Jumu'ah Khutbah - Virtues and Legislated Acts of Muharram | Ustadh AbdulAziz al-Haqqan
+  seconds: 736
+  url: https://www.youtube.com/watch?v=R-Lh9AXSALs
+  book: null
+- id: TUDoQzKGzdY
+  title: The Heavy Clouds | Ustadh Abdulaziz al-Haqqan حفظه الله
+  seconds: 178
+  url: https://www.youtube.com/watch?v=TUDoQzKGzdY
+  book: null
+- id: W_5HhTXRTMA
+  title: Memorise the I’rab | Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 385
+  url: https://www.youtube.com/watch?v=W_5HhTXRTMA
+  book: null
+- id: YDg290t6_SM
+  title: Ruling on NOT MAKING Istinja after Urination | Shaykh Muhammad Hisham Tahiri
+  seconds: 93
+  url: https://www.youtube.com/watch?v=YDg290t6_SM
+  book: null
+- id: o3cBeGQEqfo
+  title: Making a Quran translation (of the meanings) in English based on Tafseer As-Si’di
+  seconds: 121
+  url: https://www.youtube.com/watch?v=o3cBeGQEqfo
+  book: null
+- id: r2QooDjowhc
+  title: Rulings and Virtues of Dhu al-Hijjah | Ustadh Abdulaziz al-Haqqan
+  seconds: 2148
+  url: https://www.youtube.com/watch?v=r2QooDjowhc
+  book: null
+- id: uwWBtlfHuNc
+  title: '"I will sit with women but I will control myself" | Ustadh AbdulAziz Al-Haqqan حفظه الله'
+  seconds: 417
+  url: https://www.youtube.com/watch?v=uwWBtlfHuNc
+  book: null
+- id: zdOHrqOD6mU
+  title: 'Details: Who''s Meant Here? | Ustadh AbdulAziz Al-Haqqan'
+  seconds: 228
+  url: https://www.youtube.com/watch?v=zdOHrqOD6mU
+  book: null
+- id: -KzfPU521pw
+  title: What Books do you recommend? | AbdulAziz al-Haqqan
+  seconds: 138
+  url: https://www.youtube.com/watch?v=-KzfPU521pw
+  book: null
+- id: ANjvaUIRxXw
+  title: The Ridiculous Claims we see on Media | AbdulAziz Al-Haqqan حفظه الله
+  seconds: 157
+  url: https://www.youtube.com/watch?v=ANjvaUIRxXw
+  book: null
+- id: GGzTP64hSyQ
+  title: Can we hold a 2nd Jummah due to Class? | Shaykh Muhammad Hisham At Tahiri حفظه الله
+  seconds: 159
+  url: https://www.youtube.com/watch?v=GGzTP64hSyQ
+  book: null
+- id: UevbrTZaRi0
+  title: This is the best of the 2 types of Jihaad
+  seconds: 65
+  url: https://www.youtube.com/watch?v=UevbrTZaRi0
+  book: null
+- id: qchsuIMAs34
+  title: Can a person give a gift to someone randomly taking a survey? | Ustadh AbdulAziz Al Haqqan حفظه الله
+  seconds: 71
+  url: https://www.youtube.com/watch?v=qchsuIMAs34
+  book: null
+- id: rcwtvycJC4c
+  title: The Truth About Sheikh Sulayman al-Ruhayli | Sheikh Daghash al-Ajami حفظه الله
+  seconds: 441
+  url: https://www.youtube.com/watch?v=rcwtvycJC4c
+  book: null
