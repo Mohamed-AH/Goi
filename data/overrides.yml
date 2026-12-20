@@ -1,0 +1,12 @@
+# Per-video fixes. People own this file; the scripts never write to it.
+#
+# videos:
+#   VIDEO_ID:
+#     book: kitab-at-tawheed      # place it in a book
+#     number: 12                  # its lesson number in that book
+#     title: "Chapter on ..."      # better title for lists
+#     source_lesson: VIDEO_ID     # for a clip: the full lesson it was cut from
+#     takeaways: ["...", "..."]
+#     chapters: [["0:00", "Introduction"], ["12:30", "The first condition"]]
+#     hidden: true
+videos: {}

@@ -1,0 +1,58 @@
+name: Sync from YouTube
+
+# Every morning (06:00 Riyadh time) and whenever someone presses "Run workflow":
+# read the channel, add new uploads to data/videos.json, and open one pull request.
+# Nothing reaches the live site until a person merges that pull request.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-youtube
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          # Used only when no YouTube API key is set: reads the public channel pages.
+          pip install yt-dlp
+      - name: Read the channel
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: python scripts/ingest.py
+      - name: Check the data
+        run: python scripts/check.py
+      - name: Build the site (catches anything that would break the deploy)
+        run: python scripts/build.py
+      - name: Read the summary
+        id: sum
+        run: |
+          echo "title=$(cat .ingest-title.txt)" >> "$GITHUB_OUTPUT"
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync/youtube
+          delete-branch: true
+          commit-message: "Sync from YouTube: ${{ steps.sum.outputs.title }}"
+          title: "${{ steps.sum.outputs.title }}"
+          body-path: .ingest-summary.md
+          add-paths: |
+            data/videos.json
+            data/inbox.yml
+            data/shorts/raw.tsv
+            data/shorts/shorts-topics.csv
+            data/shorts/shorts-topics.json
+          labels: youtube-sync

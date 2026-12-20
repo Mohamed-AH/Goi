@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+.ingest-summary.md
+.ingest-title.txt
+.DS_Store

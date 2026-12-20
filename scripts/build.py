@@ -1,0 +1,954 @@
+"""Build the static site into dist/.
+
+    python scripts/build.py            # full site for Cloudflare Pages
+    python scripts/build.py --preview  # links end in index.html (for file previews)
+
+No framework and no server: every book, collection and lesson gets a real HTML page,
+and the browser-side scripts add search, progress and the player.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import re
+import shutil
+import sys
+from collections import OrderedDict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import catalog as C  # noqa: E402
+
+ROOT = C.ROOT
+SRC = ROOT / "src"
+OUT = ROOT / "dist"
+
+h = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
+
+FORMAT_NAMES = OrderedDict([
+    ("lesson", "Full lessons"), ("dawrah", "Dawrah sessions"), ("answer", "Q&A answers"),
+    ("lecture", "Lectures"), ("benefit", "Benefits"), ("short", "Shorts"), ("other", "Other"),
+])
+
+MARK = ('<svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="currentColor" '
+        'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M32 15C24 9 13 9 5 12v28c8-3 19-3 27 3 8-6 19-6 27-3V12c-8-3-19-3-27 3z"/>'
+        '<path d="M32 15v28"/>'
+        '<path d="M10 18c5-1.3 10-1.3 16 1M10 24c5-1.3 10-1.3 16 1M10 30c5-1.3 10-1.3 16 1"/>'
+        '<path d="M54 18c-5-1.3-10-1.3-16 1M54 24c-5-1.3-10-1.3-16 1M54 30c-5-1.3-10-1.3-16 1"/>'
+        '<path d="M32 14c-.6-4.5-3-7.5-7-9M32 14c.6-4.5 3-7.5 7-9"/>'
+        '<path d="M26.5 6.2c-2.4.1-3.8-1.1-4.3-2.9 2.3-.3 3.9.6 4.3 2.9zM37.5 6.2c2.4.1 3.8-1.1 4.3-2.9-2.3-.3-3.9.6-4.3 2.9z"/>'
+        '</g></svg>')
+
+
+class Site:
+    def __init__(self, preview: bool):
+        self.preview = preview
+        self.cat = C.load_catalog()
+        self.cfg = C.load_yaml("site.yml")
+        self.pages: list[str] = []
+        self.today = dt.date.today().isoformat()
+        it = self.cat.items
+        self.visible = {k: v for k, v in it.items() if not v.hidden}
+
+    # ------------------------------------------------------------ helpers
+    def write(self, path: str, body: str, *, title: str, desc: str = "", cls: str = "", head: str = "",
+              nav: str = ""):
+        depth = path.count("/")
+        root = "/" if path == "404.html" else "../" * depth
+        self._root = root
+        full = OUT / path
+        full.parent.mkdir(parents=True, exist_ok=True)
+        page_title = f"{title} · {self.cfg['name']}" if title != self.cfg["name"] else title
+        canon = self.cfg["base_url"].rstrip("/") + "/" + path.replace("index.html", "")
+        robots = '<meta name="robots" content="noindex">' if self.cfg.get("noindex") else ""
+        doc = f"""<!DOCTYPE html>
+<html lang="en" data-root="{root}"{' data-ix="index.html"' if self.preview else ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{h(page_title)}</title>
+<meta name="description" content="{h(desc or self.cfg['tagline'])}">
+{robots}
+<link rel="canonical" href="{h(canon)}">
+<meta property="og:title" content="{h(page_title)}">
+<meta property="og:description" content="{h(desc or self.cfg['tagline'])}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{root}assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="New lessons" href="{root}feed.xml">
+<script>try{{var t=localStorage.getItem('goi:theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+{head}
+</head>
+<body class="{cls}">
+<a class="skip" href="#main">Skip to content</a>
+{self.header(nav)}
+<main id="main">
+{body}
+</main>
+{self.footer()}
+<script src="{root}assets/js/app.js" defer></script>
+</body>
+</html>
+"""
+        full.write_text(doc, encoding="utf-8")
+        self.pages.append(path)
+
+    def u(self, target: str = "") -> str:
+        """Relative link from the page being written. target is a site path like 'books/x/'."""
+        t, _, frag = target.lstrip("/").partition("#")
+        if self.preview and (t == "" or t.endswith("/")):
+            t += "index.html"
+        return (self._root or "./") + t + ("#" + frag if frag else "")
+
+    def header(self, nav: str) -> str:
+        links = [("books/", "Books", "books"), ("dawrah/", "Dawrahs", "dawrah"),
+                 ("crystal-clear/", "Crystal Clear", "crystal"), ("questions/", "Questions", "questions"),
+                 ("lessons/", "Search", "search"), ("mine/", "My study", "mine")]
+        items = "".join(
+            f'<a href="{self.u(p)}"{" aria-current=page" if nav == k else ""}>{n}</a>' for p, n, k in links)
+        return f"""<header class="top">
+ <div class="top-in">
+  <a class="brand" href="{self.u('')}" aria-label="{h(self.cfg['name'])}, home">{MARK}<span class="wm">Garden of Ilm</span><span class="wm-ar" lang="ar">{h(self.cfg['ar'])}</span></a>
+  <nav class="nav" aria-label="Main">{items}</nav>
+  <button class="theme" type="button" aria-label="Switch light or dark" data-theme-toggle><span></span></button>
+ </div>
+</header>"""
+
+    def footer(self) -> str:
+        return f"""<footer class="foot">
+ <div class="foot-in">
+  <div class="foot-mark">{MARK}<div><b>Garden of Ilm</b> <span lang="ar">{h(self.cfg['ar'])}</span><br>Lessons of {h(self.cfg['teacher'])}, in English, upon the way of the Salaf.</div></div>
+  <div class="foot-links">
+   <a href="{self.u('start/')}">Start here</a><a href="{self.u('books/')}">Books</a><a href="{self.u('questions/')}">Questions</a>
+   <a href="{self.u('about/')}">About</a><a href="{h(self.cfg['channel'])}" rel="noopener">YouTube channel ↗</a>
+  </div>
+  <p class="foot-note">Every lesson is free. Videos play from the Garden of Ilm YouTube channel.</p>
+ </div>
+</footer>"""
+
+    def thumb(self, vid: str, alt: str = "", size: str = "mqdefault") -> str:
+        return (f'<img class="th" src="https://i.ytimg.com/vi/{h(vid)}/{size}.jpg" alt="{h(alt)}" loading="lazy" '
+                f'decoding="async" width="320" height="180" onerror="this.remove()">')
+
+    def wlink(self, vid: str, ctx: str = "") -> str:
+        """Link to a lesson page. File previews skip the 800 short pages and open YouTube instead."""
+        if self.preview and self.cat.items[vid].kind == "short":
+            return f"https://www.youtube.com/shorts/{vid}"
+        return self.u("watch/" + vid + "/") + ctx
+
+    def book(self, slug):
+        return self.cat.books_by_slug.get(slug)
+
+    def lesson_count(self, b) -> int:
+        """Lessons in the longest English explanation: the size of the course, not the sum of copies."""
+        en = [s for s in b["sections"] if s["lang"] == "en"]
+        return max([max(len(s["ids"]), s["expected"]) for s in en] or [0])
+
+    def explanations(self, b) -> int:
+        return len([s for s in b["sections"] if s["lang"] == "en"])
+
+    def book_seconds(self, b) -> int:
+        return sum(self.cat.items[v].seconds for s in b["sections"] if s["lang"] == "en" for v in s["ids"])
+
+    def row(self, vid: str, num=None, label=None, meta="", ctx="") -> str:
+        it = self.cat.items[vid]
+        n = num if num is not None else (it.number or "")
+        lab = label or self.title(vid)
+        dur = C.fmt_duration(it.seconds)
+        return (f'<li class="row" data-vid="{h(vid)}"><a href="{self.wlink(vid, ctx)}">'
+                f'<span class="num">{h(n)}</span><span class="rt">{h(lab)}'
+                f'{f"<small>{h(meta)}</small>" if meta else ""}</span>'
+                f'<span class="dur">{h(dur)}</span><span class="tick" aria-hidden="true"></span></a></li>')
+
+    # ------------------------------------------------------------ pages
+    def build(self):
+        if OUT.exists():
+            shutil.rmtree(OUT)
+        OUT.mkdir()
+        shutil.copytree(SRC, OUT / "assets")
+        self.home()
+        self.books_index()
+        for b in self.cat.books:
+            self.book_page(b)
+        self.dawrah_index()
+        for c in self.cat.collections:
+            if c.get("hidden"):
+                continue
+            if c["slug"] == "crystal-clear":
+                self.crystal_clear(c)
+            elif c.get("type") == "dawrah":
+                self.dawrah_page(c)
+            else:
+                self.series_page(c)
+        self.questions()
+        self.archive()
+        self.start()
+        self.about()
+        self.mine()
+        self.not_found()
+        for vid in self.visible:
+            if not (self.preview and self.cat.items[vid].kind == "short"):
+                self.watch(vid)
+        self.data_files()
+        print(f"Built {len(self.pages)} pages into {OUT.relative_to(ROOT)}/")
+        if self.cat.problems:
+            print("Problems found:\n  " + "\n  ".join(self.cat.problems))
+
+    # ---------------------------------------------------------------- home
+    def home(self):
+        self._root = ""
+        cat, cfg = self.cat, self.cfg
+        lessons = [i for i in self.visible.values() if i.kind != "short"]
+        shorts = [i for i in self.visible.values() if i.kind == "short"]
+        n_books = len([b for b in cat.books if any(s["lang"] == "en" for s in b["sections"])])
+        n_lessons = self.total_lessons()
+        cc = cat.coll_by_slug["crystal-clear"]
+        fd = cat.coll_by_slug["foundational-1445"]
+        cc_sec = sum(cat.items[v].seconds for v in cc["ids"])
+        fd_sec = sum(cat.items[v].seconds for v in fd["ids"])
+        mods = "".join(
+            f'<li><a href="{self.u("books/" + m["book"] + "/")}">{h(self.book(m["book"])["title"])}</a>'
+            f'<span>{len(m["ids"])}</span></li>' for m in fd["module_list"])
+        start = "".join(self.start_step(i, s, compact=True) for i, s in enumerate(cfg["start_path"], 1))
+        shelf = "".join(self.spine(b) for b in cat.books if any(s["lang"] == "en" for s in b["sections"]))
+        topics = self.topic_tree()
+        tlist = "".join(
+            f'<li><a href="{self.u("questions/")}#{self.slug(t)}"><span>{h(t)}</span><b>{n}</b></a></li>'
+            for t, (n, _) in topics.items() if t not in ("Unsorted",))
+        recent_shorts = [cat.items[v] for v in cat.shorts_order if v in self.visible and not cat.items[v].sensitive][:8]
+        qs = "".join(
+            f'<li><a href="{self.wlink(i.id)}"><span class="q">{h(i.label)}</span>'
+            f'<small>{h(i.topic or "")}</small></a></li>' for i in recent_shorts)
+        body = f"""
+<section class="hero">
+ <div class="lattice" aria-hidden="true"></div>
+ <div class="wrap hero-in">
+  <p class="kicker rise">Lessons of {h(cfg['teacher'])} <span lang="ar" class="ar-inline">حفظه الله</span></p>
+  <h1 class="rise">{h(cfg['tagline'])}</h1>
+  <form class="bigsearch rise" action="{self.u('lessons/')}" role="search">
+   <label class="sr" for="q">Search the lessons</label>
+   <input id="q" name="q" type="search" autocomplete="off" placeholder="Search a book, a topic or a question: tawheed, wudu, riba…">
+   <button type="submit">Search</button>
+  </form>
+  <p class="stats rise"><b>{n_books}</b> books <i></i> <b>{n_lessons:,}</b> lessons <i></i> <b>{len(shorts)}</b> short answers <i></i> all free</p>
+  <div class="continue" data-continue hidden></div>
+ </div>
+</section>
+
+<section class="wrap flagships">
+ <a class="flag oxblood" href="{self.u('crystal-clear/')}" data-progress="{h(' '.join(cc['ids']))}">
+  <span class="flag-k">Flagship series</span>
+  <span class="flag-t">Replying Crystal Clear to the People of Takfeer</span>
+  <span class="flag-m">{len(cc['ids'])} parts · {C.fmt_hours(cc_sec)} · {len(cc['clip_ids'])} short benefits</span>
+  <span class="flag-d">{h(cc['intro'])}</span>
+  <span class="bar"><i></i></span>
+  <span class="flag-go" data-go>Start with Part 1</span>
+ </a>
+ <div class="flag grove" data-progress="{h(' '.join(fd['ids']))}">
+  <a class="flag-link" href="{self.u('dawrah/foundational-1445/')}">
+   <span class="flag-k">Dawrah · {h(fd['year'])}</span>
+   <span class="flag-t">The Foundational Dawrah</span>
+   <span class="flag-m">15 days · {len(fd['ids'])} sessions · {len(fd['module_list'])} texts · {C.fmt_hours(fd_sec)}</span>
+   <span class="bar"><i></i></span>
+  </a>
+  <ol class="mods">{mods}</ol>
+ </div>
+</section>
+
+<section class="wrap band">
+ <div class="band-h"><h2>Start here</h2><a href="{self.u('start/')}">The path for newcomers</a></div>
+ <ol class="steps">{start}</ol>
+</section>
+
+<section class="shelf-band">
+ <div class="wrap band-h"><h2>The shelf</h2><a href="{self.u('books/')}">All {n_books} books by science</a></div>
+ <div class="shelf scroller" tabindex="0" aria-label="Books">{shelf}</div>
+</section>
+
+<section class="wrap band two">
+ <div>
+  <div class="band-h"><h2>Questions, answered short</h2><a href="{self.u('questions/')}">{len(shorts)} answers by topic</a></div>
+  <ul class="topics">{tlist}</ul>
+ </div>
+ <div>
+  <div class="band-h"><h2>Newest answers</h2></div>
+  <ul class="qlist">{qs}</ul>
+ </div>
+</section>
+
+<section class="why">
+ <div class="wrap">
+  <p class="ar-big" lang="ar">روضة العلم</p>
+  <blockquote>{h(cfg['why'])}</blockquote>
+  <p class="why-by">Garden of Ilm · {h(cfg['teacher'])}</p>
+ </div>
+</section>
+"""
+        self.write("index.html", body, title=cfg["name"], cls="home",
+                   desc=f"{cfg['tagline']} {n_books} classical texts, the Foundational Dawrah, Crystal Clear Reply "
+                        f"and {len(shorts)} short answers from {cfg['teacher']}.")
+
+    def total_lessons(self) -> int:
+        """Unique lessons known, plus the YouTube count for series not read yet."""
+        seen, extra = set(), 0
+        for b in self.cat.books:
+            for s in b["sections"]:
+                if s["lang"] != "en":
+                    continue
+                seen.update(s["ids"])
+                if not s["ids"]:
+                    extra += s["expected"]
+        seen.update(self.cat.coll_by_slug["crystal-clear"]["ids"])
+        return len(seen) + extra
+
+    def book_playlists(self) -> set:
+        out = set()
+        for b in self.cat.books:
+            for s in b["sections"]:
+                if s["lang"] == "en":
+                    out.update(s["playlists"])
+        for c in self.cat.collections:
+            if c.get("type") in ("flagship", "dawrah"):
+                out.update(c.get("playlists", []))
+        return out
+
+    @staticmethod
+    def slug(s: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "-", C.fold(s)).strip("-")
+
+    def spine(self, b, tall=False) -> str:
+        n = self.lesson_count(b)
+        hgt = 168 + min(n, 90) * 1.3
+        wid = 42 + min(n, 90) * 0.28
+        sci = self.cat.sciences.get(b["science"], {}).get("name", "")
+        ids = " ".join(v for s in b["sections"] if s["lang"] == "en" for v in s["ids"])
+        return (f'<a class="spine" href="{self.u("books/" + b["slug"] + "/")}" data-level="{h(b["level"])}" '
+                f'data-progress="{h(ids)}" style="--tint:{h(b.get("tint", "#2a2a2a"))};--h:{hgt:.0f}px;--w:{wid:.0f}px">'
+                f'<span class="sp-ar" lang="ar">{h(b.get("ar", ""))}</span>'
+                f'<span class="sp-t">{h(b["title"])}</span>'
+                f'<span class="sp-n">{n or ""}</span><span class="sp-band"><i></i></span>'
+                f'<span class="sr">{h(sci)}, {n} lessons</span></a>')
+
+    def start_step(self, i, s, compact=False) -> str:
+        if s.get("book"):
+            b = self.book(s["book"])
+            link, title, ar, n = "books/" + b["slug"] + "/", b["title"], b.get("ar", ""), self.lesson_count(b)
+            meta = f'{h(b.get("en", ""))}'
+            k = self.explanations(b)
+            ex = f" · {k} explanations" if k > 1 else ""
+        else:
+            c = self.cat.coll_by_slug[s["collection"]]
+            link, title, ar, n = "dawrah/" + c["slug"] + "/", c["title"], c.get("ar", ""), len(c["ids"])
+            meta = h(c.get("year", ""))
+            ex = ""
+        return (f'<li class="step"><a href="{self.u(link)}"><span class="step-n">{i}</span>'
+                f'<span class="step-t">{h(title)}</span><span class="step-m">{meta}</span>'
+                + ("" if compact else '<span class="step-note">' + h(s.get("note", "")) + '</span>') +
+                f'<span class="step-c">{n} lessons{ex}</span></a></li>')
+
+    def topic_tree(self):
+        tree: "OrderedDict[str, tuple]" = OrderedDict()
+        raw = {}
+        for vid in self.cat.shorts_order:
+            it = self.cat.items[vid]
+            if it.hidden:
+                continue
+            t = it.topic or "Unsorted"
+            raw.setdefault(t, OrderedDict()).setdefault(it.subtopic or t, []).append(vid)
+        order = sorted(raw, key=lambda t: (t == "Unsorted", t == "About the channel",
+                                           -sum(len(v) for v in raw[t].values())))
+        for t in order:
+            subs = OrderedDict(sorted(raw[t].items(), key=lambda kv: -len(kv[1])))
+            tree[t] = (sum(len(v) for v in subs.values()), subs)
+        return tree
+
+    # ---------------------------------------------------------------- books
+    def books_index(self):
+        self._root = "../"
+        cat = self.cat
+        levels = "".join(f'<button type="button" data-level="{k}">{h(v)}</button>' for k, v in cat.levels.items())
+        rows = []
+        for key, sci in cat.sciences.items():
+            bs = [b for b in cat.books if b["science"] == key and any(s["lang"] == "en" for s in b["sections"])]
+            if not bs:
+                continue
+            rows.append(f"""<section class="shelf-row" id="{key}">
+ <header><h2>{h(sci['name'])}</h2><p class="ar" lang="ar">{h(sci['ar'])}</p><p>{h(sci['blurb'])}</p></header>
+ <div class="shelf">{''.join(self.spine(b) for b in bs)}</div>
+</section>""")
+        de = [b for b in cat.books if any(s["lang"] == "de" for s in b["sections"])]
+        de_html = "".join(
+            f'<li><a href="{self.u("books/" + b["slug"] + "/")}#deutsch">{h(b["title"])}</a></li>' for b in de)
+        body = f"""
+<section class="wrap page-h">
+ <h1>Books</h1>
+ <p class="lede">Every text the Ustadh teaches on the channel, one spine each, however many playlists it is spread across on YouTube. The thin gold band on a spine fills as you finish its lessons.</p>
+ <div class="chips" data-level-filter role="group" aria-label="Filter by level"><button type="button" data-level="" aria-pressed="true">All levels</button>{levels}</div>
+</section>
+<div class="wrap shelves">{''.join(rows)}</div>
+<section class="wrap band">
+ <div class="band-h"><h2>Auf Deutsch</h2></div>
+ <ul class="inline-list">{de_html}</ul>
+</section>"""
+        self.write("books/index.html", body, title="Books", nav="books",
+                   desc="The classical texts taught on Garden of Ilm, by science and level.")
+
+    def book_page(self, b):
+        self._root = "../../"
+        cat = self.cat
+        sci = cat.sciences.get(b["science"], {})
+        en_ids = [v for s in b["sections"] if s["lang"] == "en" for v in s["ids"]]
+        secs = []
+        tabs = []
+        for i, s in enumerate(b["sections"]):
+            sid = "deutsch" if s["lang"] == "de" else f"ed{i + 1}"
+            count = len(s["ids"]) or s["expected"]
+            tabs.append(f'<a href="#{sid}" class="tab">{h(s["label"])} <span>{count}</span></a>')
+            if s["ids"]:
+                lis = "".join(self.row(v, num=cat.items[v].number if cat.items[v].book == b["slug"] else n,
+                                       label=self.row_label(v, b), meta=self.dayline(v))
+                              for n, v in enumerate(s["ids"], 1))
+                missing = s["expected"] - len(s["ids"])
+                more = (f'<p class="note">{missing} more on YouTube arrive with the next sync.</p>'
+                        if missing > 2 else "")
+                inner = f'<ol class="rows">{lis}</ol>{more}'
+            else:
+                pl = s["playlists"][0] if s["playlists"] else ""
+                inner = (f'<div class="pending"><p>{s["expected"]} lessons. The lesson list arrives with the next sync '
+                         f'from YouTube; until then you can follow them in order there.</p>'
+                         f'<a class="btn ghost" href="https://www.youtube.com/playlist?list={h(pl)}" rel="noopener">'
+                         f'Open the playlist on YouTube ↗</a></div>')
+            secs.append(f'<section class="edition" id="{sid}"{" lang=de" if s["lang"] == "de" else ""}>'
+                        f'<h2>{h(s["label"])}<span>{count} {"lessons" if count != 1 else "lesson"}</span></h2>{inner}</section>')
+        sec = self.book_seconds(b)
+        n = self.lesson_count(b)
+        facts = [f"<dt>Science</dt><dd><a href='{self.u('books/')}#{b['science']}'>{h(sci.get('name', ''))}</a></dd>",
+                 f"<dt>Level</dt><dd>{h(cat.levels.get(b['level'], ''))}</dd>"]
+        if b.get("author"):
+            facts.insert(0, f"<dt>Author</dt><dd>{h(b['author'])}</dd>")
+        k = self.explanations(b)
+        facts.append(f"<dt>Lessons</dt><dd>{n}{' · ' + C.fmt_hours(sec) if sec else ''}</dd>")
+        if k > 1:
+            facts.append(f"<dt>Explanations</dt><dd>{k} on the channel</dd>")
+        dawrahs = [c for c in cat.collections if c.get("module_list") and any(m["book"] == b["slug"] for m in c["module_list"])]
+        dlinks = "".join(f'<a class="pill" href="{self.u("dawrah/" + c["slug"] + "/")}">Part of {h(c["title"])}, {h(c.get("year", ""))}</a>' for c in dawrahs)
+        body = f"""
+<section class="book-h" style="--tint:{h(b.get('tint', '#2a2a2a'))}" data-progress="{h(' '.join(en_ids))}">
+ <div class="wrap book-h-in">
+  <p class="crumbs"><a href="{self.u('books/')}">Books</a> / <a href="{self.u('books/')}#{b['science']}">{h(sci.get('name', ''))}</a></p>
+  <p class="ar-title" lang="ar">{h(b.get('ar', ''))}</p>
+  <h1>{h(b['title'])}</h1>
+  {f"<p class='en'>{h(b['en'])}</p>" if b.get('en') else ''}
+  <dl class="facts">{''.join(facts)}</dl>
+  <div class="book-act"><a class="btn" data-resume href="{self.u('watch/' + en_ids[0] + '/') if en_ids else '#ed1'}">{'Start with lesson 1' if en_ids else 'See the lessons'}</a><span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
+  {dlinks}
+ </div>
+</section>
+<div class="wrap">
+ {f'<nav class="tabs" aria-label="Explanations of this text">{"".join(tabs)}</nav>' if len(tabs) > 1 else ''}
+ {''.join(secs)}
+</div>"""
+        self.write(f"books/{b['slug']}/index.html", body, title=b["title"], nav="books",
+                   desc=f"{b['title']} ({b.get('en', '')}) by {b.get('author', '')}: {n} lessons in English with {self.cfg['teacher']}.")
+
+    def title(self, vid) -> str:
+        """The name a lesson goes by everywhere on the site."""
+        it = self.cat.items[vid]
+        if "crystal-clear" in it.collections and vid in self.cat.coll_by_slug["crystal-clear"]["ids"]:
+            return self.cc_label(vid)
+        if C.dawrah_day(it.title):
+            return self.dawrah_title(vid)
+        return it.label
+
+    def row_label(self, vid, b) -> str:
+        if C.dawrah_day(self.cat.items[vid].title):
+            n = C.lesson_number(self.cat.items[vid].title)
+            return f"Lesson {n}" if n else "Session"
+        lab = self.cat.items[vid].label
+        lab = re.sub(r"^\s*(lesson|lektion|folge)\s*\d+\s*[:|-]?\s*", "", lab, flags=re.I)
+        return lab or self.cat.items[vid].label
+
+    # -------------------------------------------------------------- dawrahs
+    def dawrah_index(self):
+        self._root = "../"
+        cs = [c for c in self.cat.collections if c.get("type") == "dawrah" and not c.get("hidden")]
+        cs.sort(key=lambda c: (c.get("status") != "live", c.get("slug") != "foundational-1445"))
+        rows = []
+        for c in cs:
+            n = len(c["ids"]) or c["expected"]
+            live = '<span class="live">Live now</span>' if c.get("status") == "live" else ""
+            rows.append(f"""<li class="drow {h(c.get('colour', 'ink'))}"><a href="{self.u('dawrah/' + c['slug'] + '/')}">
+ <span class="dy">{h(c.get('year', ''))}</span>
+ <span class="dt">{h(c['title'])}{live}</span>
+ <span class="dm">{n} sessions{' · ' + str(len(c['module_list'])) + ' texts' if c.get('module_list') else ''}{' · with ' + h(c['partner']) if c.get('partner') else ''}</span>
+ <span class="dd">{h(c.get('intro', ''))}</span></a></li>""")
+        series = [c for c in self.cat.collections if c.get("type") == "series" and not c.get("hidden")]
+        srows = "".join(f'<li><a href="{self.u("series/" + c["slug"] + "/")}"><span>{h(c["title"])}</span>'
+                        f'<b>{len(c["ids"]) or c["expected"]}</b></a></li>' for c in series)
+        body = f"""
+<section class="wrap page-h">
+ <h1>Dawrahs</h1>
+ <p class="lede">Intensive courses taught over days: a set of texts, in a set order, from the first session to the last. Pick one and the site keeps your place.</p>
+</section>
+<div class="wrap"><ol class="dlist">{''.join(rows)}</ol></div>
+<section class="wrap band"><div class="band-h"><h2>Other series</h2></div><ul class="topics">{srows}</ul></section>"""
+        self.write("dawrah/index.html", body, title="Dawrahs", nav="dawrah",
+                   desc="The Foundational Dawrah, the Ramadan Dawrahs and the live special lessons.")
+
+    def dawrah_page(self, c):
+        self._root = "../../"
+        cat = self.cat
+        ids = c["ids"]
+        secs = sum(cat.items[v].seconds for v in ids)
+        ctx = f"?c={c['slug']}"
+        views = ""
+        if c.get("module_list"):
+            mods = []
+            for i, m in enumerate(c["module_list"], 1):
+                b = self.book(m["book"])
+                lis = "".join(self.row(v, num=n, label=self.dawrah_label(v, b), meta=self.dayline(v), ctx=ctx)
+                              for n, v in enumerate(m["ids"], 1))
+                mods.append(f"""<section class="module" data-progress="{h(' '.join(m['ids']))}">
+ <header><span class="mod-n">{i}</span><div><h3><a href="{self.u('books/' + b['slug'] + '/')}">{h(b['title'])}</a></h3>
+ <p>{h(b.get('en', ''))}{' · ' + h(b['author']) if b.get('author') else ''}</p></div>
+ <span class="mod-c">{len(m['ids'])} {'sessions' if len(m['ids']) != 1 else 'session'}</span><span class="bar"><i></i></span></header>
+ <ol class="rows">{lis}</ol></section>""")
+            days = OrderedDict()
+            for v in ids:
+                d = C.dawrah_day(cat.items[v].title)
+                days.setdefault(d[0] if d else 0, []).append(v)
+            dhtml = []
+            for d, vs in days.items():
+                lis = "".join(self.row(v, num=(C.dawrah_day(cat.items[v].title) or (0, ""))[1],
+                                       label=self.dawrah_title(v), ctx=ctx) for v in vs)
+                dhtml.append(f'<section class="day"><h3>{"Day " + str(d) if d else "Introduction"}</h3><ol class="rows">{lis}</ol></section>')
+            intro = "".join(self.row(v, num="·", ctx=ctx) for v in c.get("intro_ids", []))
+            views = f"""
+<div class="viewtabs" role="tablist" aria-label="View">
+ <button role="tab" aria-selected="true" aria-controls="by-text" id="t-text">By text</button>
+ <button role="tab" aria-selected="false" aria-controls="by-day" id="t-day">Day by day</button>
+</div>
+{f'<ol class="rows intro-row">{intro}</ol>' if intro else ''}
+<div id="by-text" role="tabpanel" aria-labelledby="t-text" class="modules">{''.join(mods)}</div>
+<div id="by-day" role="tabpanel" aria-labelledby="t-day" class="days" hidden>{''.join(dhtml)}</div>"""
+        else:
+            if ids:
+                views = f'<ol class="rows">{"".join(self.row(v, num=n, ctx=ctx) for n, v in enumerate(ids, 1))}</ol>'
+            else:
+                views = self.pending(c)
+        first = ids[0] if ids else None
+        live = '<span class="live">Live now</span>' if c.get("status") == "live" else ""
+        body = f"""
+<section class="coll-h {h(c.get('colour', 'ink'))}" data-progress="{h(' '.join(ids))}">
+ <div class="lattice" aria-hidden="true"></div>
+ <div class="wrap coll-h-in">
+  <p class="crumbs"><a href="{self.u('dawrah/')}">Dawrahs</a>{' / ' + h(c.get('year', '')) if c.get('year') else ''}</p>
+  <h1>{h(c['title'])}{live}</h1>
+  {f"<p class='sub'>{h(c['sub'])}</p>" if c.get('sub') else ''}
+  <p class="lede">{h(c.get('intro', ''))}</p>
+  <p class="coll-m"><b>{len(ids) or c['expected']}</b> sessions{f" <i></i> <b>{len(c['module_list'])}</b> texts" if c.get('module_list') else ''}{f' <i></i> <b>{C.fmt_hours(secs)}</b>' if secs else ''}{' <i></i> with ' + h(c['partner']) if c.get('partner') else ''}</p>
+  <div class="book-act">{f'<a class="btn" data-resume data-ctx="{ctx}" href="{self.wlink(first)}{ctx}">Start with session 1</a>' if first else ''}<span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
+ </div>
+</section>
+<div class="wrap coll-body">{views}</div>"""
+        self.write(f"dawrah/{c['slug']}/index.html", body, title=c["title"], nav="dawrah",
+                   desc=c.get("intro", c["title"]))
+
+    def pending(self, c) -> str:
+        pl = (c.get("playlists") or [""])[0]
+        return (f'<div class="pending"><p>{c["expected"]} videos. The list arrives with the next sync from YouTube.</p>'
+                f'<a class="btn ghost" href="https://www.youtube.com/playlist?list={h(pl)}" rel="noopener">Open the playlist on YouTube ↗</a></div>')
+
+    def dawrah_label(self, vid, b) -> str:
+        t = self.cat.items[vid].label
+        t = re.sub(r"^(The )?" + re.escape(b["title"]) + r"\s*", "", t, flags=re.I)
+        n = C.lesson_number(self.cat.items[vid].title)
+        return f"Lesson {n}" if n else (t or "Session")
+
+    def dawrah_title(self, vid) -> str:
+        it = self.cat.items[vid]
+        b = self.book(it.book) if it.book else None
+        n = C.lesson_number(it.title)
+        return f"{b['title']}{', lesson ' + str(n) if n else ''}" if b else it.label
+
+    def dayline(self, vid) -> str:
+        d = C.dawrah_day(self.cat.items[vid].title)
+        return f"Day {d[0]}, session {d[1]}" if d else ""
+
+    def crystal_clear(self, c):
+        self._root = "../"
+        cat = self.cat
+        ids = c["ids"]
+        secs = sum(cat.items[v].seconds for v in ids)
+        ctx = "?c=crystal-clear"
+        parts = "".join(
+            self.row(v, num=C.lesson_number(cat.items[v].title) or n, ctx=ctx,
+                     label=self.cc_label(v)) for n, v in enumerate(ids, 1))
+        clips = "".join(self.row(v, num="", ctx="") for v in c["clip_ids"])
+        missing = c["clips_expected"] - len(c["clip_ids"])
+        body = f"""
+<section class="coll-h oxblood cc" data-progress="{h(' '.join(ids))}">
+ <div class="wrap coll-h-in">
+  <p class="crumbs">Flagship series</p>
+  <p class="ar-title" lang="ar">{h(c.get('ar', ''))}</p>
+  <h1>Replying <em>Crystal Clear</em> to the People of Takfeer</h1>
+  <p class="lede">{h(c['intro'])}</p>
+  <p class="coll-m"><b>{len(ids)}</b> parts <i></i> <b>{C.fmt_hours(secs)}</b> <i></i> <b>{len(c['clip_ids'])}</b> short benefits</p>
+  <div class="book-act"><a class="btn" data-resume data-ctx="{ctx}" href="{self.u('watch/' + ids[0] + '/')}{ctx}">Start with Part 1</a><span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
+ </div>
+</section>
+<div class="wrap two-col">
+ <section><h2 class="h2">The parts, in order</h2><ol class="rows parts">{parts}</ol></section>
+ <aside><h2 class="h2">Benefits from the series</h2><p class="note">Short extracts, a few minutes each. A good way in before Part 1.</p><ol class="rows small">{clips}</ol>
+ {f'<p class="note">{missing} more benefits arrive with the next sync.</p>' if missing > 0 else ''}</aside>
+</div>"""
+        self.write("crystal-clear/index.html", body, title="Crystal Clear Reply", nav="crystal", cls="cc-page",
+                   desc=f"Replying Crystal Clear to the People of Takfeer: all {len(ids)} parts in order, with benefits.")
+
+    def cc_label(self, vid) -> str:
+        it = self.cat.items[vid]
+        n = C.lesson_number(it.title)
+        extra = re.sub(r"^.*Takfeer\s*-?\s*", "", it.title) if "-" in it.title else ""
+        return f"Part {n}" + (f": {extra.strip()}" if extra.strip() else "") if n else it.label
+
+    def series_page(self, c):
+        self._root = "../../"
+        ids = c["ids"]
+        lis = "".join(self.row(v, num=n, ctx=f"?c={c['slug']}") for n, v in enumerate(ids, 1)) if ids else ""
+        body = f"""
+<section class="wrap page-h">
+ <p class="crumbs"><a href="{self.u('dawrah/')}">Series</a></p>
+ <h1{' lang=ar' if c.get('lang') == 'ar' else ''}>{h(c['title'])}</h1>
+ {f"<p class='lede'>{h(c['sub'])}</p>" if c.get('sub') else ''}
+</section>
+<div class="wrap">{f'<ol class="rows">{lis}</ol>' if ids else self.pending(c)}</div>"""
+        self.write(f"series/{c['slug']}/index.html", body, title=c["title"], nav="dawrah")
+
+    # ------------------------------------------------------------ questions
+    def questions(self):
+        self._root = "../"
+        tree = self.topic_tree()
+        idx, secs = [], []
+        for t, (n, subs) in tree.items():
+            sid = self.slug(t)
+            idx.append(f'<li><a href="#{sid}">{h(t)} <span>{n}</span></a></li>')
+            blocks = []
+            for s, vids in subs.items():
+                lis = "".join(
+                    f'<li class="qrow" data-vid="{h(v)}" data-t="{h(C.fold(self.cat.items[v].label))}">'
+                    f'<a href="{self.wlink(v)}"><span class="q">{h(self.cat.items[v].label)}</span>'
+                    f'<span class="dur">{C.fmt_duration(self.cat.items[v].seconds)}</span><span class="tick" aria-hidden="true"></span></a></li>'
+                    for v in vids)
+                sub_h = f'<h3>{h(s)} <span>{len(vids)}</span></h3>' if s != t else ""
+                blocks.append(f'<div class="sub">{sub_h}<ul class="qrows">{lis}</ul></div>')
+            note = ('<p class="note">These still need a person to place them.</p>' if t == "Unsorted" else "")
+            secs.append(f'<section class="topic" id="{sid}"><h2>{h(t)} <span>{n}</span></h2>{note}{"".join(blocks)}</section>')
+        total = sum(n for n, _ in tree.values())
+        body = f"""
+<section class="wrap page-h">
+ <h1>Questions</h1>
+ <p class="lede">{total} short answers from the Ustadh, sorted by topic: prayer, marriage, money, games, belief and more. Each one is under three minutes.</p>
+ <div class="filter"><label class="sr" for="qf">Filter the questions</label><input id="qf" type="search" placeholder="Filter: combine prayers, music, crypto…" autocomplete="off" data-qfilter><span data-qcount></span></div>
+</section>
+<div class="wrap qgrid">
+ <nav class="qindex" aria-label="Topics"><ol>{''.join(idx)}</ol></nav>
+ <div class="qbody">{''.join(secs)}<p class="empty" data-qempty hidden>No question matches that. Try fewer words, or <a href="{self.u('lessons/')}">search the full lessons</a>.</p></div>
+</div>"""
+        self.write("questions/index.html", body, title="Questions", nav="questions",
+                   desc=f"{total} short answers by topic from {self.cfg['teacher']}.")
+
+    # ---------------------------------------------------------------- archive
+    def archive(self):
+        self._root = "../"
+        sci = "".join(f'<button type="button" data-f="s" data-v="{k}">{h(v["name"])}</button>'
+                      for k, v in self.cat.sciences.items())
+        fmt = "".join(f'<button type="button" data-f="f" data-v="{k}"{" aria-pressed=true" if k != "short" else ""}>{h(v)}</button>'
+                      for k, v in FORMAT_NAMES.items() if k != "other")
+        lens = ("<button type=button data-f=l data-v=s>Under 5 min</button>"
+                "<button type=button data-f=l data-v=m>5 to 30 min</button>"
+                "<button type=button data-f=l data-v=l>Over 30 min</button>")
+        body = f"""
+<section class="wrap page-h">
+ <h1>Search the library</h1>
+ <form class="bigsearch" role="search" data-archive-form>
+  <label class="sr" for="aq">Search</label>
+  <input id="aq" name="q" type="search" autocomplete="off" placeholder="Book, topic or question, in English or Arabic">
+ </form>
+ <div class="facets">
+  <div class="chips" role="group" aria-label="Format">{fmt}</div>
+  <div class="chips" role="group" aria-label="Science">{sci}</div>
+  <div class="chips" role="group" aria-label="Length">{lens}</div>
+ </div>
+ <p class="count" data-count aria-live="polite"></p>
+</section>
+<div class="wrap" data-results><noscript><p>Search needs JavaScript. You can still browse the <a href="{self.u('books/')}">books</a> and <a href="{self.u('questions/')}">questions</a>.</p></noscript></div>"""
+        self.write("lessons/index.html", body, title="Search", nav="search",
+                   head=f'<script src="{self._root}assets/js/minisearch.js" defer></script>',
+                   desc="Search every lesson, Dawrah session and short answer, with filters.")
+
+    # ------------------------------------------------------------ other pages
+    def start(self):
+        self._root = "../"
+        steps = "".join(self.start_step(i, s) for i, s in enumerate(self.cfg["start_path"], 1))
+        body = f"""
+<section class="wrap page-h">
+ <h1>Start here</h1>
+ <p class="lede">New to studying? These four take you from the first questions of belief to a full course. Each step is a short text, taught line by line.</p>
+</section>
+<div class="wrap"><ol class="steps long">{steps}</ol>
+<p class="note">After that, the <a href="{self.u('books/')}">shelf</a> is arranged by science and level, and the <a href="{self.u('questions/')}">Questions</a> page answers the small things along the way.</p></div>"""
+        self.write("start/index.html", body, title="Start here", desc="A first path through the lessons.")
+
+    def about(self):
+        self._root = "../"
+        cfg = self.cfg
+        body = f"""
+<section class="wrap page-h narrow">
+ <h1>About</h1>
+ <div class="prose">
+  <p>Garden of Ilm (<span lang="ar">{h(cfg['ar'])}</span>) holds the lessons of {h(cfg['teacher'])} in Aqidah, Fiqh, Hadith and Tafsir, taught in English upon the way of the Salaf.</p>
+  <p>{h(cfg['why'])}</p>
+  <p>On YouTube the lessons sit in dozens of playlists, podcasts and shorts. This site puts them back in the order of the books, so a lesson can be found in seconds and a text can be followed from its first line to its last.</p>
+  <h2>How the site works</h2>
+  <p>Your progress, the lessons you finish and where you stopped, stays in this browser. Nothing is sent anywhere and there is no account. On <a href="{self.u('mine/')}">My study</a> you can copy a code to move it to another phone.</p>
+  <p>New uploads are added every day. If a lesson is in the wrong place or a title is wrong, tell the channel through the <a href="{h(cfg['channel'])}" rel="noopener">YouTube channel</a>.</p>
+ </div>
+</section>"""
+        self.write("about/index.html", body, title="About")
+
+    def mine(self):
+        self._root = "../"
+        body = """
+<section class="wrap page-h">
+ <h1>My study</h1>
+ <p class="lede">The books and courses you have started, and where you stopped. Kept in this browser only.</p>
+</section>
+<div class="wrap" data-mine><p class="empty">Nothing yet. Open any lesson and press play; it will show up here.</p></div>
+<section class="wrap band">
+ <div class="band-h"><h2>Move to another device</h2></div>
+ <p class="note">Copy this code, then paste it into My study on the other phone or computer.</p>
+ <div class="sync"><textarea id="synccode" rows="3" aria-label="Progress code" readonly></textarea>
+ <div class="sync-b"><button class="btn ghost" type="button" data-copy>Copy code</button>
+ <label class="sr" for="syncin">Paste a code</label><input id="syncin" type="text" placeholder="Paste a code from another device">
+ <button class="btn ghost" type="button" data-import>Load code</button></div><p class="note" data-syncmsg aria-live="polite"></p></div>
+</section>"""
+        self.write("mine/index.html", body, title="My study", nav="mine")
+
+    def not_found(self):
+        self._root = "/"
+        body = """<section class="wrap page-h narrow"><h1>That page is not here</h1>
+<p class="lede">The link may be old. Try the search, or go back to the <a href="/">home page</a>.</p>
+<form class="bigsearch" action="/lessons/" role="search"><label class="sr" for="nq">Search</label><input id="nq" name="q" type="search" placeholder="Search the lessons"></form></section>"""
+        self.write("404.html", body, title="Not found")
+
+    # ---------------------------------------------------------------- watch
+    def watch(self, vid):
+        self._root = "../../"
+        cat = self.cat
+        it = cat.items[vid]
+        ctxs = []
+        if it.book and it.edition is not None:
+            b = self.book(it.book)
+            s = b["sections"][it.edition]
+            if vid in s["ids"]:
+                ctxs.append(("book", b["title"], "books/" + b["slug"] + "/", s["label"], s["ids"], ""))
+        elif it.book:
+            b = self.book(it.book)
+            for s in b["sections"]:
+                if vid in s["ids"]:
+                    ctxs.append(("book", b["title"], "books/" + b["slug"] + "/", s["label"], s["ids"], ""))
+                    break
+        for cs in it.collections:
+            c = cat.coll_by_slug[cs]
+            if c.get("hidden"):
+                continue
+            seq = c["ids"] if vid in c["ids"] else c["clip_ids"]
+            link = ("crystal-clear/" if cs == "crystal-clear" else
+                    ("dawrah/" if c.get("type") in ("dawrah",) else "series/") + cs + "/")
+            label = c.get("short", c["title"])
+            if vid in c["clip_ids"]:
+                label = "Benefits from " + label
+            ctxs.append(("coll", label, link, c.get("year", ""), seq, f"?c={cs}"))
+        if it.kind == "short" and it.topic:
+            subs = self.topic_tree().get(it.topic, (0, {}))[1]
+            seq = subs.get(it.subtopic or it.topic, [])
+            ctxs.append(("topic", it.topic, "questions/#" + self.slug(it.topic), it.subtopic if it.subtopic != it.topic else "", seq, ""))
+
+        bars = []
+        for kind, name, link, sub, seq, q in ctxs:
+            if vid not in seq:
+                continue
+            i = seq.index(vid)
+            prev_ = seq[i - 1] if i > 0 else None
+            next_ = seq[i + 1] if i + 1 < len(seq) else None
+            noun = "answer" if kind == "topic" else ("session" if "dawrah" in link else ("part" if "crystal" in link else "lesson"))
+            pos = f"{noun.capitalize()} {i + 1} of {len(seq)}"
+            pl = (f'<a class="pn" rel="prev" href="{self.wlink(prev_, q)}"><span>Previous</span>{h(self.title(prev_))}</a>'
+                  if prev_ else '<span class="pn off"></span>')
+            nl = (f'<a class="pn nx" rel="next" data-next href="{self.wlink(next_, q)}"><span>Next {noun}</span>{h(self.title(next_))}</a>'
+                  if next_ else '<span class="pn off"></span>')
+            bars.append(f"""<nav class="ctx" data-ctx="{h(q)}" aria-label="{h(name)}">
+ <p class="ctx-h"><a href="{self.u(link)}">{h(name)}</a>{f' <span>· {h(sub)}</span>' if sub else ''} <b>{pos}</b></p>
+ <div class="ctx-pn">{pl}{nl}</div></nav>""")
+
+        b = self.book(it.book) if it.book else None
+        label = self.title(vid)
+        crumbs = []
+        if b:
+            crumbs.append(f'<a href="{self.u("books/" + b["slug"] + "/")}">{h(b["title"])}</a>')
+        elif ctxs:
+            crumbs.append(f'<a href="{self.u(ctxs[0][2])}">{h(ctxs[0][1])}</a>')
+        num = ""
+        if b and it.number and it.kind != "short":
+            num = f'<span class="wnum">Lesson {it.number}</span>'
+        day = self.dayline(vid)
+        is_short = it.kind == "short"
+        support = ""
+        if it.sensitive:
+            support = ('<aside class="support"><p><b>If you are struggling right now,</b> please talk to someone you trust, '
+                       'a parent, an imam or a doctor, today. If you are in danger, call your local emergency number. '
+                       'You are not alone, and reaching out is not a weakness.</p></aside>')
+        chapters = ""
+        chs = it.chapters or self.parse_chapters(it.description)
+        if chs:
+            chapters = ('<section class="chapters"><h2>Chapters</h2><ol>' + "".join(
+                f'<li><button type="button" data-seek="{C.parse_clock(t)}"><span>{h(t)}</span>{h(lbl)}</button></li>'
+                for t, lbl in chs) + "</ol></section>")
+        takeaways = ""
+        if it.takeaways:
+            takeaways = '<section class="take"><h2>Takeaways</h2><ul>' + "".join(f"<li>{h(t)}</li>" for t in it.takeaways) + "</ul></section>"
+        source = ""
+        if it.source_lesson and it.source_lesson in cat.items:
+            sl = cat.items[it.source_lesson]
+            source = f'<a class="from" href="{self.wlink(sl.id)}"><span>From the lesson</span>{h(sl.label)}</a>'
+        tags = []
+        if b:
+            tags.append(f'<a href="{self.u("books/")}#{b["science"]}">{h(cat.sciences.get(b["science"], {}).get("name", ""))}</a>')
+        if it.topic:
+            tags.append(f'<a href="{self.u("questions/")}#{self.slug(it.topic)}">{h(it.topic)}</a>')
+        for a in it.also_in:
+            tags.append(f'<a href="{self.u("questions/")}#{self.slug(a)}">{h(a)}</a>')
+        body = f"""
+<div class="watch{' is-short' if is_short else ''}" data-vid="{h(vid)}" data-seconds="{it.seconds}">
+ <div class="wrap watch-in">
+  <div class="player-col">
+   <div class="player" data-player="{h(vid)}" style="--tint:{h(b.get('tint', '#1a1815') if b else '#1a1815')}">
+    {self.thumb(vid, "", "hqdefault" if not is_short else "hq720")}
+    <button type="button" class="play" aria-label="Play {h(label)}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg></button>
+    <span class="player-cap">{h(label)}</span>
+   </div>
+   <div class="watch-act">
+    <button type="button" class="done-btn" data-done aria-pressed="false"><span class="tick" aria-hidden="true"></span><span data-done-l>Mark as done</span></button>
+    <a class="yt" href="https://www.youtube.com/watch?v={h(vid)}" rel="noopener">Watch on YouTube ↗</a>
+   </div>
+  </div>
+  <div class="info-col">
+   <p class="crumbs">{' / '.join(crumbs)}</p>
+   {num}
+   <h1>{h(label)}</h1>
+   <p class="wmeta">{h(C.fmt_duration(it.seconds))}{' · ' + h(day) if day else ''}{' · ' + h(it.published) if it.published else ''}</p>
+   {source}
+   {support}
+   {''.join(bars)}
+   {takeaways}{chapters}
+   {f'<p class="tags">{"".join(tags)}</p>' if tags else ''}
+  </div>
+ </div>
+</div>"""
+        title = label if not b or b["title"] in label else f"{label} · {b['title']}"
+        self.write(f"watch/{vid}/index.html", body, title=title, cls="watch-page",
+                   head=f'<meta property="og:image" content="https://i.ytimg.com/vi/{h(vid)}/hqdefault.jpg">',
+                   desc=(f"{label}: " + (f"{b['title']}, lesson {it.number}. " if b and it.number else "")
+                         + f"Taught in English by {self.cfg['teacher']}."))
+
+    @staticmethod
+    def parse_chapters(desc: str):
+        out = []
+        for line in (desc or "").splitlines():
+            m = re.match(r"^\s*\(?(\d{1,2}:\d{2}(?::\d{2})?)\)?\s*[-–:]?\s*(.+)$", line)
+            if m:
+                out.append((m.group(1), m.group(2).strip()))
+        return out if len(out) >= 3 and out[0][0] in ("0:00", "00:00", "0:00:00") else []
+
+    # ------------------------------------------------------------ data files
+    def data_files(self):
+        cat = self.cat
+        docs = []
+        for b in cat.books:
+            if not any(s["lang"] == "en" for s in b["sections"]):
+                continue
+            docs.append({"i": "b:" + b["slug"], "k": "book", "t": b["title"], "en": b.get("en", ""),
+                         "ar": b.get("ar", ""), "al": " ".join(b.get("aliases", [])), "a": b.get("author", ""),
+                         "s": b["science"], "n": self.lesson_count(b)})
+        for c in cat.collections:
+            if c.get("hidden") or c.get("type") == "series":
+                continue
+            docs.append({"i": "c:" + c["slug"], "k": "coll", "t": c["title"], "ar": c.get("ar", ""),
+                         "al": c.get("short", ""), "n": len(c["ids"]) or c["expected"],
+                         "u": "crystal-clear/" if c["slug"] == "crystal-clear" else "dawrah/" + c["slug"] + "/"})
+        for it in self.visible.values():
+            b = self.book(it.book) if it.book else None
+            d = {"i": it.id, "t": self.title(it.id), "f": it.format, "d": it.seconds}
+            if b:
+                d.update(b=b["slug"], bt=b["title"], s=b["science"], al=" ".join(b.get("aliases", [])))
+                if it.number:
+                    d["n"] = it.number
+            if it.collections:
+                c = cat.coll_by_slug[it.collections[0]]
+                d["c"] = c.get("short", c["title"])
+            if it.topic:
+                d["tp"] = it.topic + (" · " + it.subtopic if it.subtopic and it.subtopic != it.topic else "")
+            if it.lang != "en":
+                d["lg"] = it.lang
+            if it.published:
+                d["p"] = it.published
+            docs.append(d)
+        (OUT / "search-index.json").write_text(json.dumps(docs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+        books = {b["slug"]: {"t": b["title"], "ar": b.get("ar", ""), "tint": b.get("tint"),
+                             "ids": [v for s in b["sections"] if s["lang"] == "en" for v in s["ids"]],
+                             "n": self.lesson_count(b)} for b in cat.books}
+        colls = {c["slug"]: {"t": c["title"], "ids": c["ids"],
+                             "u": "crystal-clear/" if c["slug"] == "crystal-clear" else "dawrah/" + c["slug"] + "/"}
+                 for c in cat.collections if c.get("type") in ("flagship", "dawrah") and c["ids"]}
+        titles = {v: [self.title(v), it.book or ""] for v, it in self.visible.items() if it.kind != "short"}
+        (OUT / "library.json").write_text(json.dumps({"books": books, "colls": colls, "titles": titles},
+                                                     ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+        base = self.cfg["base_url"].rstrip("/")
+        urls = "".join(f"<url><loc>{h(base + '/' + p.replace('index.html', ''))}</loc></url>"
+                       for p in self.pages if p != "404.html")
+        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                         + urls + "</urlset>\n", encoding="utf-8")
+        robots = "User-agent: *\nDisallow: /\n" if self.cfg.get("noindex") else f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
+        (OUT / "robots.txt").write_text(robots, encoding="utf-8")
+
+        recent = sorted((i for i in self.visible.values() if i.kind != "short"),
+                        key=lambda i: (i.published or "", i.id), reverse=True)[:40]
+        items = "".join(
+            f"<item><title>{h(i.label)}</title><link>{base}/watch/{i.id}/</link><guid>{base}/watch/{i.id}/</guid>"
+            + (f"<pubDate>{dt.datetime.fromisoformat(i.published).strftime('%a, %d %b %Y 00:00:00 +0000')}</pubDate>" if i.published else "")
+            + "</item>" for i in recent)
+        (OUT / "feed.xml").write_text(
+            f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Garden of Ilm: new lessons</title>'
+            f"<link>{base}/</link><description>{h(self.cfg['tagline'])}</description>{items}</channel></rss>\n", encoding="utf-8")
+        (OUT / "_headers").write_text(
+            "/assets/*\n  Cache-Control: public, max-age=604800\n"
+            "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+            + ("  X-Robots-Tag: noindex\n" if self.cfg.get("noindex") else ""), encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--preview", action="store_true")
+    args = ap.parse_args()
+    Site(args.preview).build()
+
+
+if __name__ == "__main__":
+    main()

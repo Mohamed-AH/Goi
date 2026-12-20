@@ -1,0 +1,588 @@
+# The library, one entry per classical text.
+#
+# Edit this file by hand. The build reads it; the ingest script never writes to it.
+#
+#   slug        URL name: /books/<slug>/
+#   title       Canonical English transliteration shown on the site
+#   en          Plain-English meaning of the title (optional)
+#   ar          Arabic title
+#   author      Author of the text (matn)
+#   science     One key from `sciences` below
+#   level       start | foundational | intermediate | advanced
+#   tint        Spine colour on the shelf (from the channel's own cover palette)
+#   aliases     Spellings people type; used by search
+#   editions    One per explanation / series on the channel. Each lists the YouTube
+#               playlists that feed it, in order. `lang: de` marks the German corner.
+#
+# Names, levels and attributions are a first pass, to be confirmed by the Ustadh's team.
+
+sciences:
+  aqidah:  { name: "Aqidah",              ar: "العقيدة",  blurb: "Belief: Tawheed, the names and attributes of Allah, and what nullifies Islam." }
+  fiqh:    { name: "Fiqh",                ar: "الفقه",    blurb: "Rulings of worship and daily life: purification, prayer, fasting, Hajj." }
+  usul:    { name: "Usul al-Fiqh & Qawa'id", ar: "أصول الفقه", blurb: "The principles and legal maxims behind the rulings." }
+  hadith:  { name: "Hadith & Mustalah",   ar: "الحديث",   blurb: "Prophetic narrations and the science of their transmission." }
+  tafsir:  { name: "Tafsir",              ar: "التفسير",  blurb: "Explanation of the Qur'an and the principles of explaining it." }
+  arabic:  { name: "Arabic",              ar: "العربية",  blurb: "Grammar, so the texts can be read in their own language." }
+  adab:    { name: "Manners & seeking knowledge", ar: "الآداب", blurb: "The etiquette of the student and the path of learning." }
+  manhaj:  { name: "Manhaj & Da'wah",     ar: "المنهج",   blurb: "The way of the Salaf, calling to Allah, and refuting extremism." }
+  seerah:  { name: "Seerah",              ar: "السيرة",   blurb: "The life of the Prophet ﷺ." }
+
+levels:
+  start:        "Start here"
+  foundational: "Foundational"
+  intermediate: "Intermediate"
+  advanced:     "Advanced"
+
+books:
+
+# ---------------------------------------------------------------- Aqidah
+- slug: usul-ath-thalathah
+  title: "Al-Usul ath-Thalathah"
+  en: "The Three Fundamental Principles"
+  ar: "الأصول الثلاثة"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: start
+  tint: "#22303a"
+  aliases: [usool thalatha, thalathatul usool, three principles, 3 principles, usul thalathah]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk4yQZur73izq9xCMPv4TcTt]
+    - label: "In the masjid"
+      playlists: [PLv6TZluNhDk5tq1raKJDfN4u8bgNsTGR-]
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk7u3gk2Vzn7vk_4lBzK-x1E]
+    - label: "Deutsch"
+      lang: de
+      playlists: [PLv6TZluNhDk4BLVFFhTvTbSFXQEnwWZ60]
+
+- slug: al-qawaid-al-arbaah
+  title: "Al-Qawa'id al-Arba'ah"
+  en: "The Four Rules regarding Shirk"
+  ar: "القواعد الأربع"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: start
+  tint: "#3a2420"
+  aliases: [qawaid arbaa, four rules, 4 rules, shirk rules]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk4pxuSJqQkp63_QYKtsPoQ9]
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk4QgugP_v9r7xzdo8VjPMRn]
+    - label: "Deutsch"
+      lang: de
+      playlists: [PLv6TZluNhDk61cQgnHhmeWcblj6lS-dc4]
+
+- slug: al-usul-as-sittah
+  title: "Al-Usul as-Sittah"
+  en: "The Six Fundamental Principles"
+  ar: "الأصول الستة"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: start
+  tint: "#1e2d3f"
+  aliases: [six foundations, 6 foundations, usool sittah, six principles]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk4QJciyYH-0K_AZAP20M0hU]
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk7TaUoeNXDUYvodSkFT46ve]
+    - label: "Deutsch"
+      lang: de
+      playlists: [PLv6TZluNhDk4WhW7r8C6fnfITWWeUCMVy]
+
+- slug: nawaqid-al-islam
+  title: "Nawaqid al-Islam"
+  en: "The Ten Nullifiers of Islam"
+  ar: "نواقض الإسلام"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: start
+  tint: "#4a1c1c"
+  aliases: [nullifiers, 10 nullifiers, ten nullifiers, nawaqidh]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk5kq11Ksrv6xW7N2bCHOjjh]
+
+- slug: ad-durus-al-muhimmah
+  title: "Ad-Durus al-Muhimmah"
+  en: "Important Lessons for the Muslim Ummah"
+  ar: "الدروس المهمة لعامة الأمة"
+  author: "Abd al-Aziz ibn Baz"
+  science: aqidah
+  level: start
+  tint: "#2b2b2b"
+  aliases: [important lessons, durus muhimmah]
+  editions:
+    - label: "Explanation of Shaykh Haytham Sarhan"
+      playlists: [PLv6TZluNhDk70NXQZImHiJWy7SyceHD0c]
+    - label: "Deutsch"
+      lang: de
+      playlists: [PLv6TZluNhDk6eyCFz0z1YiJP_B7iAySIy]
+
+- slug: fadl-al-islam
+  title: "Fadl al-Islam"
+  en: "The Virtues of Islam"
+  ar: "فضل الإسلام"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: foundational
+  tint: "#2f3a2a"
+  aliases: [fadhl al islam, virtues of islam, fadlul islam]
+  editions:
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk6Gh3s02SAOMIDkKGXQzTAP]
+
+- slug: kitab-at-tawheed
+  title: "Kitab at-Tawheed"
+  en: "The Book of Tawheed"
+  ar: "كتاب التوحيد"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: foundational
+  tint: "#1f3a2f"
+  aliases: [tawhid, tauheed, tawheed, book of tawheed, kitab tawhid, qawl mufeed, al-qawl al-mufid]
+  editions:
+    - label: "Explanation of Imam Ibn Baz"
+      playlists: [PLv6TZluNhDk5UsApUoVEdtQHIlMxu257A, PLv6TZluNhDk7RC6PSz0Bs5ZKneQbwsy9K]
+    - label: "Al-Qawl al-Mufeed of Imam Ibn Uthaymeen"
+      playlists: [PLv6TZluNhDk4jovHhH6q9IjNK2Y_7n_fF]
+    - label: "The Book of Tawheed (podcast series)"
+      playlists: [PLv6TZluNhDk48Dc_HXz1KFsGhavIbNWzu]
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk5bFeQr0Y16L_uYc2lhPW_b]
+    - label: "Deutsch"
+      lang: de
+      playlists: [PLv6TZluNhDk7xP00P527o3LW2wAo8y917]
+
+- slug: kashf-ash-shubuhat
+  title: "Kashf ash-Shubuhat"
+  en: "Removing the Doubts"
+  ar: "كشف الشبهات"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: aqidah
+  level: intermediate
+  tint: "#3b2a1c"
+  aliases: [kashf shubuhaat, removing doubts, kashfush shubuhat]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk7BAHyC4_rFT_7Pk_bYZfRh]
+
+- slug: al-aqidah-al-wasitiyyah
+  title: "Al-Aqidah al-Wasitiyyah"
+  en: "The Creed of Wasit"
+  ar: "العقيدة الواسطية"
+  author: "Ibn Taymiyyah"
+  science: aqidah
+  level: intermediate
+  tint: "#24304a"
+  aliases: [wasitiyyah, waasitiyyah, aqeedah wasitiya, wasitiya]
+  editions:
+    - label: "Free special lessons with SOK Academy"
+      playlists: [PLbvnKqraoxms]
+      match: "Wasi[tṭ]iyyah"
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk5-jhSisVruVPDRieYfUpPC]
+
+- slug: al-qawaid-al-muthla
+  title: "Al-Qawa'id al-Muthla"
+  en: "The Exemplary Principles"
+  ar: "القواعد المثلى"
+  author: "Muhammad ibn Salih al-Uthaymeen"
+  science: aqidah
+  level: advanced
+  tint: "#2a2233"
+  aliases: [qawaid muthla, qawaaid al muthla, exemplary principles, names and attributes]
+  editions:
+    - label: "Explanation of Ibn Uthaymeen"
+      playlists: [PLv6TZluNhDk44KVA8XOIeEnbjHVveRdU1]
+
+- slug: al-haiyyah
+  title: "Al-Ha'iyyah"
+  en: "The Poem Rhyming in Ha"
+  ar: "الحائية"
+  author: "Ibn Abi Dawud"
+  science: aqidah
+  level: intermediate
+  tint: "#33243a"
+  aliases: [haiyyah, ha'iyyah ibn abi dawood, haaiyyah]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk64o_CGsDmU7MsAiK7fasd5]
+
+- slug: aqidah-of-the-salaf
+  title: "The Aqidah of the Salaf"
+  ar: "عقيدة السلف"
+  science: aqidah
+  level: foundational
+  tint: "#2d2a24"
+  aliases: [salaf aqeedah, aqeedah salaf]
+  editions:
+    - label: "Lessons"
+      playlists: [PLv6TZluNhDk428nu1tK9IQ8tOqGE8xoN8]
+
+- slug: 200-questions-on-aqidah
+  title: "200 Questions on Aqidah"
+  en: "200 Fragen und Antworten über Aqidah"
+  ar: "أعلام السنة المنشورة"
+  author: "Hafidh al-Hakami"
+  science: aqidah
+  level: foundational
+  tint: "#23272b"
+  aliases: [200 fragen, 200 questions]
+  editions:
+    - label: "Deutsch"
+      lang: de
+      playlists: [PLv6TZluNhDk4DIlpUJTzksPk3H0TIhq8H]
+
+# ---------------------------------------------------------------- Fiqh
+- slug: manhaj-as-salikeen
+  title: "Manhaj as-Salikeen"
+  en: "The Methodology of the Wayfarers"
+  ar: "منهج السالكين"
+  author: "Abd ar-Rahman as-Sa'di"
+  science: fiqh
+  level: foundational
+  tint: "#3a3020"
+  aliases: [manhaj salikeen, saalikeen, manhaj as saalikeen]
+  editions:
+    - label: "Explanation of Shaykh Haytham Sarhan"
+      playlists: [PLv6TZluNhDk6yc2xnV4XRcLWdUknNZ4cK]
+    - label: "The Book of Hajj"
+      playlists: [PLv6TZluNhDk6ruzdL03UxuGiiB6ikj269]
+    - label: "The Book of Fasting"
+      playlists: [PLv6TZluNhDk4D5_tfWmQrfdVtfZ5an6yR]
+    - label: "Ramadan Dawrah 1446H"
+      playlists: [PLv6TZluNhDk6g1TPSqOk6LIZOissrkH0J]
+
+- slug: umdat-al-ahkam
+  title: "Umdat al-Ahkam"
+  en: "The Mainstay of Rulings"
+  ar: "عمدة الأحكام"
+  author: "Abd al-Ghani al-Maqdisi"
+  science: fiqh
+  level: intermediate
+  tint: "#2a3530"
+  aliases: [umdah, umdatul ahkam, taysir al allam, tayseer al allam, taysirul allam]
+  editions:
+    - label: "Taysir al-Allam (Al-Bassam)"
+      playlists: [PLv6TZluNhDk47VA4Z4TcBDocDv6ZirbtF]
+    - label: "Ramadan Dawrah: the Book of Fasting"
+      playlists: [PLv6TZluNhDk7lnw0oLBcWkoHnhnmVvuks]
+    - label: "Explanation of Ibn Uthaymeen"
+      playlists: [PLv6TZluNhDk5GYloCcIinvQTiHLU0eyoK]
+
+- slug: rulings-of-fasting
+  title: "Rulings of Fasting"
+  ar: "أحكام الصيام"
+  author: "Shaykh Haytham Sarhan"
+  science: fiqh
+  level: foundational
+  tint: "#2c2640"
+  aliases: [fasting, siyam, sawm, ramadan rulings]
+  editions:
+    - label: "Ramadan Dawrah 1447H"
+      playlists: [PLv6TZluNhDk5xvomDTwymMgd7jjE8OLyB]
+
+- slug: description-of-the-complete-hajj
+  title: "Description of the Complete Hajj"
+  ar: "صفة الحج"
+  author: "Shaykh Sulayman ar-Ruhayli"
+  science: fiqh
+  level: foundational
+  tint: "#3a3326"
+  aliases: [hajj, umrah, how to do hajj]
+  editions:
+    - label: "Lessons"
+      playlists: [PLv6TZluNhDk6mkyLF3kVbwm6j0nseGAGf]
+
+# ---------------------------------------------------------------- Usul
+- slug: al-waraqat
+  title: "Al-Waraqat"
+  en: "The Leaflets"
+  ar: "الورقات"
+  author: "Imam al-Juwayni"
+  science: usul
+  level: foundational
+  tint: "#30302a"
+  aliases: [waraqaat, waraqat, juwayni]
+  editions:
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk7dimFanbGKaSZ6IuvBRscp]
+
+- slug: al-usul-min-ilm-al-usul
+  title: "Al-Usul min Ilm al-Usul"
+  en: "Principles from the Science of Usul"
+  ar: "الأصول من علم الأصول"
+  author: "Muhammad ibn Salih al-Uthaymeen"
+  science: usul
+  level: intermediate
+  tint: "#26323a"
+  aliases: [usool min ilm al usool, usul al fiqh]
+  editions:
+    - label: "Explanation of Ibn Uthaymeen"
+      playlists: [PLv6TZluNhDk5vXJ_b6MCQGi5e1AMRVkyN]
+
+- slug: mandhumah-al-qawaid-al-fiqhiyyah
+  title: "Mandhumah al-Qawa'id al-Fiqhiyyah"
+  en: "The Poem of Legal Maxims"
+  ar: "منظومة القواعد الفقهية"
+  author: "Abd ar-Rahman as-Sa'di"
+  science: usul
+  level: intermediate
+  tint: "#3a2a2a"
+  aliases: [qawaid fiqhiyyah, legal maxims, mandhuma, manzumah]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk5kzhQsRFiMSeW6UDpzDGlu]
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk6p4OUd1k_b3J2exUYkq_rS]
+
+# ---------------------------------------------------------------- Hadith
+- slug: al-arbain-an-nawawiyyah
+  title: "Al-Arba'in an-Nawawiyyah"
+  en: "The Forty Hadith of an-Nawawi"
+  ar: "الأربعون النووية"
+  author: "Imam an-Nawawi"
+  science: hadith
+  level: foundational
+  tint: "#2b3324"
+  aliases: [40 hadith, forty hadith, arbaeen, nawawi]
+  editions:
+    - label: "Explanation of Shaykh Salih al-Fawzan"
+      playlists: [PLv6TZluNhDk7cdmCH2TPTag7tzROH28GW]
+    - label: "Explanation of Shaykh Sulayman ar-Ruhayli"
+      playlists: [PLv6TZluNhDk475CFN7HCwwi_sYx-qfOop]
+
+- slug: riyad-as-saliheen
+  title: "Riyad as-Saliheen"
+  en: "The Gardens of the Righteous"
+  ar: "رياض الصالحين"
+  author: "Imam an-Nawawi"
+  science: hadith
+  level: intermediate
+  tint: "#1f3326"
+  aliases: [riyadh us saliheen, riyad al salihin, gardens of the righteous]
+  editions:
+    - label: "Explanation of Ibn Uthaymeen"
+      playlists: [PLv6TZluNhDk4Sk82jKhxPeoL7JS8VZ5Rb]
+
+- slug: al-bayquniyyah
+  title: "Al-Bayquniyyah"
+  en: "The Poem of al-Bayquni on Hadith Terminology"
+  ar: "المنظومة البيقونية"
+  author: "Al-Bayquni"
+  science: hadith
+  level: foundational
+  tint: "#3a3428"
+  aliases: [bayquuniyyah, baiquniyyah, mustalah]
+  editions:
+    - label: "Course"
+      playlists: [PLv6TZluNhDk6Sqem-7q4FsyrU3RNjJTpE]
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk7Dne6tPPGouh1T1qiN9MA2]
+
+- slug: al-fath-al-mubeen
+  title: "Al-Fath al-Mubeen"
+  ar: "الفتح المبين"
+  author: "Shaykh Daghash al-Ajami"
+  science: hadith
+  level: intermediate
+  tint: "#2d2a33"
+  aliases: [fath al mubin]
+  editions:
+    - label: "Lessons"
+      playlists: [PLv6TZluNhDk558CPwWnaYyIZ2QtTdsVg_]
+
+# ---------------------------------------------------------------- Tafsir
+- slug: muqaddimah-fi-usul-at-tafsir
+  title: "Muqaddimah fi Usul at-Tafsir"
+  en: "An Introduction to the Principles of Tafsir"
+  ar: "مقدمة في أصول التفسير"
+  author: "Ibn Taymiyyah"
+  science: tafsir
+  level: foundational
+  tint: "#2a2620"
+  aliases: [muqaddimah tafsir, muqaddima, introduction to tafsir]
+  editions:
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk5Fkc8l95AynNn1PmHUXLkC]
+
+- slug: tafsir-as-sadi
+  title: "Tafsir as-Sa'di"
+  en: "Taysir al-Karim ar-Rahman"
+  ar: "تيسير الكريم الرحمن"
+  author: "Abd ar-Rahman as-Sa'di"
+  science: tafsir
+  level: intermediate
+  tint: "#3a3018"
+  aliases: [tafseer sadi, tafsir saadi, si'di, sidi, sadi, saadi]
+  editions:
+    - label: "Al-Mufassal"
+      playlists: [PLv6TZluNhDk5VhggsXywIReg_BN7QDY4C]
+    - label: "Podcast series"
+      playlists: [PLv6TZluNhDk5cEpGXMK3dksZEfiBY-nV-]
+    - label: "Juz 29 (Tabarak)"
+      playlists: [PLv6TZluNhDk7V3LioQCAlFwSK0EHWNdSj]
+    - label: "Juz 30 (Amma)"
+      playlists: [PLv6TZluNhDk50vzVH8qSMaOFKrA-H9zZr]
+    - label: "Translation"
+      playlists: [PLv6TZluNhDk72SfDwNtXouZVFS_EvPy-k]
+
+- slug: taysir-al-latif-al-mannan
+  title: "Taysir al-Latif al-Mannan"
+  en: "Summarised Tafsir as-Sa'di"
+  ar: "تيسير اللطيف المنان"
+  author: "Abd ar-Rahman as-Sa'di"
+  science: tafsir
+  level: intermediate
+  tint: "#2a2a35"
+  aliases: [tayseer al lateef, taysir latif]
+  editions:
+    - label: "Ramadan special"
+      playlists: [PLv6TZluNhDk4qc70nGqor2jaF92Gf3uAO]
+
+- slug: zubdat-at-tafsir
+  title: "Zubdat at-Tafsir"
+  en: "The Cream of Tafsir"
+  ar: "زبدة التفسير"
+  author: "Muhammad Sulayman al-Ashqar"
+  science: tafsir
+  level: foundational
+  tint: "#22302b"
+  aliases: [zubdah tafsir, zubdatut tafsir]
+  editions:
+    - label: "With SOK Academy"
+      playlists: [PLv6TZluNhDk4dHIhP_g30LmkNT3LzhUDC]
+
+- slug: usul-fi-at-tafsir
+  title: "Usul fi at-Tafsir"
+  en: "Principles of Tafsir"
+  ar: "أصول في التفسير"
+  author: "Muhammad ibn Salih al-Uthaymeen"
+  science: tafsir
+  level: intermediate
+  tint: "#30261e"
+  aliases: [usool tafseer, usul tafsir]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk6xBIkbyTWdEsXZNr_or3KC]
+
+- slug: al-qawaid-al-hisan
+  title: "Al-Qawa'id al-Hisan"
+  en: "Fine Principles of Tafsir"
+  ar: "القواعد الحسان"
+  author: "Abd ar-Rahman as-Sa'di"
+  science: tafsir
+  level: intermediate
+  tint: "#2b2440"
+  aliases: [qawaid hisan, qawaaid al hisaan]
+  editions:
+    - label: "Ramadan Dawrah 1447H with SOK Academy"
+      playlists: [PLv6TZluNhDk5DLnuMz0m73osAnasCK4D8]
+    - label: "Earlier series"
+      playlists: [PLv6TZluNhDk5Lm1eYJFSy40auV-RxCIIe]
+
+# ---------------------------------------------------------------- Arabic
+- slug: an-nahw-as-saghir
+  title: "An-Nahw as-Saghir"
+  en: "Elementary Arabic Grammar"
+  ar: "النحو الصغير"
+  science: arabic
+  level: foundational
+  tint: "#26262a"
+  aliases: [nahw, nahwu, grammar, nahw saghir]
+  editions:
+    - label: "Lessons"
+      playlists: [PLv6TZluNhDk75x_t2UUShxZYPVw7hYRQK]
+
+- slug: introduction-to-nahw
+  title: "Introduction to Nahw"
+  ar: "مدخل إلى النحو"
+  science: arabic
+  level: start
+  tint: "#2e2a22"
+  aliases: [intro nahw, arabic grammar basics]
+  editions:
+    - label: "Course"
+      playlists: [PLv6TZluNhDk5iw5N-FEXJ419yBLhLgJkp]
+
+# ---------------------------------------------------------------- Adab
+- slug: hilyat-talib-al-ilm
+  title: "Hilyat Talib al-Ilm"
+  en: "The Etiquette of Seeking Knowledge"
+  ar: "حلية طالب العلم"
+  author: "Bakr Abu Zayd"
+  science: adab
+  level: foundational
+  tint: "#3a3226"
+  aliases: [hilyah, hilyatu talib, etiquette of the seeker]
+  editions:
+    - label: "Explanation of Ibn Uthaymeen"
+      playlists: [PLv6TZluNhDk4TUyo4_uDBBbLTSHRKuZWs]
+
+- slug: at-taiyyah
+  title: "At-Ta'iyyah"
+  en: "The Poem Rhyming in Ta"
+  ar: "التائية"
+  author: "Abu Ishaq al-Ilbiri"
+  science: adab
+  level: start
+  tint: "#1c2a44"
+  aliases: [taiyyah, ta'iyya, ilbiri]
+  editions:
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk5FY-cNYSCJDqcmXNM_f_9-]
+
+- slug: staying-consistent
+  title: "Staying Consistent in Seeking Ilm"
+  ar: "الثبات في طلب العلم"
+  science: adab
+  level: start
+  tint: "#2c2c26"
+  aliases: [consistency, seeking knowledge]
+  editions:
+    - label: "Series"
+      playlists: [PLv6TZluNhDk4607dwQeac2LWeqxixd-9V]
+
+# ---------------------------------------------------------------- Manhaj
+- slug: manhaj-al-anbiya
+  title: "Manhaj al-Anbiya fi ad-Da'wah"
+  en: "The Methodology of the Prophets in Calling to Allah"
+  ar: "منهج الأنبياء في الدعوة إلى الله"
+  author: "Shaykh Rabee al-Madkhali"
+  science: manhaj
+  level: intermediate
+  tint: "#2f2a1f"
+  aliases: [manhaj of the prophets, dawah]
+  editions:
+    - label: "Explanation"
+      playlists: [PLv6TZluNhDk6eo72t0EEYSbQcn7iqRsoX]
+
+- slug: holding-firmly-to-the-sunnah
+  title: "Holding Firmly to the Sunnah"
+  en: "And Its Effects"
+  ar: "التمسك بالسنة"
+  author: "Muhammad ibn Salih al-Uthaymeen"
+  science: manhaj
+  level: foundational
+  tint: "#173a36"
+  aliases: [winter conference, sunnah]
+  editions:
+    - label: "Winter Conference"
+      playlists: [PLcJ3yybjHAfw]
+
+# ---------------------------------------------------------------- Seerah
+- slug: mukhtasar-as-seerah
+  title: "Mukhtasar Seerah an-Nabawiyyah"
+  en: "Abridged Seerah of the Prophet ﷺ"
+  ar: "مختصر السيرة النبوية"
+  author: "Muhammad ibn Abd al-Wahhab"
+  science: seerah
+  level: foundational
+  tint: "#33281c"
+  aliases: [seerah, sirah, prophet's biography]
+  editions:
+    - label: "Foundational Dawrah 1445H"
+      playlists: [PLv6TZluNhDk4-Bglt2dvtYkme8KOemYYP]

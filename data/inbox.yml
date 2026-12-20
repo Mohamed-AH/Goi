@@ -1,0 +1,3 @@
+# Videos the rules could not place in a book or collection.
+# To place one, copy it into overrides.yml under `videos:` with a `book:` slug.
+videos: []

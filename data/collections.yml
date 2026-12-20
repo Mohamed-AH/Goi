@@ -1,0 +1,153 @@
+# Dawrahs, flagship series and other collections that cut across books.
+# Edit by hand. A collection lists YouTube playlists; the build keeps their order.
+#
+#   type      flagship | dawrah | series
+#   status    live | complete
+#   modules   (dawrah) one per text taught, matched on the session title
+#   hidden    true keeps it off the site (still searchable via its videos' books)
+
+collections:
+
+- slug: crystal-clear
+  type: flagship
+  title: "Replying Crystal Clear to the People of Takfeer"
+  short: "Crystal Clear Reply"
+  ar: "الرد الواضح على أهل التكفير"
+  colour: oxblood
+  status: complete
+  playlists: [PLv6TZluNhDk7frtnrB7Oh_DEl47APH-b8]
+  clips: [PLv6TZluNhDk5zp-EOKiJvlABj_ADLGQll]
+  intro: >-
+    A full refutation of takfeer and revolt against the rulers, built on the Qur'an,
+    the Sunnah and the words of the Imams of the Salaf. Thirty-seven parts, taught
+    in order, with short benefits taken from the series.
+
+- slug: foundational-1445
+  type: dawrah
+  title: "The Foundational Dawrah"
+  short: "Foundational Dawrah"
+  sub: "Shaykh Muhammad Hisham at-Tahiri's Foundational Dawrah, taught in English"
+  year: "1445H · 2024"
+  colour: grove
+  status: complete
+  playlists: [PLv6TZluNhDk4iLV7yHR7-fU4WC443Ix2V]
+  intro: >-
+    Fifteen days, twelve texts, forty-nine sessions: the foundational curriculum of
+    Shaykh Muhammad Hisham at-Tahiri, taught in English by Ustadh Abdulaziz al-Haqqan.
+    Follow it day by day, or one text at a time.
+  modules:
+    - { book: at-taiyyah,                       match: "Ta'?iyyah" }
+    - { book: fadl-al-islam,                    match: "Virtues of Islam|Fadh?l al-Islam" }
+    - { book: muqaddimah-fi-usul-at-tafsir,     match: "Muqaddimah" }
+    - { book: usul-ath-thalathah,               match: "Three Fundamental Principles|Usuul ath-Thalaathah" }
+    - { book: al-qawaid-al-arbaah,              match: "Four Rules|Qawaa?'?id-?ul-Arba" }
+    - { book: al-usul-as-sittah,                match: "Six Fundamental Principles" }
+    - { book: al-bayquniyyah,                   match: "Bayqu+niyyah" }
+    - { book: kitab-at-tawheed,                 match: "Book of Tawheed|Kitaa?b at-Tawheed" }
+    - { book: mandhumah-al-qawaid-al-fiqhiyyah, match: "Mandhumah?" }
+    - { book: al-waraqat,                       match: "Waraqaa?t" }
+    - { book: mukhtasar-as-seerah,              match: "Mukhtasar Seerah" }
+    - { book: al-aqidah-al-wasitiyyah,          match: "Wasitiyyah" }
+
+- slug: sok-wasitiyyah
+  type: dawrah
+  title: "Free Special Lessons: Al-Aqidah al-Wasitiyyah"
+  short: "Wasitiyyah special lessons"
+  year: "1448H · 2026"
+  colour: ink
+  status: live
+  partner: "SOK Academy"
+  playlists: [PLbvnKqraoxms]
+  match: "Wasi[tṭ]iyyah"
+  intro: "Live lessons on Al-Aqidah al-Wasitiyyah of Ibn Taymiyyah, with SOK Academy."
+
+- slug: ramadan-1447-qawaid-hisan
+  type: dawrah
+  title: "Ramadan Dawrah: Al-Qawa'id al-Hisan"
+  short: "Ramadan 1447H: Al-Qawa'id al-Hisan"
+  year: "1447H · 2026"
+  colour: ink
+  status: complete
+  partner: "SOK Academy"
+  playlists: [PLv6TZluNhDk5DLnuMz0m73osAnasCK4D8]
+  intro: "Imam as-Sa'di's principles of tafsir, taught across Ramadan."
+
+- slug: ramadan-1447-fasting
+  type: dawrah
+  title: "Ramadan Dawrah: Rulings of Fasting"
+  short: "Ramadan 1447H: Rulings of Fasting"
+  year: "1447H · 2026"
+  colour: ink
+  status: complete
+  playlists: [PLv6TZluNhDk5xvomDTwymMgd7jjE8OLyB]
+  intro: "The rulings of fasting, from the explanation of Shaykh Haytham Sarhan."
+
+- slug: ramadan-1446-manhaj-as-salikeen
+  type: dawrah
+  title: "Ramadan Dawrah: Manhaj as-Salikeen"
+  short: "Ramadan 1446H: Manhaj as-Salikeen"
+  year: "1446H · 2025"
+  colour: ink
+  status: complete
+  playlists: [PLv6TZluNhDk6g1TPSqOk6LIZOissrkH0J]
+  intro: "The fasting chapters of Manhaj as-Salikeen."
+
+- slug: ramadan-taysir-al-allam
+  type: dawrah
+  title: "Ramadan Dawrah: Taysir al-Allam, the Book of Fasting"
+  short: "Ramadan: Taysir al-Allam"
+  colour: ink
+  status: complete
+  playlists: [PLv6TZluNhDk7lnw0oLBcWkoHnhnmVvuks]
+  intro: "The Book of Fasting from Umdat al-Ahkam, with Taysir al-Allam."
+
+- slug: winter-conference
+  type: dawrah
+  title: "Winter Conference: Holding Firmly to the Sunnah"
+  short: "Winter Conference"
+  colour: ink
+  status: complete
+  playlists: [PLcJ3yybjHAfw]
+  intro: "Imam Ibn Uthaymeen's treatise on holding firmly to the Sunnah and its effects."
+
+# --------------------------------------------------------------- Series
+- slug: answers-to-important-questions
+  type: series
+  title: "Answers to Important Questions"
+  playlists: [PLv6TZluNhDk4I59N5tNHJARz1kilV7XFj]
+- slug: lectures
+  type: series
+  title: "Lectures"
+  playlists: [PLv6TZluNhDk6zRhSbj9jHQt1NcYo2Sdzr]
+- slug: fatawa-translation
+  type: series
+  title: "Fatawa Translation Series"
+  sub: "Shaykh Muhammad Hisham at-Tahiri, translated live"
+  playlists: [PLv6TZluNhDk4EqNlOJpUe4Rnrkx26gMuP]
+- slug: how-to-proofread
+  type: series
+  title: "How to Proofread"
+  playlists: [PLv6TZluNhDk6hAGGCHS1G9jCTncTlwxOF]
+- slug: fiqhi-majlis
+  type: series
+  title: "The Fiqhi Majlis"
+  playlists: [PLv6TZluNhDk4cZcHnyEVFP47z7QzXjF3P]
+- slug: benefits
+  type: series
+  title: "Benefits"
+  sub: "Short extracts from the lessons"
+  playlists: [PLv6TZluNhDk6AOx11q1Ck4JbUTGYvpRvc]
+- slug: kuwait-interview
+  type: series
+  title: "فوائد من لقاء حصري"
+  sub: "Benefits from an interview on Kuwaiti television (Arabic)"
+  lang: ar
+  playlists: [PLv6TZluNhDk4vLexoRPMhoaCTf6lFWdJm]
+- slug: sok-match
+  type: series
+  title: "SOK Match"
+  hidden: true
+  playlists: [PLSDD6duQh5CU]
+
+# The channel's Shorts playlist. Topics come from data/shorts/shorts-topics.csv.
+shorts_playlist: PLv6TZluNhDk5cG_1NYb2xx2O-El9HQcLx
