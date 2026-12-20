@@ -1,7 +1,7 @@
 # Site-wide settings.
 name: "Garden of Ilm"
 ar: "روضة العلم"
-teacher: "Ustadh Abdulaziz al-Haqqan"
+teacher: "Ustadh Abdulaziz Al-Haqqan"
 # Full address once the site has a home. Used for the sitemap, feed and link previews.
 base_url: "https://gardenofilm.emah84.workers.dev"
 # Keep search engines away while the Ustadh reviews the preview. Set to false after approval.
