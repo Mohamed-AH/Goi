@@ -299,6 +299,12 @@ class Site:
         seen.update(self.cat.coll_by_slug["crystal-clear"]["ids"])
         return len(seen) + extra
 
+    @staticmethod
+    def tracks(b):
+        """Each English explanation of a book as its own group, for progress."""
+        en = [sec for sec in b["sections"] if sec["lang"] == "en" and sec["ids"]]
+        return "|".join(" ".join(sec["ids"]) for sec in en), "|".join(sec["label"] for sec in en)
+
     def book_playlists(self) -> set:
         out = set()
         for b in self.cat.books:
@@ -319,9 +325,9 @@ class Site:
         hgt = 168 + min(n, 90) * 1.3
         wid = 42 + min(n, 90) * 0.28
         sci = self.cat.sciences.get(b["science"], {}).get("name", "")
-        ids = " ".join(v for s in b["sections"] if s["lang"] == "en" for v in s["ids"])
+        ids, labels = self.tracks(b)
         return (f'<a class="spine" href="{self.u("books/" + b["slug"] + "/")}" data-level="{h(b["level"])}" '
-                f'data-progress="{h(ids)}" style="--tint:{h(b.get("tint", "#2a2a2a"))};--h:{hgt:.0f}px;--w:{wid:.0f}px">'
+                f'data-progress="{h(ids)}" data-labels="{h(labels)}" style="--tint:{h(b.get("tint", "#2a2a2a"))};--h:{hgt:.0f}px;--w:{wid:.0f}px">'
                 f'<span class="sp-ar" lang="ar">{h(b.get("ar", ""))}</span>'
                 f'<span class="sp-t">{h(b["title"])}</span>'
                 f'<span class="sp-n">{n or ""}</span><span class="sp-band"><i></i></span>'
@@ -396,6 +402,7 @@ class Site:
         cat = self.cat
         sci = cat.sciences.get(b["science"], {})
         en_ids = [v for s in b["sections"] if s["lang"] == "en" for v in s["ids"]]
+        tr_ids, tr_labels = self.tracks(b)
         secs = []
         tabs = []
         for i, s in enumerate(b["sections"]):
@@ -416,8 +423,10 @@ class Site:
                          f'from YouTube; until then you can follow them in order there.</p>'
                          f'<a class="btn ghost" href="https://www.youtube.com/playlist?list={h(pl)}" rel="noopener">'
                          f'Open the playlist on YouTube ↗</a></div>')
-            secs.append(f'<section class="edition" id="{sid}"{" lang=de" if s["lang"] == "de" else ""}>'
-                        f'<h2>{h(s["label"])}<span>{count} {"lessons" if count != 1 else "lesson"}</span></h2>{inner}</section>')
+            prog = ' data-progress="' + h(" ".join(s["ids"])) + '"' if s["ids"] else ""
+            secs.append(f'<section class="edition" id="{sid}"{" lang=de" if s["lang"] == "de" else ""}{prog}>'
+                        f'<h2>{h(s["label"])}<span>{count} {"lessons" if count != 1 else "lesson"}'
+                        f'<small class="ed-pct" data-pct></small></span></h2>{inner}</section>')
         sec = self.book_seconds(b)
         n = self.lesson_count(b)
         facts = [f"<dt>Science</dt><dd><a href='{self.u('books/')}#{b['science']}'>{h(sci.get('name', ''))}</a></dd>",
@@ -431,7 +440,7 @@ class Site:
         dawrahs = [c for c in cat.collections if c.get("module_list") and any(m["book"] == b["slug"] for m in c["module_list"])]
         dlinks = "".join(f'<a class="pill" href="{self.u("dawrah/" + c["slug"] + "/")}">Part of {h(c["title"])}, {h(c.get("year", ""))}</a>' for c in dawrahs)
         body = f"""
-<section class="book-h" style="--tint:{h(b.get('tint', '#2a2a2a'))}" data-progress="{h(' '.join(en_ids))}">
+<section class="book-h" style="--tint:{h(b.get('tint', '#2a2a2a'))}" data-progress="{h(tr_ids)}" data-labels="{h(tr_labels)}">
  <div class="wrap book-h-in">
   <p class="crumbs"><a href="{self.u('books/')}">Books</a> / <a href="{self.u('books/')}#{b['science']}">{h(sci.get('name', ''))}</a></p>
   <p class="ar-title" lang="ar">{h(b.get('ar', ''))}</p>
@@ -907,7 +916,8 @@ class Site:
         (OUT / "search-index.json").write_text(json.dumps(docs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
         books = {b["slug"]: {"t": b["title"], "ar": b.get("ar", ""), "tint": b.get("tint"),
-                             "ids": [v for s in b["sections"] if s["lang"] == "en" for v in s["ids"]],
+                             "g": [s["ids"] for s in b["sections"] if s["lang"] == "en" and s["ids"]],
+                             "gl": [s["label"] for s in b["sections"] if s["lang"] == "en" and s["ids"]],
                              "n": self.lesson_count(b)} for b in cat.books}
         colls = {c["slug"]: {"t": c["title"], "ids": c["ids"],
                              "u": "crystal-clear/" if c["slug"] == "crystal-clear" else "dawrah/" + c["slug"] + "/"}

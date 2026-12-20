@@ -265,7 +265,9 @@ a.flag:hover .flag-t,.flag-link:hover .flag-t{text-decoration:underline;text-dec
 .tab span{color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums}
 .edition{padding-block:32px 8px}
 .edition h2{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(24px,2.6vw,30px);margin-bottom:14px}
-.edition h2 span{font:14px var(--ui);color:var(--quiet)}
+.edition h2 span{font:14px var(--ui);color:var(--quiet);text-align:right}
+.ed-pct{display:block;color:var(--gilt);font-size:13px}
+.ed-pct:empty{display:none}
 .pending{border:1px dashed var(--gilt-soft);padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .pending p{margin:0;color:var(--quiet);max-width:60ch}
 

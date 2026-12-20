@@ -37,21 +37,43 @@
   });
 
   /* ------------------------------------------------------------ progress paint */
+  function groups(v) {
+    return String(v || '').split('|').map(function (g) { return g.split(' ').filter(Boolean); })
+      .filter(function (g) { return g.length; });
+  }
+  // A book taught in several explanations lists each one as a group ("a b|c d").
+  // best: the explanation furthest along, shown on the bar, so finishing any one finishes the book.
+  // go: where to resume, the one holding the last lesson watched, else the furthest one not finished.
+  function pick(gs, labels) {
+    var all = gs.map(function (ids, i) {
+      var n = ids.filter(isDone).length;
+      return { ids: ids, n: n, f: n / ids.length, label: (labels && labels[i]) || '',
+               hasLast: !!(S.l && ids.indexOf(S.l.id) > -1) };
+    });
+    if (!all.length) all = [{ ids: [], n: 0, f: 0, label: '', hasLast: false }];
+    var best = all.reduce(function (a, b) { return b.f > a.f || (b.f === a.f && b.n > a.n) ? b : a; });
+    var open = all.filter(function (g) { return g.n < g.ids.length; });
+    var go = all.filter(function (g) { return g.hasLast; })[0] ||
+      (open.length ? open.reduce(function (a, b) { return b.f > a.f ? b : a; }) : best);
+    return { best: best, go: go, all: all, many: all.length > 1 };
+  }
   function paint() {
     $$('.row[data-vid], .qrow[data-vid]').forEach(function (li) {
       li.classList.toggle('done', isDone(li.dataset.vid));
       li.classList.toggle('now', !!(S.l && S.l.id === li.dataset.vid && !isDone(li.dataset.vid)));
     });
     $$('[data-progress]').forEach(function (el) {
-      var ids = (el.dataset.progress || '').split(' ').filter(Boolean);
-      var n = ids.filter(isDone).length;
-      var pct = ids.length ? Math.round(n / ids.length * 100) : 0;
+      var t = pick(groups(el.dataset.progress), (el.dataset.labels || '').split('|'));
+      var bar = t.best, ids = t.go.ids, n = bar.n;
+      var pct = bar.ids.length ? Math.round(n / bar.ids.length * 100) : 0;
       el.style.setProperty('--p', pct + '%');
       var p = $('[data-pct]', el);
-      if (p) p.textContent = n ? n + ' of ' + ids.length + ' done' : '';
+      if (p) p.textContent = !n ? '' : (n === bar.ids.length ? 'Finished' : n + ' of ' + bar.ids.length + ' done') +
+        (t.many && bar.label ? ' · ' + bar.label : '');
       var r = $('[data-resume]', el) || $('[data-go]', el);
-      if (r && ids.length && (n || (S.l && ids.indexOf(S.l.id) > -1))) {
-        var cur = S.l && ids.indexOf(S.l.id) > -1 && !isDone(S.l.id) ? S.l.id : ids.filter(function (i) { return !isDone(i); })[0];
+      var any = t.all.some(function (g) { return g.n; });
+      if (r && ids.length && (any || t.go.hasLast)) {
+        var cur = t.go.hasLast && !isDone(S.l.id) ? S.l.id : ids.filter(function (i) { return !isDone(i); })[0];
         if (cur) {
           var ctx = r.dataset.ctx || '';
           if (r.tagName === 'A') r.href = watchUrl(cur, ctx);
@@ -307,11 +329,17 @@
       var touched = function (ids) { return ids.some(function (i) { return S.d[i] || S.p[i] || (S.h || []).indexOf(i) > -1; }); };
       var rows = [];
       Object.keys(lib.colls).forEach(function (k) { var c = lib.colls[k]; if (touched(c.ids)) rows.push({ t: c.t, ids: c.ids, u: ROOT + c.u + IX, tint: '#6e1f1d' }); });
-      Object.keys(lib.books).forEach(function (k) { var b = lib.books[k]; if (b.ids.length && touched(b.ids)) rows.push({ t: b.t, ar: b.ar, ids: b.ids, u: ROOT + 'books/' + k + '/' + IX, tint: b.tint }); });
+      Object.keys(lib.books).forEach(function (k) {
+        var b = lib.books[k], every = [].concat.apply([], b.g);
+        if (every.length && touched(every)) {
+          var t = pick(b.g, b.gl);
+          rows.push({ t: b.t, ar: b.ar, ids: t.best.ids, sub: t.many ? t.best.label : '', u: ROOT + 'books/' + k + '/' + IX, tint: b.tint });
+        }
+      });
       if (rows.length) {
         mine.innerHTML = '<ul class="mine-list">' + rows.map(function (r) {
           var n = r.ids.filter(isDone).length, pct = Math.round(n / r.ids.length * 100);
-          return '<li><a href="' + r.u + '" style="--tint:' + esc(r.tint || '') + ';--p:' + pct + '%"><span class="sw"></span><span><b>' + esc(r.t) + '</b><small>' + n + ' of ' + r.ids.length + ' done</small></span><span class="bar"><i></i></span></a></li>';
+          return '<li><a href="' + r.u + '" style="--tint:' + esc(r.tint || '') + ';--p:' + pct + '%"><span class="sw"></span><span><b>' + esc(r.t) + '</b><small>' + (n === r.ids.length ? 'Finished' : n + ' of ' + r.ids.length + ' done') + (r.sub ? ' · ' + esc(r.sub) : '') + '</small></span><span class="bar"><i></i></span></a></li>';
         }).join('') + '</ul>';
       }
       var hist = (S.h || []).filter(function (i) { return lib.titles[i]; }).slice(0, 12);
