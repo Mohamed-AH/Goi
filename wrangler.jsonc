@@ -1,0 +1,10 @@
+// Lets Cloudflare's "Workers" setup serve the built site as static files.
+// Cloudflare Pages does not need this file; both ways deploy the same dist/ folder.
+{
+  "name": "gardenofilm",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

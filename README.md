@@ -49,6 +49,11 @@ python -m http.server -d dist 8000   # then open http://localhost:8000
 7. Environment variable: `PYTHON_VERSION` = `3.12`
 8. **Save and Deploy.** Every merge to `main` redeploys; every pull request gets its own preview address.
 
+**If Cloudflare shows the newer *Workers* setup screen instead** ("Set up your application" with a
+Deploy command): use project name `gardenofilm` (it must match `name` in `wrangler.jsonc`), build command
+`pip install -r requirements.txt && python scripts/build.py`, and leave the deploy command as
+`npx wrangler deploy`. The address is then `gardenofilm.<your-subdomain>.workers.dev`.
+
 If the address is not `gardenofilm.pages.dev`, put the real one in `base_url` in `data/site.yml`.
 
 While the Ustadh reviews the preview, `noindex: true` in `data/site.yml` keeps search engines away.
