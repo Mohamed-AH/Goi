@@ -2,7 +2,7 @@
 # To place one, copy it into overrides.yml under `videos:` with a `book:` slug.
 videos:
 - id: mPfGcopcGRE
-  title: 'I left you to Allah: obey Him, and you won’t need me'
+  title: 'I Left You to Allah: Obey Him, and You Won’t Need Me || Ustadh AbdulAziz Al-Haqqan حفظه الله '
   seconds: 170
   url: https://www.youtube.com/watch?v=mPfGcopcGRE
   book: null
@@ -10,11 +10,6 @@ videos:
   title: ‎Is Drop Shipping Haram? The Ruling and the HALAL Version
   seconds: 381
   url: https://www.youtube.com/watch?v=_WK1idKLl3k
-  book: null
-- id: zUfABXF2Glg
-  title: ‎Strict Husband, Gentle Wife? Be WATER to His Fire || Ustadh AbdulAziz Al-Haqqan حفظه الله
-  seconds: 99
-  url: https://www.youtube.com/watch?v=zUfABXF2Glg
   book: null
 - id: 2nFGYa3mNmk
   title: Seeking Knowledge With a Teacher Who Asks YOU
@@ -25,6 +20,11 @@ videos:
   title: The Most Accountable Way to Seek Knowledge [Limited Seats] | SOK Classroom
   seconds: 67
   url: https://www.youtube.com/watch?v=5lN4fxqt50E
+  book: null
+- id: zUfABXF2Glg
+  title: ‎Strict Husband, Gentle Wife? Be WATER to His Fire || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 99
+  url: https://www.youtube.com/watch?v=zUfABXF2Glg
   book: null
 - id: -VZ9b-MNapU
   title: ‎Why Seeking Knowledge Is the Most Noble Deed You Can Do || Ustadh AbdulAziz Al-Haqqan حفظه الله
@@ -45,11 +45,6 @@ videos:
   title: Can a Father Who Doesn't PRAY Be Her Wali? || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 117
   url: https://www.youtube.com/watch?v=2J9ATFhJjM4
-  book: null
-- id: Q6qvoRfjxi0
-  title: Grief, Sadness and No Motivation, the FULL Answer || Ustadh AbdulAziz Al-Haqqan حفظه الله
-  seconds: 351
-  url: https://www.youtube.com/watch?v=Q6qvoRfjxi0
   book: null
 - id: XpqSW1SP0pk
   title: ‎Suffer From Waswas? Rulings Are NOT Built on the Rare || Ustadh AbdulAziz Al-Haqqan حفظه الله
@@ -75,6 +70,11 @@ videos:
   title: Don't Fall into this Mistake In your Transactions - Abdulaziz Alhaqqan
   seconds: 734
   url: https://www.youtube.com/watch?v=Oa-rymOI1K0
+  book: null
+- id: Q6qvoRfjxi0
+  title: Grief, Sadness and No Motivation, the FULL Answer || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 351
+  url: https://www.youtube.com/watch?v=Q6qvoRfjxi0
   book: null
 - id: lpCXqa5vxD0
   title: Loot Boxes and Player Packs - Are They Allowed? || Ustadh AbdulAziz Al-Haqqan حفظه الله
@@ -131,15 +131,15 @@ videos:
   seconds: 64
   url: https://www.youtube.com/watch?v=xrF2ygPQW_k
   book: null
-- id: 7RwgKvt50eI
-  title: Last Fatwa of Sheikh Ibn Uthaymeen on General legislation | Ruling by Other than the Laws of Allah
-  seconds: 553
-  url: https://www.youtube.com/watch?v=7RwgKvt50eI
-  book: null
 - id: EP3Lc921jAE
   title: 'Your loss: The Reality of Salafi Sisters Rejecting Polygyny || Ustadh AbdulAziz Al-Haqqan حفظه الله'
   seconds: 730
   url: https://www.youtube.com/watch?v=EP3Lc921jAE
+  book: null
+- id: 7RwgKvt50eI
+  title: Last Fatwa of Sheikh Ibn Uthaymeen on General legislation | Ruling by Other than the Laws of Allah
+  seconds: 553
+  url: https://www.youtube.com/watch?v=7RwgKvt50eI
   book: null
 - id: TveOW2hn4Xo
   title: The Beautiful Benefit Behind This Dua (Ahsan Allahu Ilaykum) || Ustadh AbdulAziz Al-Haqqan حفظه الله
@@ -281,11 +281,6 @@ videos:
   seconds: 1223
   url: https://www.youtube.com/watch?v=LuWs3yJocaw
   book: null
-- id: MloTot0uNos
-  title: Rushing To Ask Questions To The Sheikh | Ustadh Abdulaziz al-Haqqan حفظه الله
-  seconds: 234
-  url: https://www.youtube.com/watch?v=MloTot0uNos
-  book: null
 - id: R-Lh9AXSALs
   title: Jumu'ah Khutbah - Virtues and Legislated Acts of Muharram | Ustadh AbdulAziz al-Haqqan
   seconds: 736
@@ -340,6 +335,11 @@ videos:
   title: Can we hold a 2nd Jummah due to Class? | Shaykh Muhammad Hisham At Tahiri حفظه الله
   seconds: 159
   url: https://www.youtube.com/watch?v=GGzTP64hSyQ
+  book: null
+- id: MloTot0uNos
+  title: Rushing To Ask Questions To The Sheikh | Ustadh Abdulaziz al-Haqqan حفظه الله
+  seconds: 234
+  url: https://www.youtube.com/watch?v=MloTot0uNos
   book: null
 - id: UevbrTZaRi0
   title: This is the best of the 2 types of Jihaad
