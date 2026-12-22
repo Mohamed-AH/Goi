@@ -25,6 +25,12 @@ ROOT = C.ROOT
 SRC = ROOT / "src"
 OUT = ROOT / "dist"
 
+
+def stamp(rel: str) -> str:
+    """Short content hash, so phones fetch a new stylesheet or script the day it changes."""
+    import hashlib
+    return hashlib.sha1((SRC / rel).read_bytes()).hexdigest()[:8]
+
 h = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 FORMAT_NAMES = OrderedDict([
@@ -79,7 +85,7 @@ class Site:
 <meta name="theme-color" content="#0f0e0c">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{root}assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/css/site.css">
+<link rel="stylesheet" href="{root}assets/css/site.css?v={stamp('css/site.css')}">
 <link rel="alternate" type="application/rss+xml" title="New lessons" href="{root}feed.xml">
 <script>try{{var t=localStorage.getItem('goi:theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {head}
@@ -91,7 +97,7 @@ class Site:
 {body}
 </main>
 {self.footer()}
-<script src="{root}assets/js/app.js" defer></script>
+<script src="{root}assets/js/app.js?v={stamp('js/app.js')}" defer></script>
 </body>
 </html>
 """
