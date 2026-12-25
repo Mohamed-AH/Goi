@@ -40,7 +40,7 @@ books:
   title: "Al-Usul ath-Thalathah"
   en: "The Three Fundamental Principles"
   ar: "الأصول الثلاثة"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: start
   tint: "#22303a"
@@ -60,7 +60,7 @@ books:
   title: "Al-Qawa'id al-Arba'ah"
   en: "The Four Rules regarding Shirk"
   ar: "القواعد الأربع"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: start
   tint: "#3a2420"
@@ -78,7 +78,7 @@ books:
   title: "Al-Usul as-Sittah"
   en: "The Six Fundamental Principles"
   ar: "الأصول الستة"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: start
   tint: "#1e2d3f"
@@ -96,7 +96,7 @@ books:
   title: "Nawaqid al-Islam"
   en: "The Ten Nullifiers of Islam"
   ar: "نواقض الإسلام"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: start
   tint: "#4a1c1c"
@@ -109,7 +109,7 @@ books:
   title: "Ad-Durus al-Muhimmah"
   en: "Important Lessons for the Muslim Ummah"
   ar: "الدروس المهمة لعامة الأمة"
-  author: "Abd al-Aziz ibn Baz"
+  author: "Shaykh Abd al-Aziz ibn Baz"
   science: aqidah
   level: start
   tint: "#2b2b2b"
@@ -125,7 +125,7 @@ books:
   title: "Fadl al-Islam"
   en: "The Virtues of Islam"
   ar: "فضل الإسلام"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: foundational
   tint: "#2f3a2a"
@@ -138,15 +138,15 @@ books:
   title: "Kitab at-Tawheed"
   en: "The Book of Tawheed"
   ar: "كتاب التوحيد"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: foundational
   tint: "#1f3a2f"
   aliases: [tawhid, tauheed, tawheed, book of tawheed, kitab tawhid, qawl mufeed, al-qawl al-mufid]
   editions:
-    - label: "Explanation of Imam Ibn Baz"
+    - label: "Explanation of Shaykh Ibn Baz"
       playlists: [PLv6TZluNhDk5UsApUoVEdtQHIlMxu257A, PLv6TZluNhDk7RC6PSz0Bs5ZKneQbwsy9K]
-    - label: "Al-Qawl al-Mufeed of Imam Ibn Uthaymeen"
+    - label: "Al-Qawl al-Mufeed of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk4jovHhH6q9IjNK2Y_7n_fF]
     - label: "The Book of Tawheed (podcast series)"
       playlists: [PLv6TZluNhDk48Dc_HXz1KFsGhavIbNWzu]
@@ -160,7 +160,7 @@ books:
   title: "Kashf ash-Shubuhat"
   en: "Removing the Doubts"
   ar: "كشف الشبهات"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: aqidah
   level: intermediate
   tint: "#3b2a1c"
@@ -173,7 +173,7 @@ books:
   title: "Al-Aqidah al-Wasitiyyah"
   en: "The Creed of Wasit"
   ar: "العقيدة الواسطية"
-  author: "Ibn Taymiyyah"
+  author: "Shaykh al-Islam Ibn Taymiyyah"
   science: aqidah
   level: intermediate
   tint: "#24304a"
@@ -189,20 +189,20 @@ books:
   title: "Al-Qawa'id al-Muthla"
   en: "The Exemplary Principles"
   ar: "القواعد المثلى"
-  author: "Muhammad ibn Salih al-Uthaymeen"
+  author: "Shaykh Muhammad ibn Salih al-Uthaymeen"
   science: aqidah
   level: advanced
   tint: "#2a2233"
   aliases: [qawaid muthla, qawaaid al muthla, exemplary principles, names and attributes]
   editions:
-    - label: "Explanation of Ibn Uthaymeen"
+    - label: "Explanation of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk44KVA8XOIeEnbjHVveRdU1]
 
 - slug: al-haiyyah
   title: "Al-Ha'iyyah"
   en: "The Poem Rhyming in Ha"
   ar: "الحائية"
-  author: "Ibn Abi Dawud"
+  author: "Imam Ibn Abi Dawud"
   science: aqidah
   level: intermediate
   tint: "#33243a"
@@ -226,7 +226,7 @@ books:
   title: "200 Questions on Aqidah"
   en: "200 Fragen und Antworten über Aqidah"
   ar: "أعلام السنة المنشورة"
-  author: "Hafidh al-Hakami"
+  author: "Shaykh Hafidh al-Hakami"
   science: aqidah
   level: foundational
   tint: "#23272b"
@@ -241,7 +241,7 @@ books:
   title: "Manhaj as-Salikeen"
   en: "The Methodology of the Wayfarers"
   ar: "منهج السالكين"
-  author: "Abd ar-Rahman as-Sa'di"
+  author: "Shaykh Abd ar-Rahman as-Sa'di"
   science: fiqh
   level: foundational
   tint: "#3a3020"
@@ -260,17 +260,17 @@ books:
   title: "Umdat al-Ahkam"
   en: "The Mainstay of Rulings"
   ar: "عمدة الأحكام"
-  author: "Abd al-Ghani al-Maqdisi"
+  author: "Imam Abd al-Ghani al-Maqdisi"
   science: fiqh
   level: intermediate
   tint: "#2a3530"
   aliases: [umdah, umdatul ahkam, taysir al allam, tayseer al allam, taysirul allam]
   editions:
-    - label: "Taysir al-Allam (Al-Bassam)"
+    - label: "Taysir al-Allam of Shaykh al-Bassam"
       playlists: [PLv6TZluNhDk47VA4Z4TcBDocDv6ZirbtF]
     - label: "Ramadan Dawrah: the Book of Fasting"
       playlists: [PLv6TZluNhDk7lnw0oLBcWkoHnhnmVvuks]
-    - label: "Explanation of Ibn Uthaymeen"
+    - label: "Explanation of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk5GYloCcIinvQTiHLU0eyoK]
 
 - slug: rulings-of-fasting
@@ -315,20 +315,20 @@ books:
   title: "Al-Usul min Ilm al-Usul"
   en: "Principles from the Science of Usul"
   ar: "الأصول من علم الأصول"
-  author: "Muhammad ibn Salih al-Uthaymeen"
+  author: "Shaykh Muhammad ibn Salih al-Uthaymeen"
   science: usul
   level: intermediate
   tint: "#26323a"
   aliases: [usool min ilm al usool, usul al fiqh]
   editions:
-    - label: "Explanation of Ibn Uthaymeen"
+    - label: "Explanation of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk5vXJ_b6MCQGi5e1AMRVkyN]
 
 - slug: mandhumah-al-qawaid-al-fiqhiyyah
   title: "Mandhumah al-Qawa'id al-Fiqhiyyah"
   en: "The Poem of Legal Maxims"
   ar: "منظومة القواعد الفقهية"
-  author: "Abd ar-Rahman as-Sa'di"
+  author: "Shaykh Abd ar-Rahman as-Sa'di"
   science: usul
   level: intermediate
   tint: "#3a2a2a"
@@ -342,7 +342,7 @@ books:
 # ---------------------------------------------------------------- Hadith
 - slug: al-arbain-an-nawawiyyah
   title: "Al-Arba'in an-Nawawiyyah"
-  en: "The Forty Hadith of an-Nawawi"
+  en: "The Forty Hadith of Imam an-Nawawi"
   ar: "الأربعون النووية"
   author: "Imam an-Nawawi"
   science: hadith
@@ -365,14 +365,14 @@ books:
   tint: "#1f3326"
   aliases: [riyadh us saliheen, riyad al salihin, gardens of the righteous]
   editions:
-    - label: "Explanation of Ibn Uthaymeen"
+    - label: "Explanation of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk4Sk82jKhxPeoL7JS8VZ5Rb]
 
 - slug: al-bayquniyyah
   title: "Al-Bayquniyyah"
-  en: "The Poem of al-Bayquni on Hadith Terminology"
+  en: "The Poem of Imam al-Bayquni on Hadith Terminology"
   ar: "المنظومة البيقونية"
-  author: "Al-Bayquni"
+  author: "Imam al-Bayquni"
   science: hadith
   level: foundational
   tint: "#3a3428"
@@ -400,7 +400,7 @@ books:
   title: "Muqaddimah fi Usul at-Tafsir"
   en: "An Introduction to the Principles of Tafsir"
   ar: "مقدمة في أصول التفسير"
-  author: "Ibn Taymiyyah"
+  author: "Shaykh al-Islam Ibn Taymiyyah"
   science: tafsir
   level: foundational
   tint: "#2a2620"
@@ -413,7 +413,7 @@ books:
   title: "Tafsir as-Sa'di"
   en: "Taysir al-Karim ar-Rahman"
   ar: "تيسير الكريم الرحمن"
-  author: "Abd ar-Rahman as-Sa'di"
+  author: "Shaykh Abd ar-Rahman as-Sa'di"
   science: tafsir
   level: intermediate
   tint: "#3a3018"
@@ -434,7 +434,7 @@ books:
   title: "Taysir al-Latif al-Mannan"
   en: "Summarised Tafsir as-Sa'di"
   ar: "تيسير اللطيف المنان"
-  author: "Abd ar-Rahman as-Sa'di"
+  author: "Shaykh Abd ar-Rahman as-Sa'di"
   science: tafsir
   level: intermediate
   tint: "#2a2a35"
@@ -447,7 +447,7 @@ books:
   title: "Zubdat at-Tafsir"
   en: "The Cream of Tafsir"
   ar: "زبدة التفسير"
-  author: "Muhammad Sulayman al-Ashqar"
+  author: "Shaykh Muhammad Sulayman al-Ashqar"
   science: tafsir
   level: foundational
   tint: "#22302b"
@@ -460,7 +460,7 @@ books:
   title: "Usul fi at-Tafsir"
   en: "Principles of Tafsir"
   ar: "أصول في التفسير"
-  author: "Muhammad ibn Salih al-Uthaymeen"
+  author: "Shaykh Muhammad ibn Salih al-Uthaymeen"
   science: tafsir
   level: intermediate
   tint: "#30261e"
@@ -473,7 +473,7 @@ books:
   title: "Al-Qawa'id al-Hisan"
   en: "Fine Principles of Tafsir"
   ar: "القواعد الحسان"
-  author: "Abd ar-Rahman as-Sa'di"
+  author: "Shaykh Abd ar-Rahman as-Sa'di"
   science: tafsir
   level: intermediate
   tint: "#2b2440"
@@ -513,13 +513,13 @@ books:
   title: "Hilyat Talib al-Ilm"
   en: "The Etiquette of Seeking Knowledge"
   ar: "حلية طالب العلم"
-  author: "Bakr Abu Zayd"
+  author: "Shaykh Bakr Abu Zayd"
   science: adab
   level: foundational
   tint: "#3a3226"
   aliases: [hilyah, hilyatu talib, etiquette of the seeker]
   editions:
-    - label: "Explanation of Ibn Uthaymeen"
+    - label: "Explanation of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk4TUyo4_uDBBbLTSHRKuZWs]
 
 - slug: at-taiyyah
@@ -564,7 +564,7 @@ books:
   title: "Holding Firmly to the Sunnah"
   en: "And Its Effects"
   ar: "التمسك بالسنة"
-  author: "Muhammad ibn Salih al-Uthaymeen"
+  author: "Shaykh Muhammad ibn Salih al-Uthaymeen"
   science: manhaj
   level: foundational
   tint: "#173a36"
@@ -578,7 +578,7 @@ books:
   title: "Mukhtasar Seerah an-Nabawiyyah"
   en: "Abridged Seerah of the Prophet ﷺ"
   ar: "مختصر السيرة النبوية"
-  author: "Muhammad ibn Abd al-Wahhab"
+  author: "Imam Muhammad ibn Abd al-Wahhab"
   science: seerah
   level: foundational
   tint: "#33281c"

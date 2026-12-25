@@ -54,12 +54,38 @@ class Site:
         self.preview = preview
         self.cat = C.load_catalog()
         self.cfg = C.load_yaml("site.yml")
+        self.load_honorifics()
         self.pages: list[str] = []
         self.today = dt.date.today().isoformat()
         it = self.cat.items
         self.visible = {k: v for k, v in it.items() if not v.hidden}
 
     # ------------------------------------------------------------ helpers
+    HON = {"latin": {"r": "rahimahullah", "h": "hafidhahullah"},
+           "arabic": {"r": "رحمه الله", "h": "حفظه الله"}}
+
+    def load_honorifics(self):
+        data = C.load_yaml("scholars.yml") or {}
+        style = data.get("style", "latin")
+        words = self.HON.get(style, self.HON["latin"])
+        self.hon_map = {}
+        for n in data.get("names", []):
+            w = words.get(n.get("hon"))
+            if w:
+                cls = "hon ar" if style == "arabic" else "hon"
+                lang = ' lang="ar"' if style == "arabic" else ""
+                self.hon_map[h(n["name"])] = f'<span class="{cls}"{lang}>{w}</span>'
+        names = sorted(self.hon_map, key=len, reverse=True)
+        # A name followed by an honorific already (from a title or description) is left alone.
+        self.hon_re = re.compile("(" + "|".join(re.escape(x) for x in names) + r")(?![\w-])(?!,? *(?:rahima|hafi|حفظه|رحمه))") if names else None
+
+    def hh(self, text) -> str:
+        """Escape text and add the honorific after each scholar named in it."""
+        out = h(text)
+        if self.hon_re:
+            out = self.hon_re.sub(lambda m: m.group(1) + " " + self.hon_map[m.group(1)], out)
+        return out
+
     def write(self, path: str, body: str, *, title: str, desc: str = "", cls: str = "", head: str = "",
               nav: str = ""):
         depth = path.count("/")
@@ -128,7 +154,7 @@ class Site:
     def footer(self) -> str:
         return f"""<footer class="foot">
  <div class="foot-in">
-  <div class="foot-mark">{MARK}<div><b>Garden of Ilm</b> <span lang="ar">{h(self.cfg['ar'])}</span><br>Lessons of {h(self.cfg['teacher'])}, in English, upon the way of the Salaf.</div></div>
+  <div class="foot-mark">{MARK}<div><b>Garden of Ilm</b> <span lang="ar">{h(self.cfg['ar'])}</span><br>Lessons of {self.hh(self.cfg['teacher'])}, in English, upon the way of the Salaf.</div></div>
   <div class="foot-links">
    <a href="{self.u('start/')}">Start here</a><a href="{self.u('books/')}">Books</a><a href="{self.u('questions/')}">Questions</a>
    <a href="{self.u('about/')}">About</a><a href="{h(self.cfg['channel'])}" rel="noopener">YouTube channel ↗</a>
@@ -237,7 +263,7 @@ class Site:
 <section class="hero">
  <div class="lattice" aria-hidden="true"></div>
  <div class="wrap hero-in">
-  <p class="kicker rise">Lessons of {h(cfg['teacher'])} <span lang="ar" class="ar-inline">حفظه الله</span></p>
+  <p class="kicker rise">Lessons of {self.hh(cfg['teacher'])}</p>
   <h1 class="rise">{h(cfg['tagline'])}</h1>
   <form class="bigsearch rise" action="{self.u('lessons/')}" role="search">
    <label class="sr" for="q">Search the lessons</label>
@@ -255,7 +281,7 @@ class Site:
   <span class="flag-k">Flagship series</span>
   <span class="flag-t">Replying Crystal Clear to the People of Takfeer</span>
   <span class="flag-m">{len(cc['ids'])} parts · {C.fmt_hours(cc_sec)} · {len(cc['clip_ids'])} short benefits</span>
-  <span class="flag-d">{h(cc['intro'])}</span>
+  <span class="flag-d">{self.hh(cc['intro'])}</span>
   <span class="bar"><i></i></span>
   <span class="flag-go" data-go>Start with Part 1</span>
  </a>
@@ -352,7 +378,7 @@ class Site:
         n = self.lesson_count(b)
         sci = self.cat.sciences.get(b["science"], {}).get("name", "")
         ids, labels = self.tracks(b)
-        author = f'<span class="cv-a">{h(b["author"])}</span>' if b.get("author") else ""
+        author = f'<span class="cv-a">{self.hh(b["author"])}</span>' if b.get("author") else ""
         return (f'<a class="cover" href="{self.u("books/" + b["slug"] + "/")}" data-level="{h(b["level"])}" '
                 f'data-progress="{h(ids)}" data-labels="{h(labels)}" style="--tint:{h(b.get("tint", "#2a2a2a"))}">'
                 f'<span class="cv-frame"><span class="cv-ar" lang="ar">{h(b.get("ar", ""))}</span>'
@@ -436,7 +462,7 @@ class Site:
         for i, s in enumerate(b["sections"]):
             sid = "deutsch" if s["lang"] == "de" else f"ed{i + 1}"
             count = len(s["ids"]) or s["expected"]
-            tabs.append(f'<a href="#{sid}" class="tab">{h(s["label"])} <span>{count}</span></a>')
+            tabs.append(f'<a href="#{sid}" class="tab">{self.hh(s["label"])} <span>{count}</span></a>')
             if s["ids"]:
                 lis = "".join(self.row(v, num=cat.items[v].number if cat.items[v].book == b["slug"] else n,
                                        label=self.row_label(v, b), meta=self.dayline(v))
@@ -453,14 +479,14 @@ class Site:
                          f'Open the playlist on YouTube ↗</a></div>')
             prog = ' data-progress="' + h(" ".join(s["ids"])) + '"' if s["ids"] else ""
             secs.append(f'<section class="edition" id="{sid}"{" lang=de" if s["lang"] == "de" else ""}{prog}>'
-                        f'<h2>{h(s["label"])}<span>{count} {"lessons" if count != 1 else "lesson"}'
+                        f'<h2>{self.hh(s["label"])}<span>{count} {"lessons" if count != 1 else "lesson"}'
                         f'<small class="ed-pct" data-pct></small></span></h2>{inner}</section>')
         sec = self.book_seconds(b)
         n = self.lesson_count(b)
         facts = [f"<dt>Science</dt><dd><a href='{self.u('books/')}#{b['science']}'>{h(sci.get('name', ''))}</a></dd>",
                  f"<dt>Level</dt><dd>{h(cat.levels.get(b['level'], ''))}</dd>"]
         if b.get("author"):
-            facts.insert(0, f"<dt>Author</dt><dd>{h(b['author'])}</dd>")
+            facts.insert(0, f"<dt>Author</dt><dd>{self.hh(b['author'])}</dd>")
         k = self.explanations(b)
         facts.append(f"<dt>Lessons</dt><dd>{n}{' · ' + C.fmt_hours(sec) if sec else ''}</dd>")
         if k > 1:
@@ -473,7 +499,7 @@ class Site:
   <p class="crumbs"><a href="{self.u('books/')}">Books</a> / <a href="{self.u('books/')}#{b['science']}">{h(sci.get('name', ''))}</a></p>
   <p class="ar-title" lang="ar">{h(b.get('ar', ''))}</p>
   <h1>{h(b['title'])}</h1>
-  {f"<p class='en'>{h(b['en'])}</p>" if b.get('en') else ''}
+  {f"<p class='en'>{self.hh(b['en'])}</p>" if b.get('en') else ''}
   <dl class="facts">{''.join(facts)}</dl>
   {self.finished_note(b) if en_ids else ''}
   <div class="book-act"><a class="btn" data-resume href="{self.u('watch/' + en_ids[0] + '/') if en_ids else '#ed1'}">{'Start with lesson 1' if en_ids else 'See the lessons'}</a><span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
@@ -528,7 +554,7 @@ class Site:
  <span class="dy">{h(c.get('year', ''))}</span>
  <span class="dt">{h(c['title'])}{live}</span>
  <span class="dm">{n} sessions{' · ' + str(len(c['module_list'])) + ' texts' if c.get('module_list') else ''}{' · with ' + h(c['partner']) if c.get('partner') else ''}</span>
- <span class="dd">{h(c.get('intro', ''))}</span></a></li>""")
+ <span class="dd">{self.hh(c.get('intro', ''))}</span></a></li>""")
         series = [c for c in self.cat.collections if c.get("type") == "series" and not c.get("hidden")]
         srows = "".join(f'<li><a href="{self.u("series/" + c["slug"] + "/")}"><span>{h(c["title"])}</span>'
                         f'<b>{len(c["ids"]) or c["expected"]}</b></a></li>' for c in series)
@@ -557,7 +583,7 @@ class Site:
                               for n, v in enumerate(m["ids"], 1))
                 mods.append(f"""<section class="module" data-progress="{h(' '.join(m['ids']))}">
  <header><span class="mod-n">{i}</span><div><h3><a href="{self.u('books/' + b['slug'] + '/')}">{h(b['title'])}</a></h3>
- <p>{h(b.get('en', ''))}{' · ' + h(b['author']) if b.get('author') else ''}</p></div>
+ <p>{self.hh(b.get('en', ''))}{' · ' + self.hh(b['author']) if b.get('author') else ''}</p></div>
  <span class="mod-c">{len(m['ids'])} {'sessions' if len(m['ids']) != 1 else 'session'}</span><span class="bar"><i></i></span></header>
  <ol class="rows">{lis}</ol></section>""")
             days = OrderedDict()
@@ -591,8 +617,8 @@ class Site:
  <div class="wrap coll-h-in">
   <p class="crumbs"><a href="{self.u('dawrah/')}">Dawrahs</a>{' / ' + h(c.get('year', '')) if c.get('year') else ''}</p>
   <h1>{h(c['title'])}{live}</h1>
-  {f"<p class='sub'>{h(c['sub'])}</p>" if c.get('sub') else ''}
-  <p class="lede">{h(c.get('intro', ''))}{(' ' + self.sok_link('Visit ' + self.cfg['sok']['name'] + ' ↗')) if self.cfg.get('sok') and c.get('partner') == self.cfg['sok']['name'] else ''}</p>
+  {f"<p class='sub'>{self.hh(c['sub'])}</p>" if c.get('sub') else ''}
+  <p class="lede">{self.hh(c.get('intro', ''))}{(' ' + self.sok_link('Visit ' + self.cfg['sok']['name'] + ' ↗')) if self.cfg.get('sok') and c.get('partner') == self.cfg['sok']['name'] else ''}</p>
   <p class="coll-m"><b>{len(ids) or c['expected']}</b> sessions{f" <i></i> <b>{len(c['module_list'])}</b> texts" if c.get('module_list') else ''}{f' <i></i> <b>{C.fmt_hours(secs)}</b>' if secs else ''}{' <i></i> with ' + h(c['partner']) if c.get('partner') else ''}</p>
   <div class="book-act">{f'<a class="btn" data-resume data-ctx="{ctx}" href="{self.wlink(first)}{ctx}">Start with session 1</a>' if first else ''}<span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
  </div>
@@ -639,7 +665,7 @@ class Site:
   <p class="crumbs">Flagship series</p>
   <p class="ar-title" lang="ar">{h(c.get('ar', ''))}</p>
   <h1>Replying <em>Crystal Clear</em> to the People of Takfeer</h1>
-  <p class="lede">{h(c['intro'])}</p>
+  <p class="lede">{self.hh(c['intro'])}</p>
   <p class="coll-m"><b>{len(ids)}</b> parts <i></i> <b>{C.fmt_hours(secs)}</b> <i></i> <b>{len(c['clip_ids'])}</b> short benefits</p>
   <div class="book-act"><a class="btn" data-resume data-ctx="{ctx}" href="{self.u('watch/' + ids[0] + '/')}{ctx}">Start with Part 1</a><span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
  </div>
@@ -666,7 +692,7 @@ class Site:
 <section class="wrap page-h">
  <p class="crumbs"><a href="{self.u('dawrah/')}">Series</a></p>
  <h1{' lang=ar' if c.get('lang') == 'ar' else ''}>{h(c['title'])}</h1>
- {f"<p class='lede'>{h(c['sub'])}</p>" if c.get('sub') else ''}
+ {f"<p class='lede'>{self.hh(c['sub'])}</p>" if c.get('sub') else ''}
 </section>
 <div class="wrap">{f'<ol class="rows">{lis}</ol>' if ids else self.pending(c)}</div>"""
         self.write(f"series/{c['slug']}/index.html", body, title=c["title"], nav="dawrah")
@@ -753,7 +779,7 @@ class Site:
 <section class="wrap page-h narrow">
  <h1>About</h1>
  <div class="prose">
-  <p>Garden of Ilm (<span lang="ar">{h(cfg['ar'])}</span>) holds the lessons of {h(cfg['teacher'])} in Aqidah, Fiqh, Hadith and Tafsir, taught in English upon the way of the Salaf.</p>
+  <p>Garden of Ilm (<span lang="ar">{h(cfg['ar'])}</span>) holds the lessons of {self.hh(cfg['teacher'])} in Aqidah, Fiqh, Hadith and Tafsir, taught in English upon the way of the Salaf.</p>
   <p>On YouTube the lessons sit in dozens of playlists, podcasts and shorts. This site puts them back in the order of the books, so a lesson can be found in seconds and a text can be followed from its first line to its last.</p>
   <h2>How the site works</h2>
   <p>Your progress, the lessons you finish and where you stopped, stays in this browser. Nothing is sent anywhere and there is no account. On <a href="{self.u('mine/')}">My study</a> you can copy a code to move it to another phone.</p>

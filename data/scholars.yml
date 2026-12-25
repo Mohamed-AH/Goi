@@ -1,0 +1,35 @@
+# Honorifics shown after scholars' names wherever the site writes them
+# (book authors, explanations, course descriptions, the Ustadh's name).
+#   r = rahimahullah (may Allah have mercy on him), for scholars who have passed away
+#   h = hafidhahullah (may Allah preserve him), for living scholars
+# Write each name exactly as it appears in books.yml, collections.yml or site.yml.
+# A name not listed here is shown without an honorific.
+style: latin        # latin: "rahimahullah" in italics. arabic: رحمه الله / حفظه الله
+names:
+  # passed away
+  - { name: "Imam Muhammad ibn Abd al-Wahhab", hon: r }
+  - { name: "Shaykh Abd al-Aziz ibn Baz", hon: r }
+  - { name: "Shaykh Ibn Baz", hon: r }
+  - { name: "Shaykh al-Islam Ibn Taymiyyah", hon: r }
+  - { name: "Shaykh Muhammad ibn Salih al-Uthaymeen", hon: r }
+  - { name: "Shaykh Ibn Uthaymeen", hon: r }
+  - { name: "Imam Ibn Abi Dawud", hon: r }
+  - { name: "Shaykh Hafidh al-Hakami", hon: r }
+  - { name: "Shaykh Abd ar-Rahman as-Sa'di", hon: r }
+  - { name: "Shaykh as-Sa'di", hon: r }
+  - { name: "Imam Abd al-Ghani al-Maqdisi", hon: r }
+  - { name: "Imam al-Juwayni", hon: r }
+  - { name: "Imam an-Nawawi", hon: r }
+  - { name: "Imam al-Bayquni", hon: r }
+  - { name: "Shaykh Muhammad Sulayman al-Ashqar", hon: r }
+  - { name: "Shaykh Bakr Abu Zayd", hon: r }
+  - { name: "Abu Ishaq al-Ilbiri", hon: r }
+  - { name: "Shaykh al-Bassam", hon: r }
+  # living
+  - { name: "Shaykh Salih al-Fawzan", hon: h }
+  - { name: "Shaykh Sulayman ar-Ruhayli", hon: h }
+  - { name: "Shaykh Haytham Sarhan", hon: h }
+  - { name: "Shaykh Daghash al-Ajami", hon: h }
+  - { name: "Shaykh Muhammad Hisham at-Tahiri", hon: h }
+  - { name: "Ustadh Abdulaziz Al-Haqqan", hon: h }
+  # To confirm before adding: Shaykh Rabee al-Madkhali

@@ -26,7 +26,7 @@ collections:
   type: dawrah
   title: "The Foundational Dawrah"
   short: "Foundational Dawrah"
-  sub: "Shaykh Muhammad Hisham at-Tahiri's Foundational Dawrah, taught in English"
+  sub: "The Foundational Dawrah of Shaykh Muhammad Hisham at-Tahiri, taught in English"
   year: "1445H · 2024"
   colour: grove
   status: complete
@@ -59,7 +59,7 @@ collections:
   partner: "SOK Academy"
   playlists: [PLbvnKqraoxms]
   match: "Wasi[tṭ]iyyah"
-  intro: "Live lessons on Al-Aqidah al-Wasitiyyah of Ibn Taymiyyah, with SOK Academy."
+  intro: "Live lessons on Al-Aqidah al-Wasitiyyah of Shaykh al-Islam Ibn Taymiyyah, with SOK Academy."
 
 - slug: ramadan-1447-qawaid-hisan
   type: dawrah
@@ -70,7 +70,7 @@ collections:
   status: complete
   partner: "SOK Academy"
   playlists: [PLv6TZluNhDk5DLnuMz0m73osAnasCK4D8]
-  intro: "Imam as-Sa'di's principles of tafsir, taught across Ramadan."
+  intro: "The principles of tafsir by Shaykh as-Sa'di, taught across Ramadan."
 
 - slug: ramadan-1447-fasting
   type: dawrah
@@ -99,7 +99,7 @@ collections:
   colour: ink
   status: complete
   playlists: [PLv6TZluNhDk7lnw0oLBcWkoHnhnmVvuks]
-  intro: "The Book of Fasting from Umdat al-Ahkam, with Taysir al-Allam."
+  intro: "The Book of Fasting from Umdat al-Ahkam, with Taysir al-Allam of Shaykh al-Bassam."
 
 - slug: winter-conference
   type: dawrah
@@ -108,7 +108,7 @@ collections:
   colour: ink
   status: complete
   playlists: [PLcJ3yybjHAfw]
-  intro: "Imam Ibn Uthaymeen's treatise on holding firmly to the Sunnah and its effects."
+  intro: "A treatise by Shaykh Ibn Uthaymeen on holding firmly to the Sunnah and its effects."
 
 # --------------------------------------------------------------- Series
 - slug: answers-to-important-questions
