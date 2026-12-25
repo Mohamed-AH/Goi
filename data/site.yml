@@ -14,3 +14,16 @@ start_path:
   - { book: al-qawaid-al-arbaah, note: "Four short rules that make the meaning of shirk clear." }
   - { book: kitab-at-tawheed, note: "The core text on the right of Allah to be worshipped alone, chapter by chapter." }
   - { collection: foundational-1445, note: "Twelve foundational texts in fifteen days, from Aqidah to Usul and Hadith." }
+# Short, true lines under the home headline: why study here rather than on YouTube.
+# Keep each one true. Add "No ads" only once the channel's team confirms the videos carry none.
+benefits:
+  - "Only the lessons. No feed, no comments, no videos from other channels pulling you away."
+  - "Every book in its order, from the first lesson to the last."
+  - "Pick up where you stopped, and see how far you are in each book."
+  - "Find any lesson in seconds, by book, topic or question."
+  - "Free, with no account. Your progress stays on your phone."
+# The Ustadh's structured programme, offered as the next step after the free lessons.
+sok:
+  name: "SOK Academy"
+  url: "https://www.sokacademy.com/"
+  pitch: "For a structured path, study with the Ustadh at SOK Academy: courses in levels, lesson notes, downloadable resources and a weekly live Q&A with him. You can begin with a free trial."

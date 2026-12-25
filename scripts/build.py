@@ -132,6 +132,7 @@ class Site:
   <div class="foot-links">
    <a href="{self.u('start/')}">Start here</a><a href="{self.u('books/')}">Books</a><a href="{self.u('questions/')}">Questions</a>
    <a href="{self.u('about/')}">About</a><a href="{h(self.cfg['channel'])}" rel="noopener">YouTube channel ↗</a>
+   {self.sok_link(self.cfg['sok']['name'] + ' ↗') if self.cfg.get('sok') else ''}
   </div>
   <p class="foot-note">Every lesson is free. Videos play from the Garden of Ilm YouTube channel.</p>
  </div>
@@ -221,11 +222,13 @@ class Site:
             f'<li><a href="{self.u("books/" + m["book"] + "/")}">{h(self.book(m["book"])["title"])}</a>'
             f'<span>{len(m["ids"])}</span></li>' for m in fd["module_list"])
         start = "".join(self.start_step(i, s, compact=True) for i, s in enumerate(cfg["start_path"], 1))
-        shelf = "".join(self.spine(b) for b in cat.books if any(s["lang"] == "en" for s in b["sections"]))
+        shelf = "".join(self.cover(b) for b in cat.books if any(s["lang"] == "en" for s in b["sections"]))
         topics = self.topic_tree()
         tlist = "".join(
             f'<li><a href="{self.u("questions/")}#{self.slug(t)}"><span>{h(t)}</span><b>{n}</b></a></li>'
             for t, (n, _) in topics.items() if t not in ("Unsorted",))
+        perks = "".join(f"<li>{h(t)}</li>" for t in cfg.get("benefits", []))
+        sok = self.sok_band()
         recent_shorts = [cat.items[v] for v in cat.shorts_order if v in self.visible and not cat.items[v].sensitive][:8]
         qs = "".join(
             f'<li><a href="{self.wlink(i.id)}"><span class="q">{h(i.label)}</span>'
@@ -242,6 +245,7 @@ class Site:
    <button type="submit">Search</button>
   </form>
   <p class="stats rise"><b>{n_books}</b> books <i></i> <b>{n_lessons:,}</b> lessons <i></i> <b>{len(shorts)}</b> short answers <i></i> all free</p>
+  {f'<ul class="perks rise" aria-label="Why study here">{perks}</ul>' if perks else ''}
   <div class="continue" data-continue hidden></div>
  </div>
 </section>
@@ -273,7 +277,7 @@ class Site:
 
 <section class="shelf-band">
  <div class="wrap band-h"><h2>The shelf</h2><a href="{self.u('books/')}">All {n_books} books by science</a></div>
- <div class="shelf scroller" tabindex="0" aria-label="Books">{shelf}</div>
+ <div class="covers scroller" tabindex="0" aria-label="Books">{shelf}</div>
 </section>
 
 <section class="wrap band two">
@@ -286,11 +290,28 @@ class Site:
   <ul class="qlist">{qs}</ul>
  </div>
 </section>
-
+{sok}
 """
         self.write("index.html", body, title=cfg["name"], cls="home",
                    desc=f"{cfg['tagline']} {n_books} classical texts, the Foundational Dawrah, Crystal Clear Reply "
                         f"and {len(shorts)} short answers from {cfg['teacher']}.")
+
+    def sok_link(self, text: str) -> str:
+        sk = self.cfg.get("sok")
+        return f'<a href="{h(sk["url"])}" rel="noopener">{h(text)}</a>' if sk else ""
+
+    def sok_band(self) -> str:
+        sk = self.cfg.get("sok")
+        if not sk:
+            return ""
+        return f"""<section class="wrap band sok">
+ <div class="sok-in">
+  <p class="sok-k">Go further</p>
+  <h2>Study with the Ustadh at {h(sk['name'])}</h2>
+  <p>{h(sk['pitch'])}</p>
+  <a class="btn" href="{h(sk['url'])}" rel="noopener">Visit {h(sk['name'])} ↗</a>
+ </div>
+</section>"""
 
     def total_lessons(self) -> int:
         """Unique lessons known, plus the YouTube count for series not read yet."""
@@ -326,18 +347,19 @@ class Site:
     def slug(s: str) -> str:
         return re.sub(r"[^a-z0-9]+", "-", C.fold(s)).strip("-")
 
-    def spine(self, b, tall=False) -> str:
+    def cover(self, b) -> str:
+        """A book shown face-on, with its whole title, so nothing is cut on a phone."""
         n = self.lesson_count(b)
-        hgt = 168 + min(n, 90) * 1.3
-        wid = 42 + min(n, 90) * 0.28
         sci = self.cat.sciences.get(b["science"], {}).get("name", "")
         ids, labels = self.tracks(b)
-        return (f'<a class="spine" href="{self.u("books/" + b["slug"] + "/")}" data-level="{h(b["level"])}" '
-                f'data-progress="{h(ids)}" data-labels="{h(labels)}" style="--tint:{h(b.get("tint", "#2a2a2a"))};--h:{hgt:.0f}px;--w:{wid:.0f}px">'
-                f'<span class="sp-ar" lang="ar">{h(b.get("ar", ""))}</span>'
-                f'<span class="sp-t">{h(b["title"])}</span>'
-                f'<span class="sp-n">{n or ""}</span><span class="sp-band"><i></i></span>'
-                f'<span class="sr">{h(sci)}, {n} lessons</span></a>')
+        author = f'<span class="cv-a">{h(b["author"])}</span>' if b.get("author") else ""
+        return (f'<a class="cover" href="{self.u("books/" + b["slug"] + "/")}" data-level="{h(b["level"])}" '
+                f'data-progress="{h(ids)}" data-labels="{h(labels)}" style="--tint:{h(b.get("tint", "#2a2a2a"))}">'
+                f'<span class="cv-frame"><span class="cv-ar" lang="ar">{h(b.get("ar", ""))}</span>'
+                f'<span class="cv-t">{h(b["title"])}</span>{author}</span>'
+                f'<span class="cv-f"><span class="cv-n">{n} {"lesson" if n == 1 else "lessons"}</span>'
+                f'<span class="bar"><i></i></span><small class="cv-p" data-pct></small></span>'
+                f'<span class="sr">{h(sci)}</span></a>')
 
     def start_step(self, i, s, compact=False) -> str:
         if s.get("book"):
@@ -384,7 +406,7 @@ class Site:
                 continue
             rows.append(f"""<section class="shelf-row" id="{key}">
  <header><h2>{h(sci['name'])}</h2><p class="ar" lang="ar">{h(sci['ar'])}</p><p>{h(sci['blurb'])}</p></header>
- <div class="shelf">{''.join(self.spine(b) for b in bs)}</div>
+ <div class="covers">{''.join(self.cover(b) for b in bs)}</div>
 </section>""")
         de = [b for b in cat.books if any(s["lang"] == "de" for s in b["sections"])]
         de_html = "".join(
@@ -392,7 +414,7 @@ class Site:
         body = f"""
 <section class="wrap page-h">
  <h1>Books</h1>
- <p class="lede">Every text the Ustadh teaches on the channel, one spine each, however many playlists it is spread across on YouTube. The thin gold band on a spine fills as you finish its lessons.</p>
+ <p class="lede">Every text the Ustadh teaches on the channel, one book each, however many playlists it is spread across on YouTube. The gold line on a book fills as you finish its lessons.</p>
  <div class="chips" data-level-filter role="group" aria-label="Filter by level"><button type="button" data-level="" aria-pressed="true">All levels</button>{levels}</div>
 </section>
 <div class="wrap shelves">{''.join(rows)}</div>
@@ -453,6 +475,7 @@ class Site:
   <h1>{h(b['title'])}</h1>
   {f"<p class='en'>{h(b['en'])}</p>" if b.get('en') else ''}
   <dl class="facts">{''.join(facts)}</dl>
+  {self.finished_note(b) if en_ids else ''}
   <div class="book-act"><a class="btn" data-resume href="{self.u('watch/' + en_ids[0] + '/') if en_ids else '#ed1'}">{'Start with lesson 1' if en_ids else 'See the lessons'}</a><span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
   {dlinks}
  </div>
@@ -463,6 +486,17 @@ class Site:
 </div>"""
         self.write(f"books/{b['slug']}/index.html", body, title=b["title"], nav="books",
                    desc=f"{b['title']} ({b.get('en', '')}) by {b.get('author', '')}: {n} lessons in English with {self.cfg['teacher']}.")
+
+    def finished_note(self, b) -> str:
+        """Shown by the script once any English explanation is finished."""
+        sk = self.cfg.get("sok")
+        more = (f'<p>Want a structured path with notes and a live Q&amp;A with the Ustadh? '
+                f'{self.sok_link("See " + sk["name"])}.</p>') if sk else ""
+        return f"""<div class="finished" data-finished hidden>
+   <p class="fin-t">You have finished {h(b['title'])}. May Allah bless what you learned.</p>
+   <p>Did you understand it well? Go back over any lesson you are unsure of, then take the next book from the <a href="{self.u('books/')}#{h(b['science'])}">shelf</a>.</p>
+   {more}
+  </div>"""
 
     def title(self, vid) -> str:
         """The name a lesson goes by everywhere on the site."""
@@ -558,7 +592,7 @@ class Site:
   <p class="crumbs"><a href="{self.u('dawrah/')}">Dawrahs</a>{' / ' + h(c.get('year', '')) if c.get('year') else ''}</p>
   <h1>{h(c['title'])}{live}</h1>
   {f"<p class='sub'>{h(c['sub'])}</p>" if c.get('sub') else ''}
-  <p class="lede">{h(c.get('intro', ''))}</p>
+  <p class="lede">{h(c.get('intro', ''))}{(' ' + self.sok_link('Visit ' + self.cfg['sok']['name'] + ' ↗')) if self.cfg.get('sok') and c.get('partner') == self.cfg['sok']['name'] else ''}</p>
   <p class="coll-m"><b>{len(ids) or c['expected']}</b> sessions{f" <i></i> <b>{len(c['module_list'])}</b> texts" if c.get('module_list') else ''}{f' <i></i> <b>{C.fmt_hours(secs)}</b>' if secs else ''}{' <i></i> with ' + h(c['partner']) if c.get('partner') else ''}</p>
   <div class="book-act">{f'<a class="btn" data-resume data-ctx="{ctx}" href="{self.wlink(first)}{ctx}">Start with session 1</a>' if first else ''}<span class="bar wide"><i></i></span><span class="pct" data-pct></span></div>
  </div>
@@ -723,6 +757,7 @@ class Site:
   <p>On YouTube the lessons sit in dozens of playlists, podcasts and shorts. This site puts them back in the order of the books, so a lesson can be found in seconds and a text can be followed from its first line to its last.</p>
   <h2>How the site works</h2>
   <p>Your progress, the lessons you finish and where you stopped, stays in this browser. Nothing is sent anywhere and there is no account. On <a href="{self.u('mine/')}">My study</a> you can copy a code to move it to another phone.</p>
+  {f"<h2>Studying further</h2><p>{h(cfg['sok']['pitch'])} {self.sok_link('Visit ' + cfg['sok']['name'] + ' ↗')}</p>" if cfg.get('sok') else ''}
   <p>New uploads are added every day. If a lesson is in the wrong place or a title is wrong, tell the channel through the <a href="{h(cfg['channel'])}" rel="noopener">YouTube channel</a>.</p>
  </div>
 </section>"""

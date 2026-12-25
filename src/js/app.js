@@ -67,6 +67,8 @@
       var bar = t.best, ids = t.go.ids, n = bar.n;
       var pct = bar.ids.length ? Math.round(n / bar.ids.length * 100) : 0;
       el.style.setProperty('--p', pct + '%');
+      var fin = $('[data-finished]', el);
+      if (fin) fin.hidden = !(n && n === bar.ids.length);
       var p = $('[data-pct]', el);
       if (p) p.textContent = !n ? '' : (n === bar.ids.length ? 'Finished' : n + ' of ' + bar.ids.length + ' done') +
         (t.many && bar.label ? ' · ' + bar.label : '');
@@ -190,8 +192,8 @@
     var b = e.target.closest('button'); if (!b) return;
     $$('button', lf).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     var lv = b.dataset.level;
-    $$('.spine').forEach(function (s) { s.hidden = !!lv && s.dataset.level !== lv; });
-    $$('.shelf-row').forEach(function (r) { r.hidden = !$$('.spine', r).some(function (s) { return !s.hidden; }); });
+    $$('.cover').forEach(function (s) { s.hidden = !!lv && s.dataset.level !== lv; });
+    $$('.shelf-row').forEach(function (r) { r.hidden = !$$('.cover', r).some(function (s) { return !s.hidden; }); });
   });
 
   /* ------------------------------------------------------------ questions: filter */
