@@ -1,6 +1,11 @@
 # Videos the rules could not place in a book or collection.
 # To place one, copy it into overrides.yml under `videos:` with a `book:` slug.
 videos:
+- id: 66NW7WOjO64
+  title: 'Changed Your Mind After a Deal? When Is a Sale Final in Islam? || Ustadh AbdulAziz Al-Haqqan '
+  seconds: 375
+  url: https://www.youtube.com/watch?v=66NW7WOjO64
+  book: null
 - id: mPfGcopcGRE
   title: 'I Left You to Allah: Obey Him, and You Won’t Need Me || Ustadh AbdulAziz Al-Haqqan حفظه الله '
   seconds: 170
@@ -11,35 +16,35 @@ videos:
   seconds: 381
   url: https://www.youtube.com/watch?v=_WK1idKLl3k
   book: null
-- id: 2nFGYa3mNmk
-  title: Seeking Knowledge With a Teacher Who Asks YOU
-  seconds: 56
-  url: https://www.youtube.com/watch?v=2nFGYa3mNmk
-  book: null
-- id: 5lN4fxqt50E
-  title: The Most Accountable Way to Seek Knowledge [Limited Seats] | SOK Classroom
-  seconds: 67
-  url: https://www.youtube.com/watch?v=5lN4fxqt50E
-  book: null
 - id: zUfABXF2Glg
   title: ‎Strict Husband, Gentle Wife? Be WATER to His Fire || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 99
   url: https://www.youtube.com/watch?v=zUfABXF2Glg
   book: null
-- id: -VZ9b-MNapU
-  title: ‎Why Seeking Knowledge Is the Most Noble Deed You Can Do || Ustadh AbdulAziz Al-Haqqan حفظه الله
-  seconds: 103
-  url: https://www.youtube.com/watch?v=-VZ9b-MNapU
+- id: 2nFGYa3mNmk
+  title: Seeking Knowledge With a Teacher Who Asks YOU
+  seconds: 56
+  url: https://www.youtube.com/watch?v=2nFGYa3mNmk
   book: null
 - id: 5g3McxmDdTQ
   title: ‎Islamic Bank Only by Name? Why You Still Pick It Over RIBA || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 157
   url: https://www.youtube.com/watch?v=5g3McxmDdTQ
   book: null
+- id: 5lN4fxqt50E
+  title: The Most Accountable Way to Seek Knowledge [Limited Seats] | SOK Classroom
+  seconds: 67
+  url: https://www.youtube.com/watch?v=5lN4fxqt50E
+  book: null
 - id: l_zyi0z27Pg
   title: Ruling on Playing GTA 6 | Ustadh Abdul Aziz Al Haqqan
   seconds: 266
   url: https://www.youtube.com/watch?v=l_zyi0z27Pg
+  book: null
+- id: -VZ9b-MNapU
+  title: ‎Why Seeking Knowledge Is the Most Noble Deed You Can Do || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 103
+  url: https://www.youtube.com/watch?v=-VZ9b-MNapU
   book: null
 - id: 2J9ATFhJjM4
   title: Can a Father Who Doesn't PRAY Be Her Wali? || Ustadh AbdulAziz Al-Haqqan حفظه الله
@@ -56,11 +61,6 @@ videos:
   seconds: 298
   url: https://www.youtube.com/watch?v=sa7jvd4621Q
   book: null
-- id: LbVx3KfnIkg
-  title: People Say "Allah Is EVERYWHERE"? Ask Them This One Question || Ustadh AbdulAziz Al-Haqqan حفظه الله
-  seconds: 59
-  url: https://www.youtube.com/watch?v=LbVx3KfnIkg
-  book: null
 - id: LwLfxwuoZTc
   title: Memorising Books Without Understanding Is NOT Knowledge || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 94
@@ -75,16 +75,6 @@ videos:
   title: Grief, Sadness and No Motivation, the FULL Answer || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 351
   url: https://www.youtube.com/watch?v=Q6qvoRfjxi0
-  book: null
-- id: lpCXqa5vxD0
-  title: Loot Boxes and Player Packs - Are They Allowed? || Ustadh AbdulAziz Al-Haqqan حفظه الله
-  seconds: 124
-  url: https://www.youtube.com/watch?v=lpCXqa5vxD0
-  book: null
-- id: ouXZOV9hAR0
-  title: 25 SOK students of knowledge visited us in Kuwait
-  seconds: 1222
-  url: https://www.youtube.com/watch?v=ouXZOV9hAR0
   book: null
 - id: vKw0ULhZ5h8
   title: Learn Your OWN Aqidah, Not the Doubts and Debates || Ustadh AbdulAziz Al-Haqqan حفظه الله
@@ -101,6 +91,11 @@ videos:
   seconds: 222
   url: https://www.youtube.com/watch?v=6lSJRa96q5M
   book: null
+- id: LbVx3KfnIkg
+  title: People Say "Allah Is EVERYWHERE"? Ask Them This One Question || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 59
+  url: https://www.youtube.com/watch?v=LbVx3KfnIkg
+  book: null
 - id: MrbBqIEWwy0
   title: Your Heart Grows WEAKER With Time Unless You Do This || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 77
@@ -111,20 +106,20 @@ videos:
   seconds: 153
   url: https://www.youtube.com/watch?v=UnICaCYDHXg
   book: null
-- id: nb02HB_HmWs
-  title: 'Special QNA: How To Spend Your Summer Holiday || Ustadh AbdulAziz Al-Haqqan حفظه الله'
-  seconds: 5483
-  url: https://www.youtube.com/watch?v=nb02HB_HmWs
+- id: lpCXqa5vxD0
+  title: Loot Boxes and Player Packs - Are They Allowed? || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 124
+  url: https://www.youtube.com/watch?v=lpCXqa5vxD0
   book: null
 - id: oMRTsMzuvHM
   title: The Student of Knowledge Is AWAKE While the World Sleeps || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 62
   url: https://www.youtube.com/watch?v=oMRTsMzuvHM
   book: null
-- id: wlK_mHFTfKU
-  title: The Scholars Appeared with Deviants Why Don't you Warn Against them?
-  seconds: 3742
-  url: https://www.youtube.com/watch?v=wlK_mHFTfKU
+- id: ouXZOV9hAR0
+  title: 25 SOK students of knowledge visited us in Kuwait
+  seconds: 1222
+  url: https://www.youtube.com/watch?v=ouXZOV9hAR0
   book: null
 - id: xrF2ygPQW_k
   title: '"Allah Said, the Messenger Said." That ENDS the Argument || Ustadh AbdulAziz Al-Haqqan حفظه الله'
@@ -135,6 +130,16 @@ videos:
   title: 'Your loss: The Reality of Salafi Sisters Rejecting Polygyny || Ustadh AbdulAziz Al-Haqqan حفظه الله'
   seconds: 730
   url: https://www.youtube.com/watch?v=EP3Lc921jAE
+  book: null
+- id: nb02HB_HmWs
+  title: 'Special QNA: How To Spend Your Summer Holiday || Ustadh AbdulAziz Al-Haqqan حفظه الله'
+  seconds: 5483
+  url: https://www.youtube.com/watch?v=nb02HB_HmWs
+  book: null
+- id: wlK_mHFTfKU
+  title: The Scholars Appeared with Deviants Why Don't you Warn Against them?
+  seconds: 3742
+  url: https://www.youtube.com/watch?v=wlK_mHFTfKU
   book: null
 - id: 7RwgKvt50eI
   title: Last Fatwa of Sheikh Ibn Uthaymeen on General legislation | Ruling by Other than the Laws of Allah
@@ -176,15 +181,15 @@ videos:
   seconds: 112
   url: https://www.youtube.com/watch?v=CiX2lUjPIbI
   book: null
-- id: WP-vadLKlUg
-  title: SOK Academy's Elite Programme
-  seconds: 407
-  url: https://www.youtube.com/watch?v=WP-vadLKlUg
-  book: null
 - id: MQR_scSsFaA
   title: Allah bears witness to this! || Ustadh AbdulAziz Al-Haqqan
   seconds: 103
   url: https://www.youtube.com/watch?v=MQR_scSsFaA
+  book: null
+- id: WP-vadLKlUg
+  title: SOK Academy's Elite Programme
+  seconds: 407
+  url: https://www.youtube.com/watch?v=WP-vadLKlUg
   book: null
 - id: wAwJsZi-SIg
   title: SOK 27th Live Q&A
@@ -286,11 +291,6 @@ videos:
   seconds: 736
   url: https://www.youtube.com/watch?v=R-Lh9AXSALs
   book: null
-- id: TUDoQzKGzdY
-  title: The Heavy Clouds | Ustadh Abdulaziz al-Haqqan حفظه الله
-  seconds: 178
-  url: https://www.youtube.com/watch?v=TUDoQzKGzdY
-  book: null
 - id: W_5HhTXRTMA
   title: Memorise the I’rab | Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 385
@@ -340,6 +340,11 @@ videos:
   title: Rushing To Ask Questions To The Sheikh | Ustadh Abdulaziz al-Haqqan حفظه الله
   seconds: 234
   url: https://www.youtube.com/watch?v=MloTot0uNos
+  book: null
+- id: TUDoQzKGzdY
+  title: The Heavy Clouds | Ustadh Abdulaziz al-Haqqan حفظه الله
+  seconds: 178
+  url: https://www.youtube.com/watch?v=TUDoQzKGzdY
   book: null
 - id: UevbrTZaRi0
   title: This is the best of the 2 types of Jihaad
