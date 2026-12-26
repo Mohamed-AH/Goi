@@ -814,7 +814,8 @@ class Site:
         by_slug = {b["slug"]: b for b in self.cat.books}
         levels, jumps = [], []
         for k, lv in enumerate(data.get("levels", []), 1):
-            books = [by_slug[s] for s in lv.get("books", []) if s in by_slug]
+            # A book with no English lessons yet (only the German corner) waits off the list.
+            books = [by_slug[s] for s in lv.get("books", []) if s in by_slug and self.lesson_count(by_slug[s])]
             if not books:
                 continue
             rows = "".join(self.course_row(i, b) for i, b in enumerate(books, 1))
