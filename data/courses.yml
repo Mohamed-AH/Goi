@@ -1,0 +1,71 @@
+# The study programme on the Courses page (/courses/).
+#
+# Edit this file by hand. To change the order, move a line up or down. To move a book
+# to another level, cut its line and paste it under that level. Each line is a book's
+# slug from books.yml; the title, author and lessons come from there.
+#
+#   name    What the level is called on the page
+#   note    One or two sentences under the name
+#   books   The books of the level, in the order to study them
+#
+# First pass, set from the Ustadh's own answer in "What Books do you recommend?"
+# (Usul ath-Thalathah, the Six Principles, the Four Rules, then Kitab at-Tawheed;
+# Ad-Durus al-Muhimmah before Manhaj as-Salikeen) and the usual order of short texts
+# before long ones. To be confirmed or reordered by the Ustadh's team.
+
+intro: "Every book the Ustadh teaches on the channel, put in an order to study them: short texts first, then the texts that build on them. Finish a level, then move to the next. The site keeps your place in each book."
+
+levels:
+  - name: "First steps"
+    note: "Short texts on tawheed and the basics of the religion, with a first look at Arabic. Begin here."
+    books:
+      - usul-ath-thalathah
+      - al-usul-as-sittah
+      - al-qawaid-al-arbaah
+      - nawaqid-al-islam
+      - ad-durus-al-muhimmah
+      - staying-consistent
+      - at-taiyyah
+      - introduction-to-nahw
+
+  - name: "Foundations"
+    note: "Kitab at-Tawheed and the first text in each science: fiqh, hadith, manners, seerah, grammar and the principles."
+    books:
+      - kitab-at-tawheed
+      - fadl-al-islam
+      - 200-questions-on-aqidah
+      - aqidah-of-the-salaf
+      - manhaj-as-salikeen
+      - rulings-of-fasting
+      - description-of-the-complete-hajj
+      - al-arbain-an-nawawiyyah
+      - hilyat-talib-al-ilm
+      - mukhtasar-as-seerah
+      - holding-firmly-to-the-sunnah
+      - an-nahw-as-saghir
+      - muqaddimah-fi-usul-at-tafsir
+      - zubdat-at-tafsir
+      - al-bayquniyyah
+      - al-waraqat
+
+  - name: "Building on it"
+    note: "Longer texts that take the foundations further, in creed, hadith, tafsir and usul."
+    books:
+      - kashf-ash-shubuhat
+      - al-aqidah-al-wasitiyyah
+      - al-haiyyah
+      - umdat-al-ahkam
+      - riyad-as-saliheen
+      - al-fath-al-mubeen
+      - manhaj-al-anbiya
+      - usul-fi-at-tafsir
+      - al-qawaid-al-hisan
+      - al-usul-min-ilm-al-usul
+      - mandhumah-al-qawaid-al-fiqhiyyah
+
+  - name: "Going further"
+    note: "The names and attributes of Allah in depth, and the full tafsir of the Qur'an."
+    books:
+      - al-qawaid-al-muthla
+      - taysir-al-latif-al-mannan
+      - tafsir-as-sadi

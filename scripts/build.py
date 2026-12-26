@@ -134,9 +134,12 @@ class Site:
         return (self._root or "./") + t + ("#" + frag if frag else "")
 
     def header(self, nav: str) -> str:
-        links = [("books/", "Books", "books"), ("dawrah/", "Dawrahs", "dawrah"),
-                 ("crystal-clear/", "Crystal Clear", "crystal"), ("questions/", "Questions", "questions"),
+        links = [("books/", "Books", "books"), ("courses/", "Courses", "courses"),
+                 ("questions/", "Questions", "questions"),
                  ("lessons/", "Search", "search"), ("mine/", "My study", "mine")]
+        # The Dawrahs, Crystal Clear and other series sit under Courses.
+        if nav in ("dawrah", "crystal"):
+            nav = "courses"
         items = "".join(
             f'<a href="{self.u(p)}"{" aria-current=page" if nav == k else ""}>{n}</a>' for p, n, k in links)
         return f"""<header class="top">
@@ -152,7 +155,7 @@ class Site:
  <div class="foot-in">
   <div class="foot-mark">{emblem(self._root, 52)}<div><b>Garden of Ilm</b> <span lang="ar">{h(self.cfg['ar'])}</span><br>Lessons of {self.hh(self.cfg['teacher'])}, in English, upon the way of the Salaf.</div></div>
   <div class="foot-links">
-   <a href="{self.u('start/')}">Start here</a><a href="{self.u('books/')}">Books</a><a href="{self.u('questions/')}">Questions</a>
+   <a href="{self.u('start/')}">Start here</a><a href="{self.u('books/')}">Books</a><a href="{self.u('courses/')}">Courses</a><a href="{self.u('questions/')}">Questions</a>
    <a href="{self.u('about/')}">About</a><a href="{h(self.cfg['channel'])}" rel="noopener">YouTube channel ↗</a>
    {self.sok_link(self.cfg['sok']['name'] + ' ↗') if self.cfg.get('sok') else ''}
   </div>
@@ -217,6 +220,7 @@ class Site:
         self.questions()
         self.archive()
         self.start()
+        self.courses()
         self.about()
         self.mine()
         self.not_found()
@@ -789,8 +793,65 @@ class Site:
  <p class="lede">New to studying? Begin as the scholars of the Salaf advised: with tawheed first, and short texts before long ones. These four take you from the first questions of belief to a full course.</p>
 </section>
 <div class="wrap"><ol class="steps long">{steps}</ol>
-<p class="note">After that, the <a href="{self.u('books/')}">shelf</a> is arranged by science and level, and the <a href="{self.u('questions/')}">Questions</a> page answers the small things along the way.</p></div>"""
+<p class="note">After that, the <a href="{self.u('courses/')}">study programme</a> takes you through every book in order, and the <a href="{self.u('books/')}">shelf</a> is arranged by science and level, and the <a href="{self.u('questions/')}">Questions</a> page answers the small things along the way.</p></div>"""
         self.write("start/index.html", body, title="Start here", desc="A first path through the lessons.")
+
+    def course_row(self, i, b) -> str:
+        n = self.lesson_count(b)
+        ids, labels = self.tracks(b)
+        author = f'<span class="cr-a">{self.hh(b["author"])}</span>' if b.get("author") else ""
+        return (f'<li class="crow" data-progress="{h(ids)}" data-labels="{h(labels)}" style="--tint:{h(b.get("tint", "#2a2a2a"))}">'
+                f'<a href="{self.u("books/" + b["slug"] + "/")}"><span class="cr-n">{i}</span>'
+                f'<span class="cr-sw" aria-hidden="true"><span lang="ar">{h(b.get("ar", ""))}</span></span>'
+                f'<span class="cr-b"><span class="cr-t">{h(b["title"])}</span>{author}'
+                f'<span class="cr-m">{n} {"lesson" if n == 1 else "lessons"}'
+                f'<span class="cr-up">Up next</span></span>'
+                f'<span class="bar"><i></i></span><small class="cr-p" data-pct></small></span></a></li>')
+
+    def courses(self):
+        self._root = "../"
+        data = C.load_yaml("courses.yml") or {}
+        by_slug = {b["slug"]: b for b in self.cat.books}
+        levels, jumps = [], []
+        for k, lv in enumerate(data.get("levels", []), 1):
+            books = [by_slug[s] for s in lv.get("books", []) if s in by_slug]
+            if not books:
+                continue
+            rows = "".join(self.course_row(i, b) for i, b in enumerate(books, 1))
+            lessons = sum(self.lesson_count(b) for b in books)
+            jumps.append(f'<a class="pill" href="#level-{k}">Level {k}</a>')
+            levels.append(f"""<section class="lvl" id="level-{k}" data-lvl>
+ <header class="lvl-h"><span class="lvl-k">Level {k}</span><h2>{h(lv['name'])}</h2>
+  <p>{self.hh(lv.get('note', ''))}</p>
+  <p class="lvl-c"><span data-lvl-count>{len(books)} books</span> · {lessons} lessons</p>
+  <span class="lvl-bar" aria-hidden="true"><i></i></span></header>
+ <ol class="crows">{rows}</ol></section>""")
+        cc = self.cat.coll_by_slug.get("crystal-clear")
+        dw = [c for c in self.cat.collections if c.get("type") == "dawrah" and not c.get("hidden")]
+        cards = [("start/", "Start here", f"{len(self.cfg['start_path'])} steps",
+                  "The first path for newcomers: three short texts, then the Foundational Dawrah.")]
+        cards.append(("dawrah/", "Dawrahs", f"{len(dw)} courses",
+                      "Intensive courses taught over days, from the Foundational Dawrah to the Ramadan Dawrahs."))
+        if cc and not cc.get("hidden"):
+            cards.append(("crystal-clear/", cc["title"], f"{len(cc['ids'])} lessons", cc.get("intro", "").split(". ")[0].rstrip(".") + "."))
+        cards_html = "".join(f'<li><a class="ccard" href="{self.u(p)}"><span class="ccard-m">{h(m)}</span>'
+                             f'<b>{h(t)}</b><span>{h(d)}</span><span class="ccard-go">Open</span></a></li>' for p, t, m, d in cards)
+        jumps.append(f'<a class="pill" href="#taught">Dawrahs and series</a>')
+        body = f"""
+<section class="wrap page-h">
+ <h1>Courses</h1>
+ <p class="lede">{h(data.get('intro', ''))}</p>
+ <nav class="jumps" aria-label="Levels">{''.join(jumps)}</nav>
+</section>
+<div class="wrap levels">{''.join(levels)}</div>
+<section class="wrap band" id="taught"><div class="band-h"><h2>Taught as courses</h2></div>
+ <ul class="ccards">{cards_html}</ul></section>"""
+        self.write("courses/index.html", body, title="Courses", nav="courses", cls="courses-page",
+                   desc="A study programme through every book on the channel, level by level, with the Dawrahs and series.")
+
+    @staticmethod
+    def strip_tags(s: str) -> str:
+        return re.sub(r"<[^>]+>", "", s)
 
     def about(self):
         self._root = "../"

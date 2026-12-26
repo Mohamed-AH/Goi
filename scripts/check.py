@@ -28,6 +28,19 @@ used.add(load_yaml("collections.yml").get("shorts_playlist"))
 loose = [f"{pid} ({p.get('title', '')})" for pid, p in cat.playlists.items() if pid not in used and pid != UPLOADS_PLAYLIST]
 if loose:
     print("Playlists not used by any book or collection yet (add them when they are ready):\n  " + "\n  ".join(loose))
+slugs = {b["slug"] for b in cat.books}
+courses = load_yaml("courses.yml") or {}
+placed = []
+for i, lv in enumerate(courses.get("levels", []), 1):
+    for sl in lv.get("books", []):
+        if sl not in slugs:
+            errors.append(f"courses.yml: level {i} names book '{sl}', which books.yml does not have")
+        elif sl in placed:
+            errors.append(f"courses.yml: book '{sl}' is listed twice")
+        placed.append(sl)
+missing = sorted(slugs - set(placed))
+if missing:
+    print("Books not in the study programme yet (courses.yml):\n  " + "\n  ".join(missing))
 if cat.warnings:
     print("Worth a look (not blocking): two videos share a lesson number, often a part 2 or a re-upload:\n  "
           + "\n  ".join(cat.warnings))

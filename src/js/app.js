@@ -85,12 +85,31 @@
         }
       }
     });
+    paintLevels();
     var db = $('[data-done]');
     if (db) {
       var id = $('.watch').dataset.vid;
       db.setAttribute('aria-pressed', isDone(id) ? 'true' : 'false');
       $('[data-done-l]', db).textContent = isDone(id) ? 'Done' : 'Mark as done';
     }
+  }
+  // Courses page: how many books of each level are finished, and which book is up next.
+  function paintLevels() {
+    var next = null;
+    $$('[data-lvl]').forEach(function (lv) {
+      var rows = $$('.crow', lv), fin = 0;
+      rows.forEach(function (r) {
+        var t = pick(groups(r.dataset.progress), []);
+        var done = t.best.ids.length && t.best.n === t.best.ids.length;
+        r.classList.toggle('fin', !!done);
+        r.classList.remove('next');
+        if (done) fin++; else if (!next) next = r;
+      });
+      var c = $('[data-lvl-count]', lv);
+      if (c) c.textContent = fin ? fin + ' of ' + rows.length + ' books finished' : rows.length + ' books';
+      lv.style.setProperty('--lp', (rows.length ? Math.round(fin / rows.length * 100) : 0) + '%');
+    });
+    if (next) next.classList.add('next');
   }
   function ordinal(i, el) {
     var w = el.classList.contains('cc') || el.closest('.flag.oxblood') ? 'part ' : (el.closest('.coll-h, .flag.grove') ? 'session ' : 'lesson ');
