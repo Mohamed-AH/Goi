@@ -61,11 +61,6 @@ videos:
   seconds: 298
   url: https://www.youtube.com/watch?v=sa7jvd4621Q
   book: null
-- id: LwLfxwuoZTc
-  title: Memorising Books Without Understanding Is NOT Knowledge || Ustadh AbdulAziz Al-Haqqan حفظه الله
-  seconds: 94
-  url: https://www.youtube.com/watch?v=LwLfxwuoZTc
-  book: null
 - id: Oa-rymOI1K0
   title: Don't Fall into this Mistake In your Transactions - Abdulaziz Alhaqqan
   seconds: 734
@@ -95,6 +90,11 @@ videos:
   title: People Say "Allah Is EVERYWHERE"? Ask Them This One Question || Ustadh AbdulAziz Al-Haqqan حفظه الله
   seconds: 59
   url: https://www.youtube.com/watch?v=LbVx3KfnIkg
+  book: null
+- id: LwLfxwuoZTc
+  title: Memorising Books Without Understanding Is NOT Knowledge || Ustadh AbdulAziz Al-Haqqan حفظه الله
+  seconds: 94
+  url: https://www.youtube.com/watch?v=LwLfxwuoZTc
   book: null
 - id: MrbBqIEWwy0
   title: Your Heart Grows WEAKER With Time Unless You Do This || Ustadh AbdulAziz Al-Haqqan حفظه الله
