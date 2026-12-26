@@ -25,6 +25,7 @@ names:
   - { name: "Shaykh Bakr Abu Zayd", hon: r }
   - { name: "Abu Ishaq al-Ilbiri", hon: r }
   - { name: "Shaykh al-Bassam", hon: r }
+  - { name: "Shaykh Rabee al-Madkhali", hon: r }
   # living
   - { name: "Shaykh Salih al-Fawzan", hon: h }
   - { name: "Shaykh Sulayman ar-Ruhayli", hon: h }
@@ -32,4 +33,3 @@ names:
   - { name: "Shaykh Daghash al-Ajami", hon: h }
   - { name: "Shaykh Muhammad Hisham at-Tahiri", hon: h }
   - { name: "Ustadh Abdulaziz Al-Haqqan", hon: h }
-  # To confirm before adding: Shaykh Rabee al-Madkhali
