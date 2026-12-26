@@ -31,7 +31,7 @@
   /* ------------------------------------------------------------ theme */
   var tbtn = $('[data-theme-toggle]');
   if (tbtn) tbtn.addEventListener('click', function () {
-    var next = doc.dataset.theme === 'light' ? 'dark' : 'light';
+    var next = doc.dataset.theme === 'dark' ? 'light' : 'dark';
     doc.dataset.theme = next;
     try { localStorage.setItem('goi:theme', next); } catch (e) {}
   });

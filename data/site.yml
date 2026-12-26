@@ -17,11 +17,13 @@ start_path:
 # Short, true lines under the home headline: why study here rather than on YouTube.
 # Keep each one true. Add "No ads" only once the channel's team confirms the videos carry none.
 benefits:
-  - "Only the lessons. No feed, no comments, no videos from other channels pulling you away."
-  - "Every book in its order, from the first lesson to the last."
-  - "Pick up where you stopped, and see how far you are in each book."
-  - "Find any lesson in seconds, by book, topic or question."
-  - "Free, with no account. Your progress stays on your phone."
+  - { lead: "Only the lessons.", text: "No feed, no comments, no videos from other channels pulling you away." }
+  - { lead: "In order.", text: "Every book from its first lesson to its last." }
+  - { lead: "Pick up where you stopped.", text: "And see how far you are in each book." }
+  - { lead: "Find it in seconds.", text: "Search by book, topic or question." }
+  - { lead: "Free, no account.", text: "Your progress stays on your phone." }
+# The words of the tagline to set in a violet box on the home page, as the channel's thumbnails do.
+tagline_mark: "the Salaf"
 # The Ustadh's structured programme, offered as the next step after the free lessons.
 sok:
   name: "SOK Academy"

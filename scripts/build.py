@@ -38,15 +38,10 @@ FORMAT_NAMES = OrderedDict([
     ("lecture", "Lectures"), ("benefit", "Benefits"), ("short", "Shorts"), ("other", "Other"),
 ])
 
-MARK = ('<svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="currentColor" '
-        'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M32 15C24 9 13 9 5 12v28c8-3 19-3 27 3 8-6 19-6 27-3V12c-8-3-19-3-27 3z"/>'
-        '<path d="M32 15v28"/>'
-        '<path d="M10 18c5-1.3 10-1.3 16 1M10 24c5-1.3 10-1.3 16 1M10 30c5-1.3 10-1.3 16 1"/>'
-        '<path d="M54 18c-5-1.3-10-1.3-16 1M54 24c-5-1.3-10-1.3-16 1M54 30c-5-1.3-10-1.3-16 1"/>'
-        '<path d="M32 14c-.6-4.5-3-7.5-7-9M32 14c.6-4.5 3-7.5 7-9"/>'
-        '<path d="M26.5 6.2c-2.4.1-3.8-1.1-4.3-2.9 2.3-.3 3.9.6 4.3 2.9zM37.5 6.2c2.4.1 3.8-1.1 4.3-2.9-2.3-.3-3.9.6-4.3 2.9z"/>'
-        '</g></svg>')
+def emblem(root: str, size: int = 44) -> str:
+    """The channel's own emblem: the gold book on a black disc."""
+    return (f'<img class="emblem" src="{root}assets/img/emblem.png" alt="" width="{size}" height="{size}" '
+            f'decoding="async">')
 
 
 class Site:
@@ -73,7 +68,7 @@ class Site:
             w = words.get(n.get("hon"))
             if w:
                 cls = "hon ar" if style == "arabic" else "hon"
-                lang = ' lang="ar"' if style == "arabic" else ""
+                lang = ' lang="ar" dir="rtl"' if style == "arabic" else ""
                 self.hon_map[h(n["name"])] = f'<span class="{cls}"{lang}>{w}</span>'
         names = sorted(self.hon_map, key=len, reverse=True)
         # A name followed by an honorific already (from a title or description) is left alone.
@@ -108,9 +103,10 @@ class Site:
 <meta property="og:title" content="{h(page_title)}">
 <meta property="og:description" content="{h(desc or self.cfg['tagline'])}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f0e0c">
-<link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{root}assets/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0c0a12">
+<link rel="icon" href="{root}assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{root}assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/site.css?v={stamp('css/site.css')}">
 <link rel="alternate" type="application/rss+xml" title="New lessons" href="{root}feed.xml">
 <script>try{{var t=localStorage.getItem('goi:theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
@@ -145,7 +141,7 @@ class Site:
             f'<a href="{self.u(p)}"{" aria-current=page" if nav == k else ""}>{n}</a>' for p, n, k in links)
         return f"""<header class="top">
  <div class="top-in">
-  <a class="brand" href="{self.u('')}" aria-label="{h(self.cfg['name'])}, home">{MARK}<span class="wm">Garden of Ilm</span><span class="wm-ar" lang="ar">{h(self.cfg['ar'])}</span></a>
+  <a class="brand" href="{self.u('')}" aria-label="{h(self.cfg['name'])}, home">{emblem(self._root)}<span class="wm-box"><span class="wm">Garden of Ilm</span><span class="wm-ar" lang="ar">{h(self.cfg['ar'])}</span></span></a>
   <nav class="nav" aria-label="Main">{items}</nav>
   <button class="theme" type="button" aria-label="Switch light or dark" data-theme-toggle><span></span></button>
  </div>
@@ -154,7 +150,7 @@ class Site:
     def footer(self) -> str:
         return f"""<footer class="foot">
  <div class="foot-in">
-  <div class="foot-mark">{MARK}<div><b>Garden of Ilm</b> <span lang="ar">{h(self.cfg['ar'])}</span><br>Lessons of {self.hh(self.cfg['teacher'])}, in English, upon the way of the Salaf.</div></div>
+  <div class="foot-mark">{emblem(self._root, 52)}<div><b>Garden of Ilm</b> <span lang="ar">{h(self.cfg['ar'])}</span><br>Lessons of {self.hh(self.cfg['teacher'])}, in English, upon the way of the Salaf.</div></div>
   <div class="foot-links">
    <a href="{self.u('start/')}">Start here</a><a href="{self.u('books/')}">Books</a><a href="{self.u('questions/')}">Questions</a>
    <a href="{self.u('about/')}">About</a><a href="{h(self.cfg['channel'])}" rel="noopener">YouTube channel ↗</a>
@@ -253,28 +249,44 @@ class Site:
         tlist = "".join(
             f'<li><a href="{self.u("questions/")}#{self.slug(t)}"><span>{h(t)}</span><b>{n}</b></a></li>'
             for t, (n, _) in topics.items() if t not in ("Unsorted",))
-        perks = "".join(f"<li>{h(t)}</li>" for t in cfg.get("benefits", []))
+        perks = "".join(f"<li><b>{h(t['lead'])}</b> {h(t['text'])}</li>" if isinstance(t, dict) else f"<li>{h(t)}</li>"
+                        for t in cfg.get("benefits", []))
+        latest = sorted((i for i in lessons if i.lang == "en" and i.published), key=lambda i: i.published, reverse=True)[:3]
+        stack = "".join(self.thumb(i.id, "", "hqdefault") for i in reversed(latest))
+        lat = "".join(
+            f'<a class="vid" href="{self.wlink(i.id)}"><span class="vt">{self.thumb(i.id, "", "hqdefault")}'
+            f'<b>{h(C.fmt_duration(i.seconds))}</b></span><span class="vm">{h(self.kind_label(i))}</span>'
+            f'<span class="vh">{h(f"Lesson {i.number}" if i.book and i.number else self.title(i.id))}</span></a>' for i in latest)
+        tag = h(cfg['tagline'])
+        if cfg.get("tagline_mark") and h(cfg["tagline_mark"]) in tag:
+            tag = tag.replace(h(cfg["tagline_mark"]), f'<span class="hl">{h(cfg["tagline_mark"])}</span>', 1)
         sok = self.sok_band()
         recent_shorts = [cat.items[v] for v in cat.shorts_order if v in self.visible and not cat.items[v].sensitive][:8]
         qs = "".join(
-            f'<li><a href="{self.wlink(i.id)}"><span class="q">{h(i.label)}</span>'
-            f'<small>{h(i.topic or "")}</small></a></li>' for i in recent_shorts)
+            f'<li><a href="{self.wlink(i.id)}"><span class="q">{h(i.label)}</span>' +
+            (f'<small>{h(i.topic)}</small>' if i.topic and i.topic != "Unsorted" else "") + '</a></li>' for i in recent_shorts)
         body = f"""
 <section class="hero">
- <div class="lattice" aria-hidden="true"></div>
  <div class="wrap hero-in">
-  <p class="kicker rise">Lessons of {self.hh(cfg['teacher'])}</p>
-  <h1 class="rise">{h(cfg['tagline'])}</h1>
-  <form class="bigsearch rise" action="{self.u('lessons/')}" role="search">
-   <label class="sr" for="q">Search the lessons</label>
-   <input id="q" name="q" type="search" autocomplete="off" placeholder="Search a book, a topic or a question: tawheed, wudu, riba…">
-   <button type="submit">Search</button>
-  </form>
-  <p class="stats rise"><b>{n_books}</b> books <i></i> <b>{n_lessons:,}</b> lessons <i></i> <b>{len(shorts)}</b> short answers <i></i> all free</p>
-  {f'<ul class="perks rise" aria-label="Why study here">{perks}</ul>' if perks else ''}
-  <div class="continue" data-continue hidden></div>
+  <div class="hero-t">
+   <p class="kicker">Lessons of {self.hh(cfg['teacher'])}</p>
+   <h1>{tag}</h1>
+   <form class="bigsearch" action="{self.u('lessons/')}" role="search">
+    <label class="sr" for="q">Search the lessons</label>
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="Tawheed, wudu, riba, a book…">
+    <button type="submit">Search</button>
+   </form>
+   <p class="stats"><span><b>{n_books}</b> books</span><span><b>{n_lessons:,}</b> lessons</span><span><b>{len(shorts):,}</b> short answers</span><span><b>Free</b> always</span></p>
+   <div class="continue" data-continue hidden></div>
+  </div>
+  {f'<figure class="stack" aria-hidden="true">{stack}<figcaption>New on the channel</figcaption></figure>' if stack else ''}
  </div>
 </section>
+{f'<section class="perks"><ul class="wrap" aria-label="Why study here">{perks}</ul></section>' if perks else ''}
+{f"""<section class="wrap band latest">
+ <div class="band-h"><h2>New on the channel</h2><a href="{self.u('lessons/')}">All lessons</a></div>
+ <div class="vids">{lat}</div>
+</section>""" if lat else ''}
 
 <section class="wrap flagships">
  <a class="flag oxblood" href="{self.u('crystal-clear/')}" data-progress="{h(' '.join(cc['ids']))}">
@@ -322,6 +334,15 @@ class Site:
                    desc=f"{cfg['tagline']} {n_books} classical texts, the Foundational Dawrah, Crystal Clear Reply "
                         f"and {len(shorts)} short answers from {cfg['teacher']}.")
 
+    def kind_label(self, i) -> str:
+        """A short line above a video card: its book, course or kind."""
+        if i.book and self.book(i.book):
+            return self.book(i.book)["title"]
+        for c in self.cat.collections:
+            if i.id in c.get("ids", []) and not c.get("hidden"):
+                return c.get("short") or c["title"]
+        return {"benefit": "Benefit", "dawrah": "Dawrah"}.get(i.format, "Lesson")
+
     def sok_link(self, text: str) -> str:
         sk = self.cfg.get("sok")
         return f'<a href="{h(sk["url"])}" rel="noopener">{h(text)}</a>' if sk else ""
@@ -330,11 +351,10 @@ class Site:
         sk = self.cfg.get("sok")
         if not sk:
             return ""
-        return f"""<section class="wrap band sok">
- <div class="sok-in">
-  <p class="sok-k">Go further</p>
-  <h2>Study with the Ustadh at {h(sk['name'])}</h2>
-  <p>{h(sk['pitch'])}</p>
+        return f"""<section class="sok">
+ <div class="wrap sok-in">
+  <div><h2>Want a structured path?</h2>
+  <p>{h(sk['pitch'])}</p></div>
   <a class="btn" href="{h(sk['url'])}" rel="noopener">Visit {h(sk['name'])} ↗</a>
  </div>
 </section>"""
@@ -462,7 +482,7 @@ class Site:
         for i, s in enumerate(b["sections"]):
             sid = "deutsch" if s["lang"] == "de" else f"ed{i + 1}"
             count = len(s["ids"]) or s["expected"]
-            tabs.append(f'<a href="#{sid}" class="tab">{self.hh(s["label"])} <span>{count}</span></a>')
+            tabs.append(f'<a href="#{sid}" class="tab">{self.hh(s["label"])} <span class="tab-n">{count}</span></a>')
             if s["ids"]:
                 lis = "".join(self.row(v, num=cat.items[v].number if cat.items[v].book == b["slug"] else n,
                                        label=self.row_label(v, b), meta=self.dayline(v))
@@ -479,7 +499,7 @@ class Site:
                          f'Open the playlist on YouTube ↗</a></div>')
             prog = ' data-progress="' + h(" ".join(s["ids"])) + '"' if s["ids"] else ""
             secs.append(f'<section class="edition" id="{sid}"{" lang=de" if s["lang"] == "de" else ""}{prog}>'
-                        f'<h2>{self.hh(s["label"])}<span>{count} {"lessons" if count != 1 else "lesson"}'
+                        f'<h2><span class="ed-t">{self.hh(s["label"])}</span><span class="ed-c">{count} {"lessons" if count != 1 else "lesson"}'
                         f'<small class="ed-pct" data-pct></small></span></h2>{inner}</section>')
         sec = self.book_seconds(b)
         n = self.lesson_count(b)

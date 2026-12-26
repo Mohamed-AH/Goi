@@ -25,7 +25,7 @@ data/inbox.yml         script   videos the rules could not place, waiting for a 
 scripts/ingest.py      reads the channel (YouTube Data API, or yt-dlp without a key)
 scripts/build.py       writes the site into dist/
 scripts/check.py       fails a pull request when the data does not hang together
-src/                   CSS, JavaScript, fonts (Gloock, Newsreader, Schibsted Grotesk, Amiri) and MiniSearch
+src/                   CSS, JavaScript, fonts (Archivo, Amiri), the channel emblem and MiniSearch
 ```
 
 The scripts never write to the files people own, so a human decision is never overwritten.

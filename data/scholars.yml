@@ -4,7 +4,7 @@
 #   h = hafidhahullah (may Allah preserve him), for living scholars
 # Write each name exactly as it appears in books.yml, collections.yml or site.yml.
 # A name not listed here is shown without an honorific.
-style: latin        # latin: "rahimahullah" in italics. arabic: رحمه الله / حفظه الله
+style: arabic       # arabic: رحمه الله / حفظه الله. latin: "rahimahullah" in italics
 names:
   # passed away
   - { name: "Imam Muhammad ibn Abd al-Wahhab", hon: r }
