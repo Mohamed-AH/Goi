@@ -275,7 +275,8 @@ def main():
              for it in sorted(cat.unplaced, key=lambda i: i.published or "", reverse=True)]
     (DATA / "inbox.yml").write_text(
         "# Videos the rules could not place in a book or collection.\n"
-        "# To place one, copy it into overrides.yml under `videos:` with a `book:` slug.\n"
+        "# To place one, add its id under `videos:` on a book edition (books.yml) or a collection\n"
+        "# (collections.yml), or give it a `book:` in overrides.yml.\n"
         + catalog.yaml.safe_dump({"videos": inbox}, allow_unicode=True, sort_keys=False, width=120),
         encoding="utf-8")
 

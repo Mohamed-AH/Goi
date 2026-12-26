@@ -225,6 +225,12 @@ def load_catalog() -> Catalog:
                     if vid not in seen and vid in items:
                         seen.add(vid)
                         ids.append(vid)
+            for vid in ed.get("videos", []) or []:
+                if vid in items and vid not in seen:
+                    seen.add(vid)
+                    ids.append(vid)
+                elif vid not in items:
+                    problems.append(f"books.yml: {b['slug']} / {ed.get('label')} lists video {vid}, which is not in videos.json")
             if ed.get("match"):
                 rx = re.compile(ed["match"], re.I)
                 extra = [i for i in items.values() if i.id not in seen and i.kind == "video" and rx.search(i.title)]
@@ -251,6 +257,12 @@ def load_catalog() -> Catalog:
                 if vid in items and vid not in seen:
                     seen.add(vid)
                     ids.append(vid)
+        for vid in c.get("videos", []) or []:
+            if vid in items and vid not in seen:
+                seen.add(vid)
+                ids.append(vid)
+            elif vid not in items:
+                problems.append(f"collections.yml: {c['slug']} lists video {vid}, which is not in videos.json")
         if c.get("match"):
             rx = re.compile(c["match"], re.I)
             extra = [i for i in items.values() if i.id not in seen and i.kind == "video" and rx.search(i.title)]
@@ -340,9 +352,9 @@ def load_catalog() -> Catalog:
             it.format = "dawrah"
         elif any(coll_by_slug[c].get("type") == "flagship" for c in it.collections):
             it.format = "lesson"
-        elif "lectures" in it.collections:
+        elif any(c in ("lectures", "live-qa", "khutbahs") for c in it.collections):
             it.format = "lecture"
-        elif any(c in ("answers-to-important-questions", "fatawa-translation") for c in it.collections):
+        elif any(c in ("answers-to-important-questions", "fatawa-translation", "from-the-scholars") for c in it.collections):
             it.format = "answer"
         elif it.book:
             it.format = "lesson"

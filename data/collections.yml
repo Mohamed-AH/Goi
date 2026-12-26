@@ -4,6 +4,7 @@
 #   type      flagship | dawrah | series
 #   status    live | complete
 #   modules   (dawrah) one per text taught, matched on the session title
+#   videos    single videos added by hand, after the playlists (YouTube ids)
 #   hidden    true keeps it off the site (still searchable via its videos' books)
 
 collections:
@@ -115,19 +116,61 @@ collections:
   type: series
   title: "Answers to Important Questions"
   playlists: [PLv6TZluNhDk4I59N5tNHJARz1kilV7XFj]
+  videos:   # answers uploaded outside the playlist
+    - 66NW7WOjO64
+    - _WK1idKLl3k
+    - 5g3McxmDdTQ
+    - 6lSJRa96q5M
+    - lpCXqa5vxD0
+    - l_zyi0z27Pg
+    - qchsuIMAs34
+    - Oa-rymOI1K0
+    - 2J9ATFhJjM4
+    - sa7jvd4621Q
+    - zUfABXF2Glg
+    - EP3Lc921jAE
+    - uwWBtlfHuNc
+    - XpqSW1SP0pk
+    - Q6qvoRfjxi0
+    - UnICaCYDHXg
+    - LbVx3KfnIkg
+    - TveOW2hn4Xo
+    - 8EOw6Sggu5E
+    - zdOHrqOD6mU
+    - ANjvaUIRxXw
+    - UevbrTZaRi0
+    - o3cBeGQEqfo
+    - -KzfPU521pw
+    - W_5HhTXRTMA
+    - FPdR-sDi-AY
+    - MloTot0uNos
+    - xQfRTFgtHrU
 - slug: lectures
   type: series
   title: "Lectures"
   playlists: [PLv6TZluNhDk6zRhSbj9jHQt1NcYo2Sdzr]
+  videos:   # lectures uploaded outside the playlist
+    - 6Pt1nl6jH3s
+    - Bno9z3GJkkE
+    - xmJ7pS4Korg
+    - rfq_7Vy8N6I
+    - r2QooDjowhc
+    - wlK_mHFTfKU
 - slug: fatawa-translation
   type: series
   title: "Fatawa Translation Series"
   sub: "Shaykh Muhammad Hisham at-Tahiri, translated live"
   playlists: [PLv6TZluNhDk4EqNlOJpUe4Rnrkx26gMuP]
+  videos:   # Shaykh at-Tahiri, outside the playlist
+    - 2KLMiFC13Z8
+    - YDg290t6_SM
+    - GGzTP64hSyQ
 - slug: how-to-proofread
   type: series
   title: "How to Proofread"
   playlists: [PLv6TZluNhDk6hAGGCHS1G9jCTncTlwxOF]
+  videos:   # proofreading the Three Fundamental Principles
+    - KoAVpsFoXR0
 - slug: fiqhi-majlis
   type: series
   title: "The Fiqhi Majlis"
@@ -137,12 +180,64 @@ collections:
   title: "Benefits"
   sub: "Short extracts from the lessons"
   playlists: [PLv6TZluNhDk6AOx11q1Ck4JbUTGYvpRvc]
+  videos:   # short reminders uploaded outside the playlist
+    - mPfGcopcGRE
+    - 2nFGYa3mNmk
+    - -VZ9b-MNapU
+    - LwLfxwuoZTc
+    - vKw0ULhZ5h8
+    - MrbBqIEWwy0
+    - oMRTsMzuvHM
+    - xrF2ygPQW_k
+    - TUDoQzKGzdY
+    - CiX2lUjPIbI
+    - MQR_scSsFaA
 - slug: kuwait-interview
   type: series
   title: "فوائد من لقاء حصري"
   sub: "Benefits from an interview on Kuwaiti television (Arabic)"
   lang: ar
   playlists: [PLv6TZluNhDk4vLexoRPMhoaCTf6lFWdJm]
+- slug: live-qa
+  type: series
+  title: "Live Q&A"
+  sub: "Question and answer sessions with the Ustadh"
+  videos:
+    - wAwJsZi-SIg
+    - nb02HB_HmWs
+    - 9QE5l-QrBrQ
+    - E87HNTfZ8nI
+    - VjJDtx3QQqg
+    - W-mhswneeRc
+    - fFS6ibJJKn4
+    - vfnlS4z171k
+- slug: khutbahs
+  type: series
+  title: "Jumu'ah Khutbahs"
+  videos:
+    - 18STiubWRWQ
+    - R-Lh9AXSALs
+- slug: from-the-scholars
+  type: series
+  title: "From the Scholars"
+  sub: "Words of other scholars, translated or shared on the channel"
+  videos:
+    - 7RwgKvt50eI
+    - IHR1dPDurhU
+    - I5ct9ikci0U
+    - rcwtvycJC4c
+    - LuWs3yJocaw
+- slug: sok-academy
+  type: series
+  title: "SOK Academy"
+  sub: "About the Ustadh's academy, its students and how to study there"
+  videos:
+    - cZyWtwfd0nA
+    - WP-vadLKlUg
+    - 2LMbpdZwMBk
+    - ouXZOV9hAR0
+    - 5QCM5tTAJss
+    - 5lN4fxqt50E
 - slug: sok-match
   type: series
   title: "SOK Match"

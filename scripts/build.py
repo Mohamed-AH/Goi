@@ -796,15 +796,22 @@ class Site:
 <p class="note">After that, the <a href="{self.u('courses/')}">study programme</a> takes you through every book in order, and the <a href="{self.u('books/')}">shelf</a> is arranged by science and level, and the <a href="{self.u('questions/')}">Questions</a> page answers the small things along the way.</p></div>"""
         self.write("start/index.html", body, title="Start here", desc="A first path through the lessons.")
 
-    def course_row(self, i, b) -> str:
-        n = self.lesson_count(b)
-        ids, labels = self.tracks(b)
+    def course_row(self, i, b, de=False) -> str:
+        if de:
+            secs = [s for s in b["sections"] if s["lang"] == "de"]
+            n = max([max(len(s["ids"]), s["expected"]) for s in secs] or [0])
+            ids = "|".join(" ".join(s["ids"]) for s in secs if s["ids"])
+            labels = "|".join(s["label"] for s in secs if s["ids"])
+        else:
+            n = self.lesson_count(b)
+            ids, labels = self.tracks(b)
+        link = "books/" + b["slug"] + "/" + ("#deutsch" if de else "")
         author = f'<span class="cr-a">{self.hh(b["author"])}</span>' if b.get("author") else ""
         return (f'<li class="crow" data-progress="{h(ids)}" data-labels="{h(labels)}" style="--tint:{h(b.get("tint", "#2a2a2a"))}">'
-                f'<a href="{self.u("books/" + b["slug"] + "/")}"><span class="cr-n">{i}</span>'
+                f'<a href="{self.u(link)}"><span class="cr-n">{i}</span>'
                 f'<span class="cr-sw" aria-hidden="true"><span lang="ar">{h(b.get("ar", ""))}</span></span>'
                 f'<span class="cr-b"><span class="cr-t">{h(b["title"])}</span>{author}'
-                f'<span class="cr-m">{n} {"lesson" if n == 1 else "lessons"}'
+                f'<span class="cr-m">{n} {("Lektion" if n == 1 else "Lektionen") if de else ("lesson" if n == 1 else "lessons")}'
                 f'<span class="cr-up">Up next</span></span>'
                 f'<span class="bar"><i></i></span><small class="cr-p" data-pct></small></span></a></li>')
 
@@ -831,12 +838,24 @@ class Site:
         dw = [c for c in self.cat.collections if c.get("type") == "dawrah" and not c.get("hidden")]
         cards = [("start/", "Start here", f"{len(self.cfg['start_path'])} steps",
                   "The first path for newcomers: three short texts, then the Foundational Dawrah.")]
-        cards.append(("dawrah/", "Dawrahs", f"{len(dw)} courses",
-                      "Intensive courses taught over days, from the Foundational Dawrah to the Ramadan Dawrahs."))
+        sr = [c for c in self.cat.collections if c.get("type") == "series" and not c.get("hidden")]
+        cards.append(("dawrah/", "Dawrahs and series", f"{len(dw)} Dawrahs · {len(sr)} series",
+                      "Courses taught over days, then series of answers, lectures, khutbahs, live Q&A and more."))
         if cc and not cc.get("hidden"):
             cards.append(("crystal-clear/", cc["title"], f"{len(cc['ids'])} lessons", cc.get("intro", "").split(". ")[0].rstrip(".") + "."))
         cards_html = "".join(f'<li><a class="ccard" href="{self.u(p)}"><span class="ccard-m">{h(m)}</span>'
                              f'<b>{h(t)}</b><span>{h(d)}</span><span class="ccard-go">Open</span></a></li>' for p, t, m, d in cards)
+        # German lessons: every book with a German series, in the programme's order.
+        order = [s for lv in data.get("levels", []) for s in lv.get("books", [])]
+        de_books = sorted((b for b in self.cat.books if any(s["lang"] == "de" and (s["ids"] or s["expected"]) for s in b["sections"])),
+                          key=lambda b: order.index(b["slug"]) if b["slug"] in order else len(order))
+        if de_books:
+            jumps.append('<a class="pill" href="#deutsch" lang="de">Auf Deutsch</a>')
+            de_rows = "".join(self.course_row(i, b, de=True) for i, b in enumerate(de_books, 1))
+            levels.append(f"""<section class="lvl lvl-de" id="deutsch" lang="de">
+ <header class="lvl-h"><span class="lvl-k">Auf Deutsch</span><h2>Unterricht auf Deutsch</h2>
+  <p lang="en">Lessons in German: {len(de_books)} books the Ustadh teaches in German. Each one opens at its German lessons.</p></header>
+ <ol class="crows">{de_rows}</ol></section>""")
         jumps.append(f'<a class="pill" href="#taught">Dawrahs and series</a>')
         body = f"""
 <section class="wrap page-h">

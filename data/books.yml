@@ -13,6 +13,7 @@
 #   aliases     Spellings people type; used by search
 #   editions    One per explanation / series on the channel. Each lists the YouTube
 #               playlists that feed it, in order. `lang: de` marks the German corner.
+#               `videos:` adds single videos that are not in the playlist.
 #
 # Names, levels and attributions are a first pass, to be confirmed by the Ustadh's team.
 
@@ -367,6 +368,7 @@ books:
   editions:
     - label: "Explanation of Shaykh Ibn Uthaymeen"
       playlists: [PLv6TZluNhDk4Sk82jKhxPeoL7JS8VZ5Rb]
+      videos: [k1QWAIYwNeA]   # uploaded outside the playlist
 
 - slug: al-bayquniyyah
   title: "Al-Bayquniyyah"
@@ -455,6 +457,7 @@ books:
   editions:
     - label: "With SOK Academy"
       playlists: [PLv6TZluNhDk4dHIhP_g30LmkNT3LzhUDC]
+      videos: [8kY71Zf2j4Y]   # uploaded outside the playlist
 
 - slug: usul-fi-at-tafsir
   title: "Usul fi at-Tafsir"
