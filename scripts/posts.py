@@ -39,7 +39,7 @@ BENEFIT_MIN = 60      # shorter standalone posts have no question beside them an
 HOLD = {
     "politics": r"\b(boycott|gaza|palestin|israel|zionis|protest|demonstrat|election|voting|vote for|ukrain|russia|"
                 r"president|prime minister|trump|biden|coca.?cola|parliament|war in)\w*",
-    "names or refutes people": r"\b(refut|deviant|misguid|innovator|mubtadi|liars?\b|lying about|"
+    "names or refutes people": r"\b(refut|devian|sururi|qutbi|madkhali|ikhwan|beware of (him|them|this|these|the people)|(been|was|were|is) exposed|misguid|innovator|mubtadi|liars?\b|lying about|"
                                r"warn(ed|ing)? (against|from|about) (him|her|them|this man|this person)|hizbi|ikhwani|"
                                r"takfiri|kharijite|khabeeth|charlatan|fraud)",
 }

@@ -842,7 +842,7 @@ class Site:
         body = f"""
 <section class="wrap page-h">
  <h1>Questions</h1>
- <p class="lede">{n_v} short video answers and {n_p:,} written answers from the Ustadh, sorted into {len(tree)} topics: prayer, marriage, money, games, belief and more.</p>
+ <p class="lede">{n_v} short video answers and {n_p:,} written answers from the Ustadh, sorted into {len([t for t in tree if t != "Unsorted"])} topics: prayer, marriage, money, games, belief and more.</p>
  <form class="bigsearch" action="{self.u('lessons/')}" role="search">
   <label class="sr" for="qq">Search the questions</label>
   <input id="qq" name="q" type="search" autocomplete="off" placeholder="Combine prayers, music, crypto…">
