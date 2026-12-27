@@ -8,6 +8,11 @@ base_url: "https://gardenofilm.emah84.workers.dev"
 noindex: true
 channel: "https://www.youtube.com/@gardenofilm"
 tagline: "Seeking knowledge upon the way of the Salaf, in English."
+# The home page's first words: what the site is, for someone who has just landed on it.
+# {books}, {lessons} and {shorts} are filled in with the current counts.
+headline: "Seek knowledge for free, with no ads."
+intro: "Every video from the Ustadh's Garden of Ilm channel, in one place: {books} books taught from the first lesson to the last, Dawrahs, series and {shorts} short answers. Nothing to pay, no account, and no ads or other videos pulling you away."
+cta: { label: "Start seeking knowledge", link: "courses/" }
 # The newcomer's path on /start/. Book or collection slugs, in order.
 start_path:
   - { book: usul-ath-thalathah, note: "Who is your Lord, what is your religion, who is your Prophet: the three questions of the grave, answered with evidence." }
@@ -15,15 +20,15 @@ start_path:
   - { book: kitab-at-tawheed, note: "The core text on the right of Allah to be worshipped alone, chapter by chapter." }
   - { collection: foundational-1445, note: "Twelve foundational texts in fifteen days, from Aqidah to Usul and Hadith." }
 # Short, true lines under the home headline: why study here rather than on YouTube.
-# Keep each one true. Add "No ads" only once the channel's team confirms the videos carry none.
+# Keep each one true. "No ads" means this site shows none; the brother asked for it on 27 Dec 2026.
 benefits:
-  - { lead: "Only the lessons.", text: "No feed, no comments, no videos from other channels pulling you away." }
+  - { lead: "No ads.", text: "None on this site, and no feed or comments pulling you away." }
   - { lead: "In order.", text: "Every book from its first lesson to its last." }
   - { lead: "Pick up where you stopped.", text: "And see how far you are in each book." }
   - { lead: "Find it in seconds.", text: "Search by book, topic or question." }
   - { lead: "Free, no account.", text: "Your progress stays on your phone." }
-# The words of the tagline to set in a violet box on the home page, as the channel's thumbnails do.
-tagline_mark: "the Salaf"
+# The words of the headline to set in a gold box on the home page.
+tagline_mark: "for free"
 # The Ustadh's structured programme, offered as the next step after the free lessons.
 sok:
   name: "SOK Academy"

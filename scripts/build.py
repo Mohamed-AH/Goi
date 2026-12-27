@@ -103,7 +103,7 @@ class Site:
 <meta property="og:title" content="{h(page_title)}">
 <meta property="og:description" content="{h(desc or self.cfg['tagline'])}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0c0a12">
+<meta name="theme-color" content="#0c0a08">
 <link rel="icon" href="{root}assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="preload" href="{root}assets/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -261,10 +261,17 @@ class Site:
             f'<a class="vid" href="{self.wlink(i.id)}"><span class="vt">{self.thumb(i.id, "", "hqdefault")}'
             f'<b>{h(C.fmt_duration(i.seconds))}</b></span><span class="vm">{h(self.kind_label(i))}</span>'
             f'<span class="vh">{h(f"Lesson {i.number}" if i.book and i.number else self.title(i.id))}</span></a>' for i in latest)
-        tag = h(cfg['tagline'])
+        tag = h(cfg.get('headline') or cfg['tagline'])
         if cfg.get("tagline_mark") and h(cfg["tagline_mark"]) in tag:
             tag = tag.replace(h(cfg["tagline_mark"]), f'<span class="hl">{h(cfg["tagline_mark"])}</span>', 1)
         sok = self.sok_band()
+        intro = ""
+        if cfg.get("intro"):
+            intro = '<p class="hero-lede">' + h(cfg["intro"].format(books=n_books, lessons=f"{n_lessons:,}", shorts=f"{len(shorts):,}")) + "</p>"
+            cta = cfg.get("cta")
+            if cta:
+                intro += (f'<p class="hero-cta"><a class="btn" href="{self.u(cta["link"])}">{h(cta["label"])}</a>'
+                          f'<a class="btn ghost" href="{self.u("start/")}">New here? Start here</a></p>')
         recent_shorts = [cat.items[v] for v in cat.shorts_order if v in self.visible and not cat.items[v].sensitive][:8]
         qs = "".join(
             f'<li><a href="{self.wlink(i.id)}"><span class="q">{h(i.label)}</span>' +
@@ -273,8 +280,9 @@ class Site:
 <section class="hero">
  <div class="wrap hero-in">
   <div class="hero-t">
-   <p class="kicker">Lessons of {self.hh(cfg['teacher'])}</p>
+   <p class="kicker">Garden of Ilm · Lessons of {self.hh(cfg['teacher'])}</p>
    <h1>{tag}</h1>
+   {intro}
    <form class="bigsearch" action="{self.u('lessons/')}" role="search">
     <label class="sr" for="q">Search the lessons</label>
     <input id="q" name="q" type="search" autocomplete="off" placeholder="Tawheed, wudu, riba, a book…">
