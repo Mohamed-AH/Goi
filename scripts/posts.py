@@ -229,6 +229,13 @@ def main(argv):
                 hold.append(name)
         if sub == T.SUPPORT:
             hold.append("self-harm or despair")
+        # His own words naming an account, or about a dispute, wait for a person even when the rules above miss them.
+        if re.search(r"(^|\s)@\w+", r["a"]) or re.search(
+                r"slander|stop mentioning|my name|lying (to|about)|lied about|accus(e|es|ed|ing) (me|him|them)", r["a"], re.I):
+            if "names or refutes people" not in hold:
+                hold.append("names or refutes people")
+        if r.get("via") == "reply" and r.get("qm"):
+            hold.append("question is in a picture or video")
         if r["k"] == "qa" and len(r["t"]) < 25:
             (hold if r.get("qm") else flags).append("question is in a picture" if r.get("qm") else "question is very short")
         if r.get("m"):
