@@ -35,7 +35,7 @@ h = lambda s: html.escape(str(s or ""), quote=True)  # noqa: E731
 
 FORMAT_NAMES = OrderedDict([
     ("lesson", "Full lessons"), ("dawrah", "Dawrah sessions"), ("answer", "Q&A answers"),
-    ("lecture", "Lectures"), ("benefit", "Benefits"), ("short", "Shorts"), ("other", "Other"),
+    ("lecture", "Lectures"), ("benefit", "Benefits"), ("short", "Shorts"), ("post", "Written answers"), ("other", "Other"),
 ])
 
 def emblem(root: str, size: int = 44) -> str:
@@ -54,6 +54,8 @@ class Site:
         self.today = dt.date.today().isoformat()
         it = self.cat.items
         self.visible = {k: v for k, v in it.items() if not v.hidden}
+        self.lastmod: dict = {}
+        self.load_posts()
 
     # ------------------------------------------------------------ helpers
     HON = {"latin": {"r": "rahimahullah", "h": "hafidhahullah"},
@@ -218,6 +220,7 @@ class Site:
             else:
                 self.series_page(c)
         self.questions()
+        self.answers()
         self.archive()
         self.start()
         self.courses()
@@ -251,8 +254,9 @@ class Site:
         shelf = "".join(self.cover(b) for b in cat.books if any(s["lang"] == "en" for s in b["sections"]))
         topics = self.topic_tree()
         tlist = "".join(
-            f'<li><a href="{self.u("questions/")}#{self.slug(t)}"><span>{h(t)}</span><b>{n}</b></a></li>'
-            for t, (n, _) in topics.items() if t not in ("Unsorted",))
+            f'<li><a href="{self.u("questions/" + self.slug(t) + "/")}"><span>{h(t)}</span><b>{n}</b></a></li>'
+            for t, n in ((t, sum(len(x["v"]) + len(x["p"]) for x in subs.values())) for t, subs in self.qtree().items())
+            if t not in ("Unsorted",))
         perks = "".join(f"<li><b>{h(t['lead'])}</b> {h(t['text'])}</li>" if isinstance(t, dict) else f"<li>{h(t)}</li>"
                         for t in cfg.get("benefits", []))
         latest = sorted((i for i in lessons if i.lang == "en" and i.published), key=lambda i: i.published, reverse=True)[:3]
@@ -288,13 +292,14 @@ class Site:
     <input id="q" name="q" type="search" autocomplete="off" placeholder="Tawheed, wudu, riba, a book…">
     <button type="submit">Search</button>
    </form>
-   <p class="stats"><span><b>{n_books}</b> books</span><span><b>{n_lessons:,}</b> lessons</span><span><b>{len(shorts):,}</b> short answers</span><span><b>Free</b> always</span></p>
+   <p class="stats"><span><b>{n_books}</b> books</span><span><b>{n_lessons:,}</b> lessons</span><span><b>{len(shorts):,}</b> short answers</span><span><b>{len(self.posts):,}</b> written answers</span><span><b>Free</b> always</span></p>
    <div class="continue" data-continue hidden></div>
   </div>
   {f'<figure class="stack" aria-hidden="true">{stack}<figcaption>New on the channel</figcaption></figure>' if stack else ''}
  </div>
 </section>
 {f'<section class="perks"><ul class="wrap" aria-label="Why study here">{perks}</ul></section>' if perks else ''}
+{self.benefit_band()}
 {f"""<section class="wrap band latest">
  <div class="band-h"><h2>New on the channel</h2><a href="{self.u('lessons/')}">All lessons</a></div>
  <div class="vids">{lat}</div>
@@ -332,7 +337,7 @@ class Site:
 
 <section class="wrap band two">
  <div>
-  <div class="band-h"><h2>Questions, answered short</h2><a href="{self.u('questions/')}">{len(shorts)} answers by topic</a></div>
+  <div class="band-h"><h2>Questions, answered</h2><a href="{self.u('questions/')}">{len(shorts) + len(self.posts):,} answers by topic</a></div>
   <ul class="topics">{tlist}</ul>
  </div>
  <div>
@@ -342,9 +347,26 @@ class Site:
 </section>
 {sok}
 """
-        self.write("index.html", body, title=cfg["name"], cls="home",
+        site_ld = self.ld({"@context": "https://schema.org", "@type": "WebSite", "name": cfg["name"],
+                           "alternateName": cfg.get("ar", ""), "url": cfg["base_url"].rstrip("/") + "/",
+                           "inLanguage": "en", "description": cfg["tagline"]})
+        self.write("index.html", body, title=cfg["name"], cls="home", head=site_ld,
                    desc=f"{cfg['tagline']} {n_books} classical texts, the Foundational Dawrah, Crystal Clear Reply "
                         f"and {len(shorts)} short answers from {cfg['teacher']}.")
+
+    def benefit_band(self) -> str:
+        """One of the Ustadh's short benefits from X, a different one each day (picked in the browser)."""
+        pool = [r for r in self.posts if r["k"] == "note" and 70 <= len(r["a"]) <= 300 and not r.get("m")
+                and re.search(r"[A-Za-z]{3}", r["a"]) and "http" not in r["a"] and r["tp"] != "Unsorted"]
+        pool = sorted(pool, key=lambda r: -r.get("lk", 0))[:40]
+        if not pool:
+            return ""
+        items = "".join(
+            f'<figure class="bday" data-bday{"" if i == 0 else " hidden"}><blockquote>{self.post_html(r["a"])}</blockquote>'
+            f'<figcaption>{self.hh(self.cfg["teacher"])} · <a href="{self.u(self.post_url(r))}">{h(r["tp"])}</a></figcaption></figure>'
+            for i, r in enumerate(pool))
+        return (f'<section class="wrap band benefit"><div class="band-h"><h2>A benefit for today</h2>'
+                f'<a href="{self.u("questions/")}">{len(self.posts):,} written answers by topic</a></div>{items}</section>')
 
     def kind_label(self, i) -> str:
         """A short line above a video card: its book, course or kind."""
@@ -730,37 +752,207 @@ class Site:
         self.write(f"series/{c['slug']}/index.html", body, title=c["title"], nav="dawrah")
 
     # ------------------------------------------------------------ questions
+    # ------------------------------------------------------------ questions: videos and written answers
+    def load_posts(self):
+        """The Ustadh's posts on X (data/posts/posts.json, written by scripts/posts.py)."""
+        p = C.DATA / "posts" / "posts.json"
+        raw = json.loads(p.read_text(encoding="utf-8"))["posts"] if p.exists() else []
+        self.posts = [r for r in raw if not r.get("hide") and not r.get("hold")]
+        self.post_by_id = {r["i"]: r for r in self.posts}
+
+    def qtree(self):
+        """topic -> subtopic -> {"v": short video ids, "p": written posts}, biggest topics first."""
+        raw: dict = {}
+        for vid in self.cat.shorts_order:
+            it = self.cat.items[vid]
+            if not it.hidden:
+                t = it.topic or "Unsorted"
+                raw.setdefault(t, {}).setdefault(it.subtopic or t, {"v": [], "p": []})["v"].append(vid)
+        for r in sorted(self.posts, key=lambda r: (-r.get("lk", 0), r["i"])):
+            raw.setdefault(r["tp"], {}).setdefault(r["st"] or r["tp"], {"v": [], "p": []})["p"].append(r)
+        size = lambda subs: sum(len(x["v"]) + len(x["p"]) for x in subs.values())
+        order = sorted(raw, key=lambda t: (t == "Unsorted", t == "About the channel", -size(raw[t])))
+        return OrderedDict((t, OrderedDict(sorted(raw[t].items(), key=lambda kv: -(len(kv[1]["v"]) + len(kv[1]["p"])))))
+                           for t in order)
+
+    def post_url(self, r) -> str:
+        return ("answers/" + r["s"] + "/") if r["pg"] else ("questions/" + self.slug(r["tp"]) + "/#p-" + r["i"])
+
+    def post_html(self, text: str) -> str:
+        """His words as he wrote them: links made clickable, Arabic lines set right to left."""
+        out = []
+        for line in text.split("\n"):
+            esc = h(line)
+
+            def link(m):
+                url = html.unescape(m.group(0))
+                yt = re.search(r"(?:youtu\.be/|v=|shorts/)([\w-]{11})", url)
+                if yt and yt.group(1) in self.visible:
+                    return f'<a href="{self.wlink(yt.group(1))}">{h(self.title(yt.group(1)))}</a>'
+                short = re.sub(r"^https?://(www\.)?", "", url)
+                short = short if len(short) <= 40 else short[:38] + "…"
+                return f'<a href="{h(url)}" rel="noopener nofollow">{h(short)}</a>'
+            esc = re.sub(r"https?://[^\s<]+", link, esc)
+            if re.search(r"[\u0600-\u06FF]", line) and not re.search(r"[A-Za-z]{3}", re.sub(r"https?://\S+", "", line)):
+                esc = f'<span class="ar-line" lang="ar" dir="rtl">{esc}</span>'
+            out.append(esc)
+        return "<br>".join(out)
+
+    def post_row(self, r) -> str:
+        date = dt.date.fromisoformat(r["d"]).strftime("%-d %b %Y")
+        meta = (f'<time datetime="{r["d"]}">{date}</time>'
+                + (f' · <a href="{self.u(self.post_url(r))}">Open</a>' if r["pg"] else "")
+                + f' · <a href="https://x.com/Alhaqqan90/status/{r["i"]}" rel="noopener">On X</a>')
+        if r["k"] == "qa":
+            lab = "Question" if r.get("qk") == "ask" else "In reply to"
+            return (f'<li class="qrow pq" id="p-{r["i"]}"><p class="pq-q"><span>{lab}</span>{h(r["t"])}</p>'
+                    f'<div class="pq-a">{self.post_html(r["a"])}</div><p class="pq-m">{meta}</p></li>')
+        return (f'<li class="qrow pb" id="p-{r["i"]}"><blockquote class="pq-a">{self.post_html(r["a"])}</blockquote>'
+                f'<p class="pq-m">{meta}</p></li>')
+
+    def short_row(self, v) -> str:
+        it = self.cat.items[v]
+        return (f'<li class="qrow" data-vid="{h(v)}" data-t="{h(C.fold(it.label))}">'
+                f'<a href="{self.wlink(v)}"><span class="q">{h(it.label)}</span>'
+                f'<span class="dur">{C.fmt_duration(it.seconds)}</span><span class="tick" aria-hidden="true"></span></a></li>')
+
+    def ld(self, obj) -> str:
+        return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+    def crumbs_ld(self, trail) -> str:
+        base = self.cfg["base_url"].rstrip("/") + "/"
+        return self.ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, "item": base + u} for i, (n, u) in enumerate(trail, 1)]})
+
     def questions(self):
+        tree = self.qtree()
+        n_v = sum(len(x["v"]) for subs in tree.values() for x in subs.values())
+        n_p = sum(len(x["p"]) for subs in tree.values() for x in subs.values())
+        cards = []
+        for t, subs in tree.items():
+            v = sum(len(x["v"]) for x in subs.values())
+            p = sum(len(x["p"]) for x in subs.values())
+            parts = ([f"{v} video{'s' if v != 1 else ''}"] if v else []) + ([f"{p} written"] if p else [])
+            self._root = "../"
+            names = ", ".join(list(subs)[:4]) if t != "Unsorted" else "Still waiting for a person to place them"
+            cards.append(f'<li><a href="{self.u("questions/" + self.slug(t) + "/")}"><b>{h(t)}</b>'
+                         f'<span class="tc-n">{" · ".join(parts)}</span><span class="tc-s">{h(names)}</span></a></li>')
+            self.topic_page(t, subs)
         self._root = "../"
-        tree = self.topic_tree()
-        idx, secs = [], []
-        for t, (n, subs) in tree.items():
-            sid = self.slug(t)
-            idx.append(f'<li><a href="#{sid}">{h(t)} <span>{n}</span></a></li>')
-            blocks = []
-            for s, vids in subs.items():
-                lis = "".join(
-                    f'<li class="qrow" data-vid="{h(v)}" data-t="{h(C.fold(self.cat.items[v].label))}">'
-                    f'<a href="{self.wlink(v)}"><span class="q">{h(self.cat.items[v].label)}</span>'
-                    f'<span class="dur">{C.fmt_duration(self.cat.items[v].seconds)}</span><span class="tick" aria-hidden="true"></span></a></li>'
-                    for v in vids)
-                sub_h = f'<h3>{h(s)} <span>{len(vids)}</span></h3>' if s != t else ""
-                blocks.append(f'<div class="sub">{sub_h}<ul class="qrows">{lis}</ul></div>')
-            note = ('<p class="note">These still need a person to place them.</p>' if t == "Unsorted" else "")
-            secs.append(f'<section class="topic" id="{sid}"><h2>{h(t)} <span>{n}</span></h2>{note}{"".join(blocks)}</section>')
-        total = sum(n for n, _ in tree.values())
         body = f"""
 <section class="wrap page-h">
  <h1>Questions</h1>
- <p class="lede">{total} short answers from the Ustadh, sorted by topic: prayer, marriage, money, games, belief and more. Each one is under three minutes.</p>
- <div class="filter"><label class="sr" for="qf">Filter the questions</label><input id="qf" type="search" placeholder="Filter: combine prayers, music, crypto…" autocomplete="off" data-qfilter><span data-qcount></span></div>
+ <p class="lede">{n_v} short video answers and {n_p:,} written answers from the Ustadh, sorted into {len(tree)} topics: prayer, marriage, money, games, belief and more.</p>
+ <form class="bigsearch" action="{self.u('lessons/')}" role="search">
+  <label class="sr" for="qq">Search the questions</label>
+  <input id="qq" name="q" type="search" autocomplete="off" placeholder="Combine prayers, music, crypto…">
+  <button type="submit">Search</button>
+ </form>
+</section>
+<div class="wrap"><ul class="tcards">{''.join(cards)}</ul>
+<p class="note qsrc">The written answers are the Ustadh's own posts on X, answering questions people sent him. Each one links back to the post. The asker's name is left out.</p></div>"""
+        self.write("questions/index.html", body, title="Questions", nav="questions",
+                   head=self.crumbs_ld([("Questions", "questions/")]),
+                   desc=f"{n_v} short video answers and {n_p:,} written answers by topic from {self.cfg['teacher']}.")
+
+    def topic_page(self, t, subs):
+        sid = self.slug(t)
+        self._root = "../../"
+        idx, blocks = [], []
+        total = 0
+        for s, x in subs.items():
+            n = len(x["v"]) + len(x["p"])
+            total += n
+            ss = sid + "-" + self.slug(s) if s != t else sid + "-all"
+            idx.append(f'<li><a href="#{ss}">{h(s)} <span>{n}</span></a></li>')
+            vids = (f'<ul class="qrows">{"".join(self.short_row(v) for v in x["v"])}</ul>') if x["v"] else ""
+            posts = (f'<ul class="qrows posts">{"".join(self.post_row(r) for r in x["p"])}</ul>') if x["p"] else ""
+            vh = f'<h3 class="kind">Short videos <span>{len(x["v"])}</span></h3>' if x["v"] and x["p"] else ""
+            ph = f'<h3 class="kind">Written answers <span>{len(x["p"])}</span></h3>' if x["p"] and x["v"] else ""
+            support = ""
+            if s == "Hard feelings and hard questions":
+                support = ('<aside class="support"><p><b>If you are struggling right now,</b> please talk to someone you trust, '
+                           'a parent, an imam or a doctor, today. If you are in danger, call your local emergency number. '
+                           'You are not alone, and reaching out is not a weakness.</p></aside>')
+            blocks.append(f'<section class="sub" id="{ss}"><h2>{h(s)} <span>{n}</span></h2>{support}{vh}{vids}{ph}{posts}</section>')
+        note = '<p class="note">These still need a person to place them in a topic.</p>' if t == "Unsorted" else ""
+        body = f"""
+<section class="wrap page-h">
+ <p class="crumbs"><a href="{self.u('questions/')}">Questions</a></p>
+ <h1>{h(t)}</h1>
+ <p class="lede">{total} answers from the Ustadh: short videos and his written answers to questions people asked him.</p>
+ {note}
+ <div class="filter"><label class="sr" for="qf">Filter this topic</label><input id="qf" type="search" placeholder="Filter {h(t.lower())}…" autocomplete="off" data-qfilter><span data-qcount></span></div>
 </section>
 <div class="wrap qgrid">
- <nav class="qindex" aria-label="Topics"><ol>{''.join(idx)}</ol></nav>
- <div class="qbody">{''.join(secs)}<p class="empty" data-qempty hidden>No question matches that. Try fewer words, or <a href="{self.u('lessons/')}">search the full lessons</a>.</p></div>
+ <nav class="qindex" aria-label="Subtopics"><ol>{''.join(idx)}</ol></nav>
+ <div class="qbody topic">{''.join(blocks)}<p class="empty" data-qempty hidden>Nothing here matches. Try fewer words, or <a href="{self.u('lessons/')}">search everything</a>.</p></div>
 </div>"""
-        self.write("questions/index.html", body, title="Questions", nav="questions",
-                   desc=f"{total} short answers by topic from {self.cfg['teacher']}.")
+        self.write(f"questions/{sid}/index.html", body, title=f"{t}: questions answered", nav="questions",
+                   head=self.crumbs_ld([("Questions", "questions/"), (t, f"questions/{sid}/")]),
+                   desc=f"{total} answers on {t.lower()} from {self.cfg['teacher']}: short videos and written answers.")
+
+    def answer_page(self, r, tree):
+        self._root = "../../"
+        tsl = self.slug(r["tp"])
+        sub = tree.get(r["tp"], {}).get(r["st"] or r["tp"], {"v": [], "p": []})
+        date = dt.date.fromisoformat(r["d"]).strftime("%-d %B %Y")
+        xurl = f"https://x.com/Alhaqqan90/status/{r['i']}"
+        if r["k"] == "qa":
+            lab = "The question" if r.get("qk") == "ask" else "He was replying to"
+            pic = '<p class="pq-pic">The question came with a picture, which you can see on X.</p>' if r.get("qm") else ""
+            long_q = len(r["t"]) > 120
+            h1 = (r["t"][:110].rsplit(" ", 1)[0] + "…") if long_q else r["t"]
+            head_html = f'<p class="kicker">Written answer · {h(r["st"])}</p><h1 class="ah1">{h(h1)}</h1>'
+            # The full question shows under the heading only when the heading had to be shortened,
+            # or when he was replying to a post rather than a question.
+            qbox = (f'<section class="ask"><h2>{lab}</h2><p>{h(r["q"])}</p>{pic}</section>'
+                    if long_q or r.get("qk") != "ask" or pic else "")
+            alab = "The Ustadh's answer"
+        else:
+            head_html = f'<p class="kicker">A benefit from the Ustadh · {h(r["st"])}</p><h1 class="ah1">{h(r["t"])}</h1>'
+            qbox, alab = "", "In full"
+        media = (f'<p class="pq-pic">This post has a {r["m"]}. <a href="{xurl}" rel="noopener">Watch it on X</a>.</p>'
+                 if r.get("m") else "")
+        support = ""
+        if r["st"] == "Hard feelings and hard questions":
+            support = ('<aside class="support"><p><b>If you are struggling right now,</b> please talk to someone you trust, '
+                       'a parent, an imam or a doctor, today. If you are in danger, call your local emergency number. '
+                       'You are not alone, and reaching out is not a weakness.</p></aside>')
+        more_p = [x for x in sub["p"] if x["i"] != r["i"] and x["pg"]][:6]
+        rel_v = "".join(self.short_row(v) for v in sub["v"][:5])
+        rel_p = "".join(f'<li class="qrow"><a href="{self.u(self.post_url(x))}"><span class="q">{h(x["t"])}</span>'
+                        f'<span class="dur"></span><span></span></a></li>' for x in more_p)
+        related = ""
+        if rel_v or rel_p:
+            related = (f'<section class="related"><h2>More on {h(r["st"].lower())}</h2>'
+                       + (f'<h3 class="kind">Short videos</h3><ul class="qrows">{rel_v}</ul>' if rel_v else "")
+                       + (f'<h3 class="kind">Written answers</h3><ul class="qrows">{rel_p}</ul>' if rel_p else "")
+                       + f'<p><a class="btn ghost" href="{self.u("questions/" + tsl + "/")}">All of {h(r["tp"])}</a></p></section>')
+        body = f"""
+<article class="wrap answer">
+ <p class="crumbs"><a href="{self.u('questions/')}">Questions</a> › <a href="{self.u('questions/' + tsl + '/')}">{h(r['tp'])}</a></p>
+ {head_html}
+ {qbox}
+ <section class="said"><h2>{alab}</h2><div class="pq-a">{self.post_html(r['a'])}</div>{media}
+  <p class="pq-m">{h(self.cfg['teacher'])} · <time datetime="{r['d']}">{date}</time> · <a href="{xurl}" rel="noopener">See it on X</a></p></section>
+ {support}
+ {related}
+</article>"""
+        title = r["t"] if len(r["t"]) <= 70 else r["t"][:68].rsplit(" ", 1)[0] + "…"
+        desc = " ".join(r["a"].split())
+        desc = desc if len(desc) <= 155 else desc[:152].rsplit(" ", 1)[0] + "…"
+        self.write(f"answers/{r['s']}/index.html", body, title=title, nav="questions", cls="answer-page",
+                   head=self.crumbs_ld([("Questions", "questions/"), (r["tp"], f"questions/{tsl}/"),
+                                        (title, f"answers/{r['s']}/")]),
+                   desc=desc)
+        self.lastmod[f"answers/{r['s']}/index.html"] = r["d"]
+
+    def answers(self):
+        tree = self.qtree()
+        for r in self.posts:
+            if r["pg"]:
+                self.answer_page(r, tree)
 
     # ---------------------------------------------------------------- archive
     def archive(self):
@@ -789,7 +981,7 @@ class Site:
 <div class="wrap" data-results><noscript><p>Search needs JavaScript. You can still browse the <a href="{self.u('books/')}">books</a> and <a href="{self.u('questions/')}">questions</a>.</p></noscript></div>"""
         self.write("lessons/index.html", body, title="Search", nav="search",
                    head=f'<script src="{self._root}assets/js/minisearch.js" defer></script>',
-                   desc="Search every lesson, Dawrah session and short answer, with filters.")
+                   desc="Search every lesson, Dawrah session, short answer and written answer, with filters.")
 
     # ------------------------------------------------------------ other pages
     def start(self):
@@ -1042,8 +1234,18 @@ class Site:
  </div>
 </div>"""
         title = label if not b or b["title"] in label else f"{label} · {b['title']}"
+        vo = {"@context": "https://schema.org", "@type": "VideoObject", "name": title,
+              "description": (it.description or "").strip()[:500] or f"{label}. Taught in English by {self.cfg['teacher']}.",
+              "thumbnailUrl": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+              "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "inLanguage": it.lang or "en"}
+        if it.published:
+            vo["uploadDate"] = it.published
+            self.lastmod[f"watch/{vid}/index.html"] = it.published[:10]
+        if it.seconds:
+            hh_, rr_ = divmod(int(it.seconds), 3600)
+            vo["duration"] = f"PT{hh_}H{rr_ // 60}M{rr_ % 60}S" if hh_ else f"PT{rr_ // 60}M{rr_ % 60}S"
         self.write(f"watch/{vid}/index.html", body, title=title, cls="watch-page",
-                   head=f'<meta property="og:image" content="https://i.ytimg.com/vi/{h(vid)}/hqdefault.jpg">',
+                   head=f'<meta property="og:image" content="https://i.ytimg.com/vi/{h(vid)}/hqdefault.jpg">' + self.ld(vo),
                    desc=(f"{label}: " + (f"{b['title']}, lesson {it.number}. " if b and it.number else "")
                          + f"Taught in English by {self.cfg['teacher']}."))
 
@@ -1089,6 +1291,11 @@ class Site:
             if it.published:
                 d["p"] = it.published
             docs.append(d)
+        posts = [{"i": "p:" + r["i"], "f": "post", "t": r["t"], "x": " ".join(r["a"].split())[:160],
+                  "tp": r["tp"] + (" · " + r["st"] if r["st"] and r["st"] != r["tp"] else ""), "u": self.post_url(r)}
+                 for r in self.posts]
+        # The written answers sit in their own file, so the lessons show first and the posts join a moment later.
+        (OUT / "posts-index.json").write_text(json.dumps(posts, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (OUT / "search-index.json").write_text(json.dumps(docs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
         books = {b["slug"]: {"t": b["title"], "ar": b.get("ar", ""), "tint": b.get("tint"),
@@ -1103,10 +1310,21 @@ class Site:
                                                      ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
         base = self.cfg["base_url"].rstrip("/")
-        urls = "".join(f"<url><loc>{h(base + '/' + p.replace('index.html', ''))}</loc></url>"
-                       for p in self.pages if p != "404.html")
-        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                         + urls + "</urlset>\n", encoding="utf-8")
+        groups = {"lessons": [], "answers": [], "pages": []}
+        for p in self.pages:
+            if p == "404.html":
+                continue
+            g = "lessons" if p.startswith("watch/") else "answers" if p.startswith("answers/") else "pages"
+            lm = self.lastmod.get(p)
+            groups[g].append(f"<url><loc>{h(base + '/' + p.replace('index.html', ''))}</loc>"
+                             + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>")
+        head_sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        for g, urls in groups.items():
+            (OUT / f"sitemap-{g}.xml").write_text(head_sm + "".join(urls) + "</urlset>\n", encoding="utf-8")
+        (OUT / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            + "".join(f"<sitemap><loc>{h(base)}/sitemap-{g}.xml</loc><lastmod>{self.today}</lastmod></sitemap>" for g in groups)
+            + "</sitemapindex>\n", encoding="utf-8")
         robots = "User-agent: *\nDisallow: /\n" if self.cfg.get("noindex") else f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
         (OUT / "robots.txt").write_text(robots, encoding="utf-8")
 

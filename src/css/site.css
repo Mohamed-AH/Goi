@@ -689,3 +689,40 @@ h1,h2,h3{font-weight:850;font-stretch:80%;letter-spacing:-.015em}
 .hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 .hero .btn.ghost:hover{border-color:var(--violet);color:var(--violet-hi)}
 .hero .bigsearch{margin-top:22px}
+
+/* ---------- Questions: topic cards, written answers from X, answer pages */
+.tcards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tcards a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px;background:var(--ink-2);border-left:3px solid var(--gilt);transition:background .18s}
+.tcards a:hover{background:var(--ink-3)}
+.tcards b{font-family:var(--read);font-weight:500;font-size:21px;line-height:1.15}
+.tc-n{font-size:14px;color:var(--gilt);font-variant-numeric:tabular-nums}
+.tc-s{font-size:14px;color:var(--quiet);line-height:1.4}
+.qsrc{margin:28px 0 72px;color:var(--quiet);font-size:15px;max-width:62ch}
+.qbody .sub{padding-bottom:26px}
+.qbody .sub>h2{font-size:clamp(24px,2.6vw,32px);display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--gilt-soft);padding-bottom:10px;margin:0 0 6px}
+.qbody .sub>h2 span,.kind span{font:14px var(--ui);color:var(--quiet)}
+.kind{font:500 13px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--gilt);margin:20px 0 4px}
+.qrow.pq,.qrow.pb{padding:16px 0 14px;border-bottom:1px solid var(--gilt-faint)}
+.qrow.pq a,.qrow.pb a,.answer .pq-a a,.answer .pq-m a,.bday a{display:inline;padding:0;border:0;color:var(--gilt-hi)}
+.pq-q{margin:0 0 8px;font-weight:600;font-size:16.5px;line-height:1.4}
+.pq-q span{display:inline-block;margin-right:8px;font:500 11.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--gilt)}
+.pq-a{font-family:var(--read);font-size:18px;line-height:1.5;overflow-wrap:anywhere;font-stretch:100%}
+.qrow.pb blockquote{margin:0;padding-left:14px;border-left:2px solid var(--gilt)}
+.pq-m{margin:8px 0 0;font-size:13.5px;color:var(--faint)}
+.ar-line{display:block;font-family:"Amiri",var(--read);font-size:1.15em;line-height:1.8;text-align:right}
+.pq-pic{margin:10px 0 0;font-size:14.5px;color:var(--quiet)}
+.answer{max-width:760px;padding-block:clamp(32px,5vw,64px) 72px}
+.ah1{font-size:clamp(28px,4.2vw,42px);line-height:1.15;overflow-wrap:anywhere}
+.answer h2{font:500 13px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--gilt);margin:0 0 8px}
+.ask{margin-top:26px;padding:16px 18px;background:var(--ink-2);border:1px solid var(--gilt-faint)}
+.ask p{margin:0;font-size:16.5px;line-height:1.5;color:var(--quiet);overflow-wrap:anywhere}
+.said{margin-top:26px;padding-left:16px;border-left:3px solid var(--gilt)}
+.said .pq-a{font-size:clamp(19px,2.2vw,22px)}
+.related{margin-top:48px}
+.related h2{font-family:var(--read);font-size:26px;text-transform:none;letter-spacing:0;color:var(--text);font-weight:500}
+.related .btn{margin-top:18px}
+.benefit .bday{margin:0;padding:22px 24px;background:var(--ink-2);border-left:3px solid var(--gilt)}
+.benefit blockquote{margin:0;font-family:var(--read);font-size:clamp(20px,2.4vw,26px);line-height:1.4}
+.benefit figcaption{margin-top:12px;font-size:14px;color:var(--quiet)}
+.bday[hidden]{display:none}
+@media (max-width:600px){.tcards{grid-template-columns:minmax(0,1fr)}.pq-a{font-size:17px}}

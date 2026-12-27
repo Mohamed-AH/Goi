@@ -6,7 +6,8 @@ YouTube playlist.
 
 - **Books**: about 40 texts, one page each, with every explanation of that text on the channel.
 - **Crystal Clear Reply** and **the Foundational Dawrah**: flagship hubs with lessons in order and saved progress.
-- **Questions**: the ~800 shorts sorted into 16 topics.
+- **Questions**: the ~800 shorts and ~3,200 of the Ustadh's written answers from X, sorted into 16 topics,
+  one page per topic, and a page of its own for each fuller written answer.
 - **Search**: instant search across everything, forgiving of spelling (tawhid, tauheed, usool, sa'di), with filters.
 - **Lesson pages**: the video, previous and next in the book and in the Dawrah, and *mark as done*.
 
@@ -22,9 +23,12 @@ data/site.yml          people   site name, address, tagline, the "Start here" pa
 data/shorts/           people + script   topic for every short (classify.py rules + overrides.tsv by hand)
 data/videos.json       script   every video and playlist on the channel (written by scripts/ingest.py)
 data/inbox.yml         script   videos the rules could not place, waiting for a tag
+data/posts/            people + script   the Ustadh's posts on X (see below)
 scripts/ingest.py      reads the channel (YouTube Data API, or yt-dlp without a key)
 scripts/build.py       writes the site into dist/
 scripts/check.py       fails a pull request when the data does not hang together
+scripts/topics.py      the topic rules, shared by the shorts and the posts
+scripts/posts.py       reads exports of the Ustadh's posts on X into data/posts/posts.json
 src/                   CSS, JavaScript, fonts (Archivo, Amiri), the channel emblem and MiniSearch
 ```
 
@@ -92,3 +96,26 @@ All of this can be done in the GitHub web editor.
 - The logo: the header uses a drawn open-book mark in the channel's gold. Replace `MARK` in
   `scripts/build.py` and `src/img/favicon.svg` with the channel's own emblem file when available.
 - Whether to link SOK Academy, and whether the German lessons stay in their own corner.
+
+## The Ustadh's posts on X
+
+`scripts/posts.py` turns exports of the Ustadh's posts (@Alhaqqan90) into the written answers on the site.
+
+```bash
+python scripts/posts.py data/posts/raw/*.json   # read new exports, keep what was there before
+python scripts/build.py
+```
+
+- **Exports never go into the repository.** They hold other people's names and handles. Put them in
+  `data/posts/raw/` (ignored by git). Only the Ustadh's words, and each question without the asker's name,
+  handle or links, go into `data/posts/posts.json`.
+- **Kept:** his answers to questions people tagged him in (the question comes from the post he quoted), and his
+  own posts long enough to stand alone. **Left out:** reposts, replies inside conversations, and short posts
+  with no question beside them.
+- **His words stay exactly as he wrote them.** The site only turns links into links.
+- **Held back until a person looks** (listed in `data/posts/review.tsv` with the reason): politics and current
+  events, posts that name or refute people, self-harm, and questions that are only a picture. Other flags in the
+  same file (no topic yet, Arabic only, a video or photo in the post) stay on the site.
+- **`data/posts/overrides.tsv`** is yours: `id<TAB>topic<TAB>subtopic<TAB>status`, where status is `show`
+  (put a held post on the site), `hide`, or empty. It always wins over the rules.
+- **`data/posts/slugs.tsv`** gives each post its page address once and never changes it, so links keep working.

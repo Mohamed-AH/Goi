@@ -215,13 +215,20 @@
     $$('.shelf-row').forEach(function (r) { r.hidden = !$$('.cover', r).some(function (s) { return !s.hidden; }); });
   });
 
+  /* ------------------------------------------------------------ home: a benefit for today */
+  var bdays = $$('[data-bday]');
+  if (bdays.length > 1) {
+    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000) % bdays.length;
+    bdays.forEach(function (f, i) { f.hidden = i !== day; });
+  }
+
   /* ------------------------------------------------------------ questions: filter */
   var qf = $('[data-qfilter]');
   if (qf) {
     var rows = $$('.qrow'), cnt = $('[data-qcount]'), empty = $('[data-qempty]');
     var run = function () {
       var words = fold(qf.value).split(/\s+/).filter(Boolean), shown = 0;
-      rows.forEach(function (r) { var t = r.dataset.t, ok = words.every(function (w) { return t.indexOf(w) > -1; }); r.hidden = !ok; if (ok) shown++; });
+      rows.forEach(function (r) { var t = r.dataset.t || r._t || (r._t = fold(r.textContent)), ok = words.every(function (w) { return t.indexOf(w) > -1; }); r.hidden = !ok; if (ok) shown++; });
       $$('.sub').forEach(function (s) { s.hidden = !$$('.qrow', s).some(function (r) { return !r.hidden; }); });
       $$('.topic').forEach(function (s) { s.hidden = !$$('.qrow', s).some(function (r) { return !r.hidden; }); });
       cnt.textContent = words.length ? shown + ' match' + (shown === 1 ? '' : 'es') : '';
@@ -245,7 +252,7 @@
   if (results) archive(results);
   function archive(out) {
     var form = $('[data-archive-form]'), input = $('#aq'), count = $('[data-count]');
-    var FMT = { lesson: 'Full lessons', dawrah: 'Dawrah sessions', answer: 'Q&A answers', lecture: 'Lectures', benefit: 'Benefits', short: 'Shorts', other: 'Other' };
+    var FMT = { lesson: 'Full lessons', dawrah: 'Dawrah sessions', answer: 'Q&A answers', lecture: 'Lectures', benefit: 'Benefits', short: 'Shorts', post: 'Written answer', other: 'Other' };
     var params = new URLSearchParams(location.search);
     input.value = params.get('q') || '';
     var sel = { f: [], s: [], l: [] };
@@ -256,12 +263,17 @@
     fetch(ROOT + 'search-index.json').then(function (r) { return r.json(); }).then(function (d) {
       docs = d; d.forEach(function (x) { byId[x.i] = x; });
       ms = new window.MiniSearch({
-        idField: 'i', fields: ['t', 'bt', 'al', 'tp', 'c', 'ar', 'en', 'a'],
+        idField: 'i', fields: ['t', 'bt', 'al', 'tp', 'c', 'ar', 'en', 'a', 'x'],
         processTerm: function (t) { var f = fold(t); return f.length > 1 || /[\u0600-\u06FF]/.test(f) ? f : null; },
-        searchOptions: { prefix: true, fuzzy: 0.2, boost: { t: 2, bt: 3, al: 2, ar: 2, en: 1.5 }, combineWith: 'AND' }
+        searchOptions: { prefix: true, fuzzy: 0.2, boost: { t: 2, bt: 3, al: 2, ar: 2, en: 1.5, x: 0.6 }, combineWith: 'AND' }
       });
       ms.addAll(d);
       syncChips(); render();
+      // The Ustadh's written answers from X come in their own file and join the results when they arrive.
+      fetch(ROOT + 'posts-index.json').then(function (r) { return r.json(); }).then(function (p) {
+        p.forEach(function (x) { byId[x.i] = x; });
+        docs = docs.concat(p); ms.addAll(p); render();
+      }).catch(function () {});
     }).catch(function () { count.textContent = 'The search index did not load. Try again in a moment.'; });
 
     function syncChips() {
@@ -303,13 +315,13 @@
       var vids = hits.filter(function (d) { return !d.k; });
       var groups = {}, order = [];
       vids.forEach(function (d) {
-        var g = d.bt || d.c || (d.f === 'short' ? 'Short answers' : 'Other videos');
+        var g = d.bt || d.c || (d.f === 'short' ? 'Short answers' : d.f === 'post' ? 'Written answers' : 'Other videos');
         if (!groups[g]) { groups[g] = []; order.push(g); }
         groups[g].push(d);
       });
       if (!q) order.sort(function (a, b) { return groups[b].length - groups[a].length; });
       order.forEach(function (g) { groups[g].sort(function (a, b) { return (a.n || 999) - (b.n || 999); }); });
-      count.textContent = vids.length + ' video' + (vids.length === 1 ? '' : 's') + (q ? ' match “' + q + '”' : '') + (order.length ? ' in ' + order.length + ' group' + (order.length === 1 ? '' : 's') : '');
+      count.textContent = vids.length + ' result' + (vids.length === 1 ? '' : 's') + (q ? ' match “' + q + '”' : '') + (order.length ? ' in ' + order.length + ' group' + (order.length === 1 ? '' : 's') : '');
       var html = '';
       if (books.length) {
         html += '<div class="hit-books">' + books.map(function (b) {
@@ -334,6 +346,11 @@
       paint();
     }
     function rowHtml(d) {
+      if (d.f === 'post') {
+        var parts = d.u.split('#'), purl = ROOT + parts[0] + IX + (parts[1] ? '#' + parts[1] : '');
+        return '<li class="row prow"><a href="' + purl + '"><span class="num"></span><span class="rt">' + esc(d.t) +
+          '<small>' + esc(['Written answer', d.tp].filter(Boolean).join(' · ')) + '</small></span><span class="dur"></span><span></span></a></li>';
+      }
       var href = IX && d.f === 'short' ? 'https://www.youtube.com/shorts/' + d.i : watchUrl(d.i);
       var m = Math.floor((d.d || 0) / 60), s = (d.d || 0) % 60, h = Math.floor(m / 60);
       var dur = d.d ? (h ? h + ':' + String(m % 60).padStart(2, '0') + ':' : m + ':') + String(s).padStart(2, '0') : '';
