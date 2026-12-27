@@ -236,6 +236,12 @@ def main(argv):
                 hold.append("names or refutes people")
         if r.get("via") == "reply" and r.get("qm"):
             hold.append("question is in a picture or video")
+        # Replies inside a conversation go on the site only when the post above is plainly a question
+        # and his reply is a real answer; the rest are back-and-forth that needs a person's eye.
+        if r.get("via") == "reply" and not hold and (
+                not re.search(r"[?؟]", r["q"]) or len(r["a"]) < 25
+                or re.search(r"pathetic|filth|kill you|don.t tag me|spam|stupid|liar|shame on", r["q"] + " " + r["a"], re.I)):
+            hold.append("conversation reply, not a clear question and answer")
         if r["k"] == "qa" and len(r["t"]) < 25:
             (hold if r.get("qm") else flags).append("question is in a picture" if r.get("qm") else "question is very short")
         if r.get("m"):
