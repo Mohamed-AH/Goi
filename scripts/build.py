@@ -56,6 +56,7 @@ class Site:
         self.visible = {k: v for k, v in it.items() if not v.hidden}
         self.lastmod: dict = {}
         self.load_posts()
+        self.rename_unsorted()
 
     # ------------------------------------------------------------ helpers
     HON = {"latin": {"r": "rahimahullah", "h": "hafidhahullah"},
@@ -256,7 +257,7 @@ class Site:
         tlist = "".join(
             f'<li><a href="{self.u("questions/" + self.slug(t) + "/")}"><span>{h(t)}</span><b>{n}</b></a></li>'
             for t, n in ((t, sum(len(x["v"]) + len(x["p"]) for x in subs.values())) for t, subs in self.qtree().items())
-            if t not in ("Unsorted",))
+            if t not in ("Unsorted", self.BROAD))
         perks = "".join(f"<li><b>{h(t['lead'])}</b> {h(t['text'])}</li>" if isinstance(t, dict) else f"<li>{h(t)}</li>"
                         for t in cfg.get("benefits", []))
         latest = sorted((i for i in lessons if i.lang == "en" and i.published), key=lambda i: i.published, reverse=True)[:3]
@@ -279,7 +280,7 @@ class Site:
         recent_shorts = [cat.items[v] for v in cat.shorts_order if v in self.visible and not cat.items[v].sensitive][:8]
         qs = "".join(
             f'<li><a href="{self.wlink(i.id)}"><span class="q">{h(i.label)}</span>' +
-            (f'<small>{h(i.topic)}</small>' if i.topic and i.topic != "Unsorted" else "") + '</a></li>' for i in recent_shorts)
+            (f'<small>{h(i.topic)}</small>' if i.topic and i.topic != self.BROAD else "") + '</a></li>' for i in recent_shorts)
         body = f"""
 <section class="hero">
  <div class="wrap hero-in">
@@ -357,7 +358,7 @@ class Site:
     def benefit_band(self) -> str:
         """One of the Ustadh's short benefits from X, a different one each day (picked in the browser)."""
         pool = [r for r in self.posts if r["k"] == "note" and 70 <= len(r["a"]) <= 300 and not r.get("m")
-                and re.search(r"[A-Za-z]{3}", r["a"]) and "http" not in r["a"] and r["tp"] != "Unsorted"]
+                and re.search(r"[A-Za-z]{3}", r["a"]) and "http" not in r["a"] and r["tp"] != self.BROAD]
         pool = sorted(pool, key=lambda r: -r.get("lk", 0))[:40]
         if not pool:
             return ""
@@ -425,7 +426,7 @@ class Site:
 
     @staticmethod
     def slug(s: str) -> str:
-        return re.sub(r"[^a-z0-9]+", "-", C.fold(s)).strip("-")
+        return re.sub(r"[^a-z0-9]+", "-", C.fold(s.replace("Q&A", "QA"))).strip("-")
 
     def cover(self, b) -> str:
         """A book shown face-on, with its whole title, so nothing is cut on a phone."""
@@ -467,7 +468,7 @@ class Site:
                 continue
             t = it.topic or "Unsorted"
             raw.setdefault(t, OrderedDict()).setdefault(it.subtopic or t, []).append(vid)
-        order = sorted(raw, key=lambda t: (t == "Unsorted", t == "About the channel",
+        order = sorted(raw, key=lambda t: (t in ("Unsorted", self.BROAD), t == "About the channel",
                                            -sum(len(v) for v in raw[t].values())))
         for t in order:
             subs = OrderedDict(sorted(raw[t].items(), key=lambda kv: -len(kv[1])))
@@ -760,6 +761,17 @@ class Site:
         self.posts = [r for r in raw if not r.get("hide") and not r.get("hold")]
         self.post_by_id = {r["i"]: r for r in self.posts}
 
+    # The topic rules leave some answers in no topic. Visitors see them as one broad topic of its own.
+    BROAD, BROAD_SUB = "Broader Q&A", "Questions on many subjects"
+
+    def rename_unsorted(self):
+        for it in self.cat.items.values():
+            if it.kind == "short" and (it.topic or "Unsorted") == "Unsorted":
+                it.topic, it.subtopic = self.BROAD, self.BROAD_SUB
+        for r in self.posts:
+            if r["tp"] == "Unsorted":
+                r["tp"], r["st"] = self.BROAD, self.BROAD_SUB
+
     def qtree(self):
         """topic -> subtopic -> {"v": short video ids, "p": written posts}, biggest topics first."""
         raw: dict = {}
@@ -771,7 +783,7 @@ class Site:
         for r in sorted(self.posts, key=lambda r: (-r.get("lk", 0), r["i"])):
             raw.setdefault(r["tp"], {}).setdefault(r["st"] or r["tp"], {"v": [], "p": []})["p"].append(r)
         size = lambda subs: sum(len(x["v"]) + len(x["p"]) for x in subs.values())
-        order = sorted(raw, key=lambda t: (t == "Unsorted", t == "About the channel", -size(raw[t])))
+        order = sorted(raw, key=lambda t: (t in ("Unsorted", self.BROAD), t == "About the channel", -size(raw[t])))
         return OrderedDict((t, OrderedDict(sorted(raw[t].items(), key=lambda kv: -(len(kv[1]["v"]) + len(kv[1]["p"])))))
                            for t in order)
 
@@ -834,7 +846,7 @@ class Site:
             p = sum(len(x["p"]) for x in subs.values())
             parts = ([f"{v} video{'s' if v != 1 else ''}"] if v else []) + ([f"{p} written"] if p else [])
             self._root = "../"
-            names = ", ".join(list(subs)[:4]) if t != "Unsorted" else "Still waiting for a person to place them"
+            names = ", ".join(list(subs)[:4]) if t != self.BROAD else "Answers on subjects beyond the topics above"
             cards.append(f'<li><a href="{self.u("questions/" + self.slug(t) + "/")}"><b>{h(t)}</b>'
                          f'<span class="tc-n">{" · ".join(parts)}</span><span class="tc-s">{h(names)}</span></a></li>')
             self.topic_page(t, subs)
@@ -842,7 +854,7 @@ class Site:
         body = f"""
 <section class="wrap page-h">
  <h1>Questions</h1>
- <p class="lede">{n_v} short video answers and {n_p:,} written answers from the Ustadh, sorted into {len([t for t in tree if t != "Unsorted"])} topics: prayer, marriage, money, games, belief and more.</p>
+ <p class="lede">{n_v} short video answers and {n_p:,} written answers from the Ustadh, sorted into {len([t for t in tree if t != self.BROAD])} topics: prayer, marriage, money, games, belief and more.</p>
  <form class="bigsearch" action="{self.u('lessons/')}" role="search">
   <label class="sr" for="qq">Search the questions</label>
   <input id="qq" name="q" type="search" autocomplete="off" placeholder="Combine prayers, music, crypto…">
@@ -875,14 +887,14 @@ class Site:
                            'a parent, an imam or a doctor, today. If you are in danger, call your local emergency number. '
                            'You are not alone, and reaching out is not a weakness.</p></aside>')
             blocks.append(f'<section class="sub" id="{ss}"><h2>{h(s)} <span>{n}</span></h2>{support}{vh}{vids}{ph}{posts}</section>')
-        note = '<p class="note">These still need a person to place them in a topic.</p>' if t == "Unsorted" else ""
+        note = ""
         body = f"""
 <section class="wrap page-h">
  <p class="crumbs"><a href="{self.u('questions/')}">Questions</a></p>
  <h1>{h(t)}</h1>
- <p class="lede">{total} answers from the Ustadh: short videos and his written answers to questions people asked him.</p>
+ <p class="lede">{total} answers from the Ustadh{" on subjects beyond the other topics" if t == self.BROAD else ""}: short videos and his written answers to questions people asked him.</p>
  {note}
- <div class="filter"><label class="sr" for="qf">Filter this topic</label><input id="qf" type="search" placeholder="Filter {h(t.lower())}…" autocomplete="off" data-qfilter><span data-qcount></span></div>
+ <div class="filter"><label class="sr" for="qf">Filter this topic</label><input id="qf" type="search" placeholder="Filter {h(t if "Q&A" in t else t.lower())}…" autocomplete="off" data-qfilter><span data-qcount></span></div>
 </section>
 <div class="wrap qgrid">
  <nav class="qindex" aria-label="Subtopics"><ol>{''.join(idx)}</ol></nav>
@@ -1146,7 +1158,7 @@ class Site:
         if it.kind == "short" and it.topic:
             subs = self.topic_tree().get(it.topic, (0, {}))[1]
             seq = subs.get(it.subtopic or it.topic, [])
-            ctxs.append(("topic", it.topic, "questions/#" + self.slug(it.topic), it.subtopic if it.subtopic != it.topic else "", seq, ""))
+            ctxs.append(("topic", it.topic, "questions/" + self.slug(it.topic) + "/", it.subtopic if it.subtopic != it.topic else "", seq, ""))
 
         bars = []
         for kind, name, link, sub, seq, q in ctxs:
@@ -1199,7 +1211,7 @@ class Site:
         if b:
             tags.append(f'<a href="{self.u("books/")}#{b["science"]}">{h(cat.sciences.get(b["science"], {}).get("name", ""))}</a>')
         if it.topic:
-            tags.append(f'<a href="{self.u("questions/")}#{self.slug(it.topic)}">{h(it.topic)}</a>')
+            tags.append(f'<a href="{self.u("questions/" + self.slug(it.topic) + "/")}">{h(it.topic)}</a>')
         for a in it.also_in:
             tags.append(f'<a href="{self.u("questions/")}#{self.slug(a)}">{h(a)}</a>')
         icon = ('<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="none" stroke="currentColor" '
