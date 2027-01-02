@@ -1,16 +1,26 @@
 {
  "source": "YouTube playlist Shorts | Ustadh AbdulAziz al-Haqqan (PLv6TZluNhDk5cG_1NYb2xx2O-El9HQcLx)",
  "read_on": "2026-12-20",
- "count": 1135,
+ "count": 1181,
  "topics": [
   {
    "topic": "Seeking knowledge",
-   "count": 144,
+   "count": 169,
    "subtopics": [
     {
      "subtopic": "SOK Academy and courses",
-     "count": 41,
+     "count": 64,
      "shorts": [
+      {
+       "id": "3pw_UKOqsb0",
+       "title": "Should I Study Foundational Dawrah First or SOK Academy?",
+       "duration_s": 0,
+       "also_in": [
+        "About the channel"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "wnVX9Qu1KxI",
        "title": "Should I Join SOK This Year or Next Year?",
@@ -173,11 +183,31 @@
        "status": "auto"
       },
       {
+       "id": "6Bp2zXxyhj4",
+       "title": "Your Friend Wants Your Exam Answers? Never Disobey Allah for Anyone | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Manners and daily life"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
        "id": "7Khl6l-RSyY",
        "title": "Struggling With Patience? Act Pleased, and It Makes You Pleased | SOK Academy",
        "duration_s": 0,
        "also_in": [
         "Heart and mind"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "CBxgS9OpRPA",
+       "title": "Afraid Your Wedding Will Be Extravagant? Show Them What You Want | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
        ],
        "sensitive": false,
        "status": "auto"
@@ -232,8 +262,28 @@
        "status": "auto"
       },
       {
+       "id": "SJsZZuxPA1Q",
+       "title": "Salah Feels Like Pushing a Mountain? Ask Allah for Khushu' | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Prayer"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
        "id": "TqippHFDNIk",
        "title": "Sit Down and Ask Her Before You Marry, Even If She Is Pious | SOK Match",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "W4KW4vtOkDg",
+       "title": "How to Afford a Wife: Be Serious and Stop Wasting Your Time | SOK Academy",
        "duration_s": 0,
        "also_in": [
         "Marriage, family and boundaries"
@@ -258,10 +308,30 @@
        "status": "auto"
       },
       {
+       "id": "cdZshP4naQU",
+       "title": "Lost Your Mother? She Needs You Now More Than Ever | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
        "id": "dmGskySjO-c",
        "title": "Pressured to Compromise Your Religion? You Are Not Alone | SOK Academy",
        "duration_s": 0,
        "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "eUeD9h7Q1d8",
+       "title": "A Coworker Jokes About gods: Should You Respond? | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Manners and daily life"
+       ],
        "sensitive": false,
        "status": "auto"
       },
@@ -292,6 +362,16 @@
        "status": "auto"
       },
       {
+       "id": "sQRe4LpJ6b8",
+       "title": "‎Should a Wife ALWAYS Accept Intimacy? | SOK Match",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
        "id": "stReA6O1w14",
        "title": "If You're Afraid Your Family Will Die, Prepare for It | SOK Academy",
        "duration_s": 0,
@@ -313,36 +393,6 @@
        "status": "auto"
       },
       {
-       "id": "6Bp2zXxyhj4",
-       "title": "Your Friend Wants Your Exam Answers? Never Disobey Allah for Anyone | SOK Academy",
-       "duration_s": 0,
-       "also_in": [
-        "Manners and daily life"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "W4KW4vtOkDg",
-       "title": "How to Afford a Wife: Be Serious and Stop Wasting Your Time | SOK Academy",
-       "duration_s": 0,
-       "also_in": [
-        "Marriage, family and boundaries"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "cdZshP4naQU",
-       "title": "Lost Your Mother? She Needs You Now More Than Ever | SOK Academy",
-       "duration_s": 0,
-       "also_in": [
-        "Marriage, family and boundaries"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
        "id": "vh28_SK4vkw",
        "title": "Husband Not Tolerant? Calm Him Down, Don't Clash With Him | SOK Academy",
        "duration_s": 0,
@@ -353,18 +403,8 @@
        "status": "auto"
       },
       {
-       "id": "eUeD9h7Q1d8",
-       "title": "A Coworker Jokes About gods: Should You Respond? | SOK Academy",
-       "duration_s": 0,
-       "also_in": [
-        "Manners and daily life"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "CBxgS9OpRPA",
-       "title": "Afraid Your Wedding Will Be Extravagant? Show Them What You Want | SOK Academy",
+       "id": "Ve3AVePvpI8",
+       "title": "Your Wife Isn't Into Seeking Knowledge? Find What She Won't Resist | SOK Academy",
        "duration_s": 0,
        "also_in": [
         "Marriage, family and boundaries"
@@ -373,11 +413,193 @@
        "status": "auto"
       },
       {
-       "id": "SJsZZuxPA1Q",
-       "title": "Salah Feels Like Pushing a Mountain? Ask Allah for Khushu' | SOK Academy",
+       "id": "68Mu4Bm9HK8",
+       "title": "Control Your Tongue: Do You Have Good Deeds to Throw Away? | SOK Academy",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "tGLvk8SErV4",
+       "title": "Are Birthdays Bid'ah or Haram? | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Sects and the right path"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "oGzugWHsb8w",
+       "title": "Can't Wake Up for Fajr? Sleep Early and Put Ten Alarms | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Manners and daily life",
+        "Prayer"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "tsVniKHy5Ng",
+       "title": "Not Finding Evidence Doesn't Mean It Doesn't Exist | SOK Academy",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "WpeaT0KwUIU",
+       "title": "What Do You Say to Someone Who Is Dying? | SOK Academy",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "cCe1HKEHEMQ",
+       "title": "Let Nobody Force You Into Any Type of Marriage | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "omyTZUxE4zY",
+       "title": "Not Feeling Close to Allah? Sit Alone and Make Du'a | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Heart and mind",
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "pSN_vNav1As",
+       "title": "Is Fantasy Football Gambling If Everyone Pays $10? | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Games, media and fun",
+        "Money and work"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "Ouy8iVV4EUM",
+       "title": "Studying Is Never a Hindrance to Marriage | SOK Match",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "6Hsr9-BweSI",
+       "title": "On Your Phone During the Khutbah? Listening Is Mandatory | SOK Academy",
        "duration_s": 0,
        "also_in": [
         "Prayer"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "GanZq1I1U3s",
+       "title": "How Do You Stop Caring About What People Say? | SOK Academy",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "k-MKKr0XWs8",
+       "title": "Husband Won’t Wake Up for Fajr? Talk to Him First | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries",
+        "Prayer"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "R1Od3V9rDvk",
+       "title": "Afraid You Won’t Be Among the 70,000? Two Hadiths of Hope | SOK Academy",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "Kcw5-2JLEqU",
+       "title": "What Is Your Real Rizq? Not the Numbers in Your Bank Account | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Money and work"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "9TaX3L3S3fI",
+       "title": "Afraid of Marriage? Ask Allah for a Righteous Husband | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "Rzw0o265puw",
+       "title": "Stuck in a Cycle of Falling Back? Change Your Environment | SOK Academy",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "vOfaRR9AHEg",
+       "title": "Mother Won’t Let Your Wife Cover Her Face? Don’t Compromise | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "CcxtdgcXZfk",
+       "title": "Your Family Won’t Listen to Your Advice? That’s on Them | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "dbQNT8KGBS4",
+       "title": "The In-Law Is Death: What This Hadith Means | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Belief and Tawheed"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "_pnWXXLVGVQ",
+       "title": "A Student Loan With Late-Payment Interest? Don't Take It | SOK Academy",
+       "duration_s": 0,
+       "also_in": [
+        "Money and work"
        ],
        "sensitive": false,
        "status": "auto"
@@ -856,6 +1078,14 @@
        "status": "auto"
       },
       {
+       "id": "OAn2awkLizY",
+       "title": "‎If Spring Distracts You, When Will You Seek KNOWLEDGE?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
        "id": "Pzld-UOIUgI",
        "title": "You Call Yourself a STUDENT of Knowledge?",
        "duration_s": 0,
@@ -966,20 +1196,12 @@
        "also_in": [],
        "sensitive": false,
        "status": "auto"
-      },
-      {
-       "id": "OAn2awkLizY",
-       "title": "‎If Spring Distracts You, When Will You Seek KNOWLEDGE?",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
       }
      ]
     },
     {
      "subtopic": "Books and what to study",
-     "count": 25,
+     "count": 26,
      "shorts": [
       {
        "id": "ZN2_5-yJGrc",
@@ -1198,13 +1420,31 @@
        ],
        "sensitive": false,
        "status": "auto"
+      },
+      {
+       "id": "96qL-mkUqUo",
+       "title": "‎5 Books on Islamic MANNERS Every Student Should Read",
+       "duration_s": 0,
+       "also_in": [
+        "Manners and daily life"
+       ],
+       "sensitive": false,
+       "status": "auto"
       }
      ]
     },
     {
      "subtopic": "Arabic and grammar",
-     "count": 9,
+     "count": 10,
      "shorts": [
+      {
+       "id": "J0Q6qwx6h0o",
+       "title": "What Is the Best Way to Learn Arabic?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "gBdDLI4DtOE",
        "title": "How to Learn Arabic?",
@@ -2529,11 +2769,11 @@
   },
   {
    "topic": "Marriage, family and boundaries",
-   "count": 99,
+   "count": 98,
    "subtopics": [
     {
      "subtopic": "Marriage and spouses",
-     "count": 44,
+     "count": 43,
      "shorts": [
       {
        "id": "i3cIpXrDQFs",
@@ -2878,14 +3118,6 @@
       {
        "id": "pSFVtKos-0g",
        "title": "Must a Wife SERVE Her In-Laws?",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "sQRe4LpJ6b8",
-       "title": "‎Should a Wife ALWAYS Accept Intimacy?",
        "duration_s": 0,
        "also_in": [],
        "sensitive": false,
@@ -3418,11 +3650,11 @@
   },
   {
    "topic": "Belief and Tawheed",
-   "count": 93,
+   "count": 96,
    "subtopics": [
     {
      "subtopic": "Tawheed and shirk",
-     "count": 47,
+     "count": 48,
      "shorts": [
       {
        "id": "PAkzUWCZ8gI",
@@ -3830,12 +4062,20 @@
        ],
        "sensitive": false,
        "status": "auto"
+      },
+      {
+       "id": "9QW1wqcZ0Vc",
+       "title": "‎Allah's Attributes - The THREE Keys to Understanding Them",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
       }
      ]
     },
     {
      "subtopic": "The Prophet ﷺ and the Sunnah",
-     "count": 19,
+     "count": 20,
      "shorts": [
       {
        "id": "LSYRCnU-610",
@@ -3994,6 +4234,14 @@
        ],
        "sensitive": false,
        "status": "auto"
+      },
+      {
+       "id": "78z-bPxEHpc",
+       "title": "‎Words That Changed Meaning AFTER the Sahabah: Tamthil",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
       }
      ]
     },
@@ -4137,7 +4385,7 @@
     },
     {
      "subtopic": "Death, the grave and the hereafter",
-     "count": 12,
+     "count": 13,
      "shorts": [
       {
        "id": "ezedDD0droI",
@@ -4241,6 +4489,14 @@
        "also_in": [],
        "sensitive": false,
        "status": "auto"
+      },
+      {
+       "id": "ctJhtx1YCG0",
+       "title": "‎Can Women Visit the Graves? BOTH Sayings, Then His View",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
       }
      ]
     }
@@ -4248,12 +4504,20 @@
   },
   {
    "topic": "Games, media and fun",
-   "count": 91,
+   "count": 92,
    "subtopics": [
     {
      "subtopic": "Video games",
-     "count": 41,
+     "count": 42,
      "shorts": [
+      {
+       "id": "Y-Sa8zEpl9Q",
+       "title": "What Is the Ruling on Pirating Games, Movies, etc.?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "9ws8mYAn0WA",
        "title": "Ruling on Using Mod Apps and Games",
@@ -5063,11 +5327,274 @@
   },
   {
    "topic": "Money and work",
-   "count": 73,
+   "count": 76,
    "subtopics": [
     {
+     "subtopic": "Interest, banks and loans",
+     "count": 30,
+     "shorts": [
+      {
+       "id": "CivfcAKX-ts",
+       "title": "Ruling on Owning Credit Cards in Non-Muslim Countries",
+       "duration_s": 57,
+       "also_in": [
+        "Manners and daily life",
+        "Reverts, dawah and other beliefs"
+       ],
+       "sensitive": false,
+       "status": "reviewed"
+      },
+      {
+       "id": "_EMsw7VEMzA",
+       "title": "Buying Sharia-Compliant Stocks That Allow Interest",
+       "duration_s": 52,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "YbBmjpyfrtI",
+       "title": "Is Working at a Government Bank Permissible?",
+       "duration_s": 15,
+       "also_in": [
+        "Sects and the right path"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "4tMmyf97Hzo",
+       "title": "Are Student Loans For Med School Permissible?",
+       "duration_s": 45,
+       "also_in": [
+        "Manners and daily life"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "E2Zz9u9jXRY",
+       "title": "Is It Permissible to Agree to Late Payment Interest?",
+       "duration_s": 58,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "VUgDwJX_-fc",
+       "title": "Can One Buy Stocks in a Company That Deals With Interest?",
+       "duration_s": 59,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "5fvC4uLxhRU",
+       "title": "Are student loans permissible?",
+       "duration_s": 7,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "3SLV8YR_ceQ",
+       "title": "Can I take a loan to pay for the apartment I want to live in?",
+       "duration_s": 18,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "vOqIsJmZies",
+       "title": "Is it Permissible to Repay Riba Debts ?",
+       "duration_s": 21,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "IA465-Cibzg",
+       "title": "Is Investing in Stocks in Companies that MAY Deal With Riba Haram ?",
+       "duration_s": 21,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "brlo0BKuoLM",
+       "title": "What's the Difference Between Usury and Interest ? Both Riba?",
+       "duration_s": 12,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "OPBfUpO0Wbg",
+       "title": "Is it Halal To Work in BANKS ?",
+       "duration_s": 11,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "xd5mBgAH7eo",
+       "title": "Can I pay my fine with interest money?",
+       "duration_s": 12,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "qGkh_sXpstE",
+       "title": "Am I Sinful for Using a Car that my Dad Bought me with Riba ?",
+       "duration_s": 7,
+       "also_in": [
+        "Heart and mind",
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "-qaUTbVa9So",
+       "title": "‎Is One Car for Two Cars Riba? The SIX Things It Applies To",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "2a5otQIaZFI",
+       "title": "‎Is Riba in Everything Weighed? Why That Saying Is WEAK",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "CPZvqUV5H2U",
+       "title": "‎What an Islamic Bank Must Do BEFORE Selling You the House",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "Cw-dCjrouFU",
+       "title": "Changing a 20 and Keeping One Dinar. Why That Is RIBA",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "GYrP2078pT4",
+       "title": "‎What Is Murabahah? How an Islamic Bank BUYS Your House",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "OdgJNo53eTc",
+       "title": "‎When Can You Pay Later? The Riba Rule in THREE Cases",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "SnXHlpxtJiA",
+       "title": "‎Delaying Marriage to Pay Your FATHER's Debt?",
+       "duration_s": 0,
+       "also_in": [
+        "Marriage, family and boundaries"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "VIIXHdl2G08",
+       "title": "Late Fees Are RIBA. So What Do Islamic Banks Do Instead?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "cDszIEHbd2Q",
+       "title": "‎When ZINA and Riba Appear in a Town: The Hadith",
+       "duration_s": 0,
+       "also_in": [
+        "Seeking knowledge"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "hRBwL3CqE_w",
+       "title": "Is There Riba in Cryptocurrency? Why the Loophole FAILS",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "nqL7donZFkI",
+       "title": "‎Why Islam Makes Money MOVE - The Wisdom in the Riba Rules",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "pooqqiGsulI",
+       "title": "‎Backing Out of a Bank Murabahah: They MUST Accept It",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "xhz4LrpOd10",
+       "title": "‎My Non-Muslim Friend Is Interested in Islam - INVITE Him",
+       "duration_s": 0,
+       "also_in": [
+        "Manners and daily life",
+        "Reverts, dawah and other beliefs"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "yyZDCvwLZBA",
+       "title": "Riba DESTROYS Economies - Trade Protects the Poor",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "KbnJ9uS2uCU",
+       "title": "‎Are Late Fees RIBA? Call Them What You Want",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "jFcVi9ZO6iY",
+       "title": "‎Paying Back More Because Everyone Does. Is It RIBA?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      }
+     ]
+    },
+    {
      "subtopic": "Jobs and earning",
-     "count": 29,
+     "count": 30,
      "shorts": [
       {
        "id": "RYlNWv98Y0c",
@@ -5337,251 +5864,14 @@
        "also_in": [],
        "sensitive": false,
        "status": "auto"
-      }
-     ]
-    },
-    {
-     "subtopic": "Interest, banks and loans",
-     "count": 28,
-     "shorts": [
-      {
-       "id": "CivfcAKX-ts",
-       "title": "Ruling on Owning Credit Cards in Non-Muslim Countries",
-       "duration_s": 57,
-       "also_in": [
-        "Manners and daily life",
-        "Reverts, dawah and other beliefs"
-       ],
-       "sensitive": false,
-       "status": "reviewed"
       },
       {
-       "id": "_EMsw7VEMzA",
-       "title": "Buying Sharia-Compliant Stocks That Allow Interest",
-       "duration_s": 52,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "YbBmjpyfrtI",
-       "title": "Is Working at a Government Bank Permissible?",
-       "duration_s": 15,
-       "also_in": [
-        "Sects and the right path"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "4tMmyf97Hzo",
-       "title": "Are Student Loans For Med School Permissible?",
-       "duration_s": 45,
-       "also_in": [
-        "Manners and daily life"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "E2Zz9u9jXRY",
-       "title": "Is It Permissible to Agree to Late Payment Interest?",
-       "duration_s": 58,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "VUgDwJX_-fc",
-       "title": "Can One Buy Stocks in a Company That Deals With Interest?",
-       "duration_s": 59,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "5fvC4uLxhRU",
-       "title": "Are student loans permissible?",
-       "duration_s": 7,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "3SLV8YR_ceQ",
-       "title": "Can I take a loan to pay for the apartment I want to live in?",
-       "duration_s": 18,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "vOqIsJmZies",
-       "title": "Is it Permissible to Repay Riba Debts ?",
-       "duration_s": 21,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "IA465-Cibzg",
-       "title": "Is Investing in Stocks in Companies that MAY Deal With Riba Haram ?",
-       "duration_s": 21,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "brlo0BKuoLM",
-       "title": "What's the Difference Between Usury and Interest ? Both Riba?",
-       "duration_s": 12,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "OPBfUpO0Wbg",
-       "title": "Is it Halal To Work in BANKS ?",
-       "duration_s": 11,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "xd5mBgAH7eo",
-       "title": "Can I pay my fine with interest money?",
-       "duration_s": 12,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "qGkh_sXpstE",
-       "title": "Am I Sinful for Using a Car that my Dad Bought me with Riba ?",
-       "duration_s": 7,
-       "also_in": [
-        "Heart and mind",
-        "Marriage, family and boundaries"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "-qaUTbVa9So",
-       "title": "‎Is One Car for Two Cars Riba? The SIX Things It Applies To",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "2a5otQIaZFI",
-       "title": "‎Is Riba in Everything Weighed? Why That Saying Is WEAK",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "CPZvqUV5H2U",
-       "title": "‎What an Islamic Bank Must Do BEFORE Selling You the House",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "Cw-dCjrouFU",
-       "title": "Changing a 20 and Keeping One Dinar. Why That Is RIBA",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "GYrP2078pT4",
-       "title": "‎What Is Murabahah? How an Islamic Bank BUYS Your House",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "OdgJNo53eTc",
-       "title": "‎When Can You Pay Later? The Riba Rule in THREE Cases",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "SnXHlpxtJiA",
-       "title": "‎Delaying Marriage to Pay Your FATHER's Debt?",
-       "duration_s": 0,
-       "also_in": [
-        "Marriage, family and boundaries"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "VIIXHdl2G08",
-       "title": "Late Fees Are RIBA. So What Do Islamic Banks Do Instead?",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "cDszIEHbd2Q",
-       "title": "‎When ZINA and Riba Appear in a Town: The Hadith",
+       "id": "8hHJ0slvcaM",
+       "title": "‎You Guard Your Money. Knowledge GUARDS You",
        "duration_s": 0,
        "also_in": [
         "Seeking knowledge"
        ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "hRBwL3CqE_w",
-       "title": "Is There Riba in Cryptocurrency? Why the Loophole FAILS",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "nqL7donZFkI",
-       "title": "‎Why Islam Makes Money MOVE - The Wisdom in the Riba Rules",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "pooqqiGsulI",
-       "title": "‎Backing Out of a Bank Murabahah: They MUST Accept It",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "xhz4LrpOd10",
-       "title": "‎My Non-Muslim Friend Is Interested in Islam - INVITE Him",
-       "duration_s": 0,
-       "also_in": [
-        "Manners and daily life",
-        "Reverts, dawah and other beliefs"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "yyZDCvwLZBA",
-       "title": "Riba DESTROYS Economies - Trade Protects the Poor",
-       "duration_s": 0,
-       "also_in": [],
        "sensitive": false,
        "status": "auto"
       }
@@ -5737,11 +6027,11 @@
   },
   {
    "topic": "Sects and the right path",
-   "count": 64,
+   "count": 68,
    "subtopics": [
     {
      "subtopic": "Khawarij, rulers and revolt",
-     "count": 30,
+     "count": 34,
      "shorts": [
       {
        "id": "h4sfP91qmgQ",
@@ -5995,6 +6285,45 @@
        "title": "The Salaf didn't criticize Rulers behind their backs!",
        "duration_s": 0,
        "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "eVNlO4e5iEM",
+       "title": "None of the Sahabah Made Takfir of the Khawarij (Ibn Taymiyyah)",
+       "duration_s": 0,
+       "also_in": [
+        "Belief and Tawheed",
+        "Seeking knowledge"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "5I6phwzaxvA",
+       "title": "Why the Salaf Made Du'a for Their Ruler (Al-Fudayl & Imam Ahmad)",
+       "duration_s": 0,
+       "also_in": [
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "5C4cC6IDGIE",
+       "title": "What If the Ruler Hits You? The Advice of Umar ibn Al-Khattab",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "UinxwlELTm4",
+       "title": "“Do Not Cuss Your Rulers”: What the Senior Sahabah Forbade",
+       "duration_s": 0,
+       "also_in": [
+        "Belief and Tawheed"
+       ],
        "sensitive": false,
        "status": "auto"
       }
@@ -6329,12 +6658,20 @@
   },
   {
    "topic": "Purity and wudu",
-   "count": 56,
+   "count": 58,
    "subtopics": [
     {
      "subtopic": "Wudu",
-     "count": 29,
+     "count": 30,
      "shorts": [
+      {
+       "id": "hWLJ7uYdSbE",
+       "title": "Can I Wipe Over Thin Socks?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "o8EP9WrmYJY",
        "title": "Ruling On Having Water For Wudhu’ But Not Istinja?",
@@ -6692,6 +7029,96 @@
      ]
     },
     {
+     "subtopic": "Periods and post-natal bleeding",
+     "count": 9,
+     "shorts": [
+      {
+       "id": "dQ1fHmES8EE",
+       "title": "Is Nail Polish Allowed During Menses?",
+       "duration_s": 0,
+       "also_in": [
+        "Dress and appearance"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "hpx4gr9pZOc",
+       "title": "Ruling on delaying ghusl after menstruation",
+       "duration_s": 17,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "WR0_lCpS7Ko",
+       "title": "Can a woman read the Qur’an during her period?",
+       "duration_s": 17,
+       "also_in": [
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "ngqqoF6mM5E",
+       "title": "Can Girls Read the Quran During their Menses ?",
+       "duration_s": 15,
+       "also_in": [
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "zmbvrVNG8uk",
+       "title": "Can I Complete My Khatmah of the Quran Through the Phone on Menses ?",
+       "duration_s": 10,
+       "also_in": [
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "h9sKq1YC8Tc",
+       "title": "Can I listen to Qur'an during my period?",
+       "duration_s": 6,
+       "also_in": [
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "i0haK5zPkMs",
+       "title": "Permissible for a Girl on her period to Touch the Mushaf ?",
+       "duration_s": 18,
+       "also_in": [
+        "Quran, dua and dhikr"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "7RCj0nbPPMo",
+       "title": "‎Yellow Discharge After Menses: Am I Still IMPURE?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "YJM79JbJvg4",
+       "title": "Does bleeding invalidate wudu?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      }
+     ]
+    },
+    {
      "subtopic": "Cleanliness and najasah",
      "count": 9,
      "shorts": [
@@ -6777,92 +7204,12 @@
        "status": "auto"
       }
      ]
-    },
-    {
-     "subtopic": "Periods and post-natal bleeding",
-     "count": 8,
-     "shorts": [
-      {
-       "id": "hpx4gr9pZOc",
-       "title": "Ruling on delaying ghusl after menstruation",
-       "duration_s": 17,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "WR0_lCpS7Ko",
-       "title": "Can a woman read the Qur’an during her period?",
-       "duration_s": 17,
-       "also_in": [
-        "Quran, dua and dhikr"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "ngqqoF6mM5E",
-       "title": "Can Girls Read the Quran During their Menses ?",
-       "duration_s": 15,
-       "also_in": [
-        "Quran, dua and dhikr"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "zmbvrVNG8uk",
-       "title": "Can I Complete My Khatmah of the Quran Through the Phone on Menses ?",
-       "duration_s": 10,
-       "also_in": [
-        "Quran, dua and dhikr"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "h9sKq1YC8Tc",
-       "title": "Can I listen to Qur'an during my period?",
-       "duration_s": 6,
-       "also_in": [
-        "Quran, dua and dhikr"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "i0haK5zPkMs",
-       "title": "Permissible for a Girl on her period to Touch the Mushaf ?",
-       "duration_s": 18,
-       "also_in": [
-        "Quran, dua and dhikr"
-       ],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "7RCj0nbPPMo",
-       "title": "‎Yellow Discharge After Menses: Am I Still IMPURE?",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      },
-      {
-       "id": "YJM79JbJvg4",
-       "title": "Does bleeding invalidate wudu?",
-       "duration_s": 0,
-       "also_in": [],
-       "sensitive": false,
-       "status": "auto"
-      }
-     ]
     }
    ]
   },
   {
    "topic": "Dress and appearance",
-   "count": 54,
+   "count": 55,
    "subtopics": [
     {
      "subtopic": "Hijab, niqab and awrah",
@@ -7235,8 +7582,16 @@
     },
     {
      "subtopic": "Jewellery, clothes and makeup",
-     "count": 12,
+     "count": 13,
      "shorts": [
+      {
+       "id": "4lfemta0ywA",
+       "title": "Is It Haram for Men to Wear Gold-Coloured Accessories?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "vFoIoajjPGo",
        "title": "Can Women Wear Jeans?",
@@ -7341,7 +7696,7 @@
   },
   {
    "topic": "Heart and mind",
-   "count": 49,
+   "count": 52,
    "subtopics": [
     {
      "subtopic": "Iman, sins and repentance",
@@ -7519,8 +7874,34 @@
     },
     {
      "subtopic": "Waswas and doubts",
-     "count": 8,
+     "count": 11,
      "shorts": [
+      {
+       "id": "9IRNMDW-GEM",
+       "title": "Doubt vs. Waswas: How to Tell?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "6d2zRsVmzqE",
+       "title": "Does Waswas Indicate Weakness of Iman?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "SnfVPykwPmY",
+       "title": "What Should I Do About OCD and Thoughts of Kufr?",
+       "duration_s": 0,
+       "also_in": [
+        "Belief and Tawheed"
+       ],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "p4yBoO5SFw0",
        "title": "What Is the Strongest Cure for Waswas/OCD?",
@@ -9597,15 +9978,39 @@
   },
   {
    "topic": "Unsorted",
-   "count": 83,
+   "count": 88,
    "subtopics": [
     {
      "subtopic": "Needs a person to sort",
-     "count": 83,
+     "count": 88,
      "shorts": [
+      {
+       "id": "OcnYTBwdy08",
+       "title": "Don't Base Your Life Around Your Hobbies",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "MAgWCX17LRs",
+       "title": "How Ustadh AbdulAziz Al-Haqqan Uses Claude",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
       {
        "id": "fKQdk5Rm2-Y",
        "title": "Advice From the Ustadh for Men Struggling With This",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "nZaRxTNvs6s",
+       "title": "Is Plants vs. Zombies Haram?",
        "duration_s": 0,
        "also_in": [],
        "sensitive": false,
@@ -10076,6 +10481,14 @@
        "status": "auto"
       },
       {
+       "id": "eJ_EqP6wXNs",
+       "title": "‎Allah Spoke to Musa: They Changed One Vowel to DISTORT It",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
        "id": "eUxK7xp6OJY",
        "title": "Life by Chance? Impossible 🚫",
        "duration_s": 0,
@@ -10142,6 +10555,14 @@
       {
        "id": "lcyVZtePDls",
        "title": "Can Allah Hear Colors ?",
+       "duration_s": 0,
+       "also_in": [],
+       "sensitive": false,
+       "status": "auto"
+      },
+      {
+       "id": "lnhAUjO9Y7k",
+       "title": "‎Is Uncertainty Allowed in a DONATION? Not Like a Sale",
        "duration_s": 0,
        "also_in": [],
        "sensitive": false,
@@ -10252,16 +10673,16 @@
        "status": "auto"
       },
       {
-       "id": "eJ_EqP6wXNs",
-       "title": "‎Allah Spoke to Musa: They Changed One Vowel to DISTORT It",
+       "id": "3aPXVkjcwJY",
+       "title": "‎They Keep the Word and DENY the Meaning: That Is Tatil",
        "duration_s": 0,
        "also_in": [],
        "sensitive": false,
        "status": "auto"
       },
       {
-       "id": "lnhAUjO9Y7k",
-       "title": "‎Is Uncertainty Allowed in a DONATION? Not Like a Sale",
+       "id": "A5GpaLujf74",
+       "title": "Protect Yourself From Fitnah With Taqwa: Advice of the Salaf",
        "duration_s": 0,
        "also_in": [],
        "sensitive": false,

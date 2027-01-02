@@ -1,4 +1,14 @@
 # Videos the rules could not place in a book or collection.
 # To place one, add its id under `videos:` on a book edition (books.yml) or a collection
 # (collections.yml), or give it a `book:` in overrides.yml.
-videos: []
+videos:
+- id: quc4LZOuV00
+  title: 'The Strong Believer Isn''t About Muscles: The Story of Imam Ibn Baz || Ustadh AbdulAziz Al-Haqqan'
+  seconds: 493
+  url: https://www.youtube.com/watch?v=quc4LZOuV00
+  book: null
+- id: otOBYOpR8vk
+  title: 'Most of Us Live in More Blessings Than Kings: Look Below You || Ustadh AbdulAziz Al-Haqqan'
+  seconds: 452
+  url: https://www.youtube.com/watch?v=otOBYOpR8vk
+  book: null
